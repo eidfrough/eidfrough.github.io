@@ -101,3 +101,17 @@ footer p{margin:0 0 11px;max-width:40em}
 .herofig{margin:0}
 .herofig svg{width:100%;height:auto;display:block;font-family:"IBM Plex Sans",system-ui,sans-serif}
 .herofig figcaption{font-size:12.5px;line-height:1.45;color:var(--ink-3);margin-top:10px;max-width:40em}
+
+.portraitfig{margin:0}
+.portraitfig img{width:100%;max-width:330px;display:block;border-radius:3px}
+.photos{display:grid;gap:14px;margin:18px 0 6px}
+@media(min-width:700px){.photos{grid-template-columns:1fr 1fr}}
+.photos figure{margin:0}
+.photos img{width:100%;display:block;border-radius:3px;border:1px solid var(--rule)}
+.photos figcaption{font-size:12.5px;line-height:1.45;color:var(--ink-3);margin-top:7px}
+
+.cols{display:grid;gap:30px}
+@media(min-width:820px){.cols{grid-template-columns:300px 1fr;gap:44px;align-items:start}}
+.cols.even{grid-template-columns:1fr}
+@media(min-width:820px){.cols.even{grid-template-columns:1fr 1fr}}
+.portraitfig img{max-width:100%}
