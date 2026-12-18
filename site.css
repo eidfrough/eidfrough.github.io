@@ -135,3 +135,23 @@ footer p{margin:0 0 11px;max-width:40em}
 .mc .bd{padding:15px 17px 18px}
 .mc .t{font-family:var(--display);font-size:18px;font-weight:600;margin-bottom:5px;line-height:1.25}
 .mc .d{font-size:13.5px;color:var(--ink-2);line-height:1.47}
+
+/* ===== navigation ===== */
+nav.site .links{display:flex;gap:22px;align-items:baseline}
+.menubtn{display:none;background:none;border:0;padding:6px;margin:-6px -6px -6px 0;cursor:pointer;color:var(--ink);line-height:0}
+.menubtn:focus-visible{outline:2px solid var(--lapis);outline-offset:2px;border-radius:2px}
+.menubtn svg{display:block}
+.menubtn .x{display:none}
+.menubtn[aria-expanded="true"] .x{display:block}
+.menubtn[aria-expanded="true"] .bars{display:none}
+@media(max-width:719px){
+  nav.site .wrap{flex-wrap:nowrap}
+  .menubtn{display:block}
+  nav.site .links{position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;align-items:stretch;
+    background:var(--raised);border-bottom:1px solid var(--rule);
+    max-height:0;overflow:hidden;visibility:hidden;transition:max-height .22s ease,visibility 0s linear .22s}
+  nav.site .links.open{max-height:360px;visibility:visible;transition:max-height .22s ease,visibility 0s}
+  nav.site .links a.nl{padding:15px 20px;border-top:1px solid var(--rule);font-size:16px}
+  nav.site .links a.nl:first-child{border-top:none}
+}
+@media (prefers-reduced-motion:reduce){nav.site .links{transition:none!important}}
