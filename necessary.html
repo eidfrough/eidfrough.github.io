@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Necessary, Not Merely Helpful</title>
+<meta name="claude:search" content="An interactive explainer about necessary condition analysis applied to consumer trust in AI-driven pricing. Drag a trust target and watch four conditions switch from slack to binding, and inspect the ceiling line behind each one. Built from a survey of 241 Malaysian consumers. Resembles a data-journalism scrollytelling piece or a research figure made manipulable.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* lapis accent, warm paper ground, serif display + plex sans UI; single reading column with full-bleed figures */
+:root{
+  --paper:#FBFAF7; --raised:#FFFFFF; --ink:#16181D; --ink-2:#51565F; --ink-3:#8A9099;
+  --rule:#E3E0D9; --lapis:#1B4FA0; --lapis-soft:#E8EEF8; --slack:#B9B5AC;
+  --display:"Source Serif 4",Georgia,serif; --ui:"IBM Plex Sans",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#13151A; --raised:#1B1E25; --ink:#ECEAE5; --ink-2:#A8ADB6; --ink-3:#737983;
+  --rule:#2C3039; --lapis:#79A6EE; --lapis-soft:#1D2A42; --slack:#5A5F68; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --paper:#13151A; --raised:#1B1E25; --ink:#ECEAE5; --ink-2:#A8ADB6; --ink-3:#737983;
+  --rule:#2C3039; --lapis:#79A6EE; --lapis-soft:#1D2A42; --slack:#5A5F68; color-scheme:dark;}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--ui);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
+a{color:var(--lapis)}
+</style>
+</head>
+<body>
+
+<style>
+header.top{padding:72px 0 8px}
+.eyebrow{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--lapis);font-weight:600;margin-bottom:18px}
+h1{font-size:clamp(34px,6vw,54px);line-height:1.04;font-weight:700;letter-spacing:-.02em}
+.standfirst{font-family:var(--display);font-size:clamp(18px,2.4vw,21px);line-height:1.5;color:var(--ink-2);margin:22px 0 0;max-width:36em}
+.byline{margin-top:26px;padding-top:16px;border-top:1px solid var(--rule);font-size:13px;color:var(--ink-3);display:flex;flex-wrap:wrap;gap:6px 18px}
+</style>
+<header class="top"><div class="wrap">
+  <div class="eyebrow">Necessary condition analysis</div>
+  <h1>Necessary, not merely helpful</h1>
+  <p class="standfirst">Most research on trust in AI reports what helps on average. This asks a different question: what has to be there at all. Four conditions, 241 consumers of algorithmically priced platforms, and a floor you cannot buy your way past.</p>
+  <div class="byline"><span>Eid Mohammad Frough</span><span>Independent Researcher, Kuala Lumpur</span><span>n = 241</span></div>
+</div></header>
+
+<style>
+section{padding:44px 0}
+h2{font-size:clamp(23px,3.4vw,30px);line-height:1.2;font-weight:600;letter-spacing:-.01em;margin-bottom:14px}
+p.body{margin:0 0 16px;max-width:36em}
+.lede::first-letter{font-family:var(--display);font-size:3.1em;float:left;line-height:.82;padding:4px 10px 0 0;color:var(--lapis);font-weight:700}
+.twoup{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin:26px 0 8px}
+.card{background:var(--raised);border:1px solid var(--rule);border-radius:4px;padding:20px}
+.card h3{font-size:16px;font-weight:600;margin-bottom:8px}
+.card p{margin:0;font-size:14.5px;color:var(--ink-2);line-height:1.55}
+.card .tag{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);font-weight:600;display:block;margin-bottom:10px}
+</style>
+<section><div class="wrap">
+  <p class="body lede">A regression tells you that transparency raises trust by so much per unit, holding everything else constant. It is a statement about averages, and it invites a designer to trade: a little less transparency here, a little more fairness there, and the total comes out the same.</p>
+  <p class="body">Necessary condition analysis asks whether that trade is available at all. It looks not at the middle of the data but at its empty corner — the region where no observation falls. If high trust never appears below a certain level of transparency, then transparency is not one contributor among several. It is a floor, and nothing else compensates for falling below it.</p>
+  <div class="twoup">
+    <div class="card"><span class="tag">Average effect</span><h3>More of this helps</h3><p>Estimated from the centre of the data. Additive: a deficit in one factor can be offset by a surplus in another.</p></div>
+    <div class="card"><span class="tag">Necessary condition</span><h3>Without this, not at all</h3><p>Estimated from the empty corner. Not additive: below the threshold the outcome does not occur, however strong everything else is.</p></div>
+  </div>
+</div></section>
+
+<style>
+.figwrap{background:var(--raised);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:38px 0}
+.figtitle{font-family:var(--display);font-size:20px;font-weight:600;margin-bottom:4px}
+.figsub{font-size:14px;color:var(--ink-2);margin:0 0 24px;max-width:34em}
+.ctl{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.ctl label{font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+.readout{font-family:var(--display);font-size:38px;font-weight:700;color:var(--lapis);font-variant-numeric:tabular-nums;line-height:1}
+.readout small{font-size:15px;font-weight:400;color:var(--ink-2);margin-left:4px}
+input[type=range]{width:100%;accent-color:var(--lapis);height:26px;margin:4px 0 22px}
+input[type=range]:focus-visible{outline:2px solid var(--lapis);outline-offset:3px}
+.bars{display:flex;flex-direction:column;gap:3px}
+.row{display:grid;grid-template-columns:148px 1fr 62px;align-items:center;gap:12px;padding:7px 0}
+.rname{font-size:14px;font-weight:500}
+.track{position:relative;height:22px;background:var(--lapis-soft);border-radius:2px;overflow:hidden}
+.fill{position:absolute;inset:0 auto 0 0;background:var(--lapis);border-radius:2px;transition:width .18s ease,background .18s ease}
+.fill.slack{background:var(--slack)}
+.rval{font-size:14px;text-align:right;font-variant-numeric:tabular-nums;color:var(--ink-2);font-weight:500}
+.state{font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3)}
+.verdict{margin-top:22px;padding:15px 17px;border-left:3px solid var(--lapis);background:var(--lapis-soft);font-size:15px;line-height:1.5;border-radius:0 3px 3px 0}
+@media(max-width:520px){.row{grid-template-columns:110px 1fr 52px;gap:9px}.rname{font-size:13px}}
+</style>
+<div class="figwrap"><div class="wrap">
+  <div class="figtitle">What each condition has to supply</div>
+  <p class="figsub">Drag the target. Each bar shows the minimum level of that condition observed among respondents who reached it. Grey means the condition is not binding yet.</p>
+  <div class="ctl"><label for="tgt">Trust target</label><div class="readout" id="tgtOut">80<small>% of observed range</small></div></div>
+  <input type="range" id="tgt" min="0" max="100" step="5" value="80" aria-label="Trust target as a percentage of the observed range">
+  <div class="bars" id="bars"></div>
+  <div class="verdict" id="verdict"></div>
+</div></div>
+
+<style>
+.tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:20px}
+.tab{font-family:var(--ui);font-size:13.5px;font-weight:500;padding:7px 13px;border:1px solid var(--rule);background:transparent;color:var(--ink-2);border-radius:3px;cursor:pointer}
+.tab[aria-selected=true]{background:var(--lapis);border-color:var(--lapis);color:#fff}
+.tab:focus-visible{outline:2px solid var(--lapis);outline-offset:2px}
+.scatwrap{display:grid;grid-template-columns:1fr 182px;gap:26px;align-items:start}
+@media(max-width:620px){.scatwrap{grid-template-columns:1fr}}
+.stat{border-top:2px solid var(--lapis);padding-top:10px;margin-bottom:18px}
+.stat .k{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+.stat .v{font-family:var(--display);font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1}
+.stat .n{font-size:13px;color:var(--ink-2);margin-top:3px;line-height:1.45}
+svg{display:block;width:100%;height:auto}
+</style>
+<section><div class="wrap">
+  <h2>The empty corner</h2>
+  <p class="body">Each point is one respondent. The step line is the ceiling: the highest trust anyone reported at that level of the condition. The shaded region above it is empty — not sparse, empty. Its size relative to the whole plot is the effect size.</p>
+  <div class="tabs" id="tabs" role="tablist"></div>
+  <div class="scatwrap">
+    <div><svg id="scat" viewBox="0 0 520 400" role="img" aria-labelledby="scatTitle"><title id="scatTitle">Scatter of one condition against trust, with the ceiling line and empty zone</title></svg></div>
+    <div>
+      <div class="stat"><div class="k">Effect size d</div><div class="v" id="dVal"></div><div class="n" id="dNote"></div></div>
+      <div class="stat"><div class="k">Correlation r</div><div class="v" id="rVal"></div><div class="n">The average-effect view, for comparison.</div></div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+footer{border-top:1px solid var(--rule);padding:34px 0 64px;font-size:14px;color:var(--ink-2)}
+footer h3{font-family:var(--ui);font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);margin-bottom:10px;font-weight:600}
+footer p{margin:0 0 12px;max-width:40em}
+</style>
+<footer><div class="wrap">
+  <h3>Method and data</h3>
+  <p>241 consumers of AI-priced platforms in Malaysia, after removing eleven cases flagged for straight-lining or duplication from 252 collected. Constructs measured on five-point scales: transparency and fairness four items each, AI awareness four, technology literacy three, trust four. Reliabilities &#945; = 0.74 to 0.85.</p>
+  <p>Ceilings estimated by CE-FDH. Effect size <em>d</em> is the empty zone as a proportion of the scope. All four conditions significant by permutation test at 10,000 draws; technology literacy <em>p</em> = 0.003, the rest <em>p</em> &lt; 0.001. Bottleneck levels are percentages of each variable&#8217;s observed range.</p>
+  <p>From a manuscript under review, <em>What High Consumer Trust in AI-Driven Pricing Requires: Transparency, Fairness and AI Awareness as Necessary Conditions</em>.</p>
+  <p>The same survey underlies a published companion study of average effects, where transparency and fairness are modelled as predictors of trust rather than as conditions: Frough, E. M., Hassan, H., &amp; Nathan, R. J. (2027). <em>Fairness in AI-driven pricing: The role of trust in predicting purchase and loyalty</em>. Gadjah Mada International Journal of Business, 29(1), 97&#8211;120. That paper models all 252 responses; the necessity analysis here uses the 241 that survive the cleaning protocol, because a ceiling line is sensitive to single points.</p>
+</div></footer>
+
+<script>
+const D = {"n": 241, "trust": {"min": 1.0, "max": 5.0}, "conditions": [{"name": "Transparency", "d": 0.321, "xmin": 1.25, "xmax": 5.0, "peers": [[1.25, 2.25], [2.5, 3.25], [2.75, 4.0], [3.25, 4.25], [3.5, 4.5], [4.0, 5.0]], "bottleneck": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 33.3, 33.3, 33.3, 33.3, 33.3, 40.0, 40.0, 40.0, 40.0, 53.3, 60.0, 73.3, 73.3, 73.3], "r": 0.431, "cells": [[1.25, 2.25, 1], [1.5, 2.0, 1], [2.0, 1.75, 1], [2.0, 2.25, 1], [2.25, 1.5, 1], [2.25, 2.25, 1], [2.5, 1.5, 1], [2.5, 2.0, 1], [2.5, 2.5, 1], [2.5, 2.75, 2], [2.5, 3.0, 1], [2.5, 3.25, 2], [2.75, 1.5, 1], [2.75, 2.0, 4], [2.75, 2.25, 1], [2.75, 2.75, 1], [2.75, 3.0, 1], [2.75, 3.25, 3], [2.75, 3.5, 1], [2.75, 4.0, 1], [3.0, 2.0, 2], [3.0, 2.25, 1], [3.0, 2.5, 2], [3.0, 2.75, 2], [3.0, 3.0, 7], [3.0, 3.25, 2], [3.0, 3.5, 2], [3.0, 3.75, 3], [3.25, 1.0, 1], [3.25, 1.75, 1], [3.25, 2.25, 1], [3.25, 2.5, 3], [3.25, 2.75, 4], [3.25, 3.0, 4], [3.25, 3.25, 5], [3.25, 3.5, 7], [3.25, 3.75, 1], [3.25, 4.0, 2], [3.25, 4.25, 1], [3.5, 1.25, 1], [3.5, 1.5, 1], [3.5, 1.75, 1], [3.5, 2.5, 2], [3.5, 2.75, 4], [3.5, 3.0, 4], [3.5, 3.25, 6], [3.5, 3.5, 6], [3.5, 3.75, 6], [3.5, 4.0, 2], [3.5, 4.25, 2], [3.5, 4.5, 1], [3.75, 1.5, 1], [3.75, 2.0, 1], [3.75, 2.25, 1], [3.75, 2.5, 1], [3.75, 2.75, 2], [3.75, 3.0, 5], [3.75, 3.25, 4], [3.75, 3.5, 6], [3.75, 3.75, 10], [3.75, 4.0, 7], [3.75, 4.25, 5], [4.0, 2.75, 1], [4.0, 3.25, 4], [4.0, 3.5, 4], [4.0, 3.75, 5], [4.0, 4.0, 13], [4.0, 4.25, 4], [4.0, 4.5, 1], [4.0, 5.0, 2], [4.25, 1.5, 1], [4.25, 1.75, 1], [4.25, 2.75, 1], [4.25, 3.0, 2], [4.25, 3.25, 1], [4.25, 3.5, 1], [4.25, 3.75, 8], [4.25, 4.0, 6], [4.25, 4.25, 7], [4.25, 4.5, 1], [4.25, 4.75, 1], [4.5, 1.25, 1], [4.5, 2.25, 1], [4.5, 2.5, 1], [4.5, 2.75, 1], [4.5, 3.0, 2], [4.5, 3.25, 1], [4.5, 3.5, 1], [4.5, 4.0, 2], [4.5, 4.25, 1], [4.5, 4.75, 2], [4.5, 5.0, 1], [4.75, 2.25, 1], [4.75, 4.0, 1], [5.0, 1.25, 1], [5.0, 1.75, 1], [5.0, 5.0, 2]]}, {"name": "Fairness", "d": 0.214, "xmin": 2.0, "xmax": 5.0, "peers": [[2.0, 2.75], [2.25, 3.0], [2.5, 3.5], [3.0, 4.0], [3.5, 4.25], [3.75, 4.75], [4.0, 5.0]], "bottleneck": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 8.3, 8.3, 16.7, 16.7, 33.3, 33.3, 33.3, 50.0, 58.3, 58.3, 66.7, 66.7], "r": 0.439, "cells": [[2.0, 2.25, 1], [2.0, 2.75, 1], [2.25, 1.5, 1], [2.25, 1.75, 1], [2.25, 2.0, 1], [2.25, 2.75, 2], [2.25, 3.0, 1], [2.5, 1.0, 1], [2.5, 1.25, 1], [2.5, 2.0, 1], [2.5, 2.25, 1], [2.5, 2.5, 1], [2.5, 2.75, 2], [2.5, 3.0, 5], [2.5, 3.5, 1], [2.75, 1.5, 1], [2.75, 2.0, 3], [2.75, 2.25, 2], [2.75, 2.5, 2], [2.75, 2.75, 3], [2.75, 3.0, 2], [2.75, 3.25, 5], [2.75, 3.5, 3], [3.0, 1.25, 1], [3.0, 2.0, 1], [3.0, 2.25, 2], [3.0, 2.5, 3], [3.0, 2.75, 3], [3.0, 3.0, 7], [3.0, 3.25, 6], [3.0, 3.5, 2], [3.0, 3.75, 1], [3.0, 4.0, 1], [3.25, 2.5, 2], [3.25, 2.75, 3], [3.25, 3.0, 5], [3.25, 3.25, 4], [3.25, 3.5, 1], [3.25, 3.75, 4], [3.25, 4.0, 3], [3.5, 1.75, 1], [3.5, 2.0, 2], [3.5, 2.25, 2], [3.5, 2.5, 2], [3.5, 3.0, 3], [3.5, 3.25, 6], [3.5, 3.5, 9], [3.5, 3.75, 6], [3.5, 4.0, 3], [3.5, 4.25, 2], [3.75, 1.75, 1], [3.75, 2.75, 1], [3.75, 3.0, 1], [3.75, 3.25, 4], [3.75, 3.5, 4], [3.75, 3.75, 10], [3.75, 4.0, 5], [3.75, 4.25, 9], [3.75, 4.5, 1], [3.75, 4.75, 1], [4.0, 1.5, 1], [4.0, 2.75, 1], [4.0, 3.0, 1], [4.0, 3.25, 1], [4.0, 3.5, 4], [4.0, 3.75, 8], [4.0, 4.0, 14], [4.0, 4.25, 7], [4.0, 4.5, 1], [4.0, 4.75, 1], [4.0, 5.0, 2], [4.25, 1.75, 2], [4.25, 2.75, 1], [4.25, 3.0, 1], [4.25, 3.25, 1], [4.25, 3.5, 3], [4.25, 3.75, 3], [4.25, 4.0, 3], [4.25, 4.25, 1], [4.25, 4.5, 1], [4.5, 1.5, 2], [4.5, 2.25, 1], [4.5, 3.5, 1], [4.5, 4.0, 3], [4.5, 4.25, 1], [4.75, 1.25, 1], [4.75, 2.0, 1], [4.75, 2.75, 1], [4.75, 3.25, 1], [4.75, 3.75, 1], [4.75, 4.0, 1], [4.75, 4.75, 1], [4.75, 5.0, 1], [5.0, 1.5, 1], [5.0, 4.0, 1], [5.0, 5.0, 2]]}, {"name": "AI awareness", "d": 0.21, "xmin": 1.5, "xmax": 5.0, "peers": [[1.5, 2.75], [2.0, 3.25], [2.25, 4.0], [3.25, 4.25], [3.75, 5.0]], "bottleneck": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 14.3, 14.3, 14.3, 21.4, 21.4, 21.4, 21.4, 50.0, 64.3, 64.3, 64.3, 64.3], "r": 0.499, "cells": [[1.5, 2.75, 1], [1.75, 1.75, 1], [2.0, 1.25, 1], [2.0, 1.75, 1], [2.0, 2.25, 1], [2.0, 3.0, 1], [2.0, 3.25, 1], [2.25, 1.0, 1], [2.25, 2.0, 2], [2.25, 2.75, 1], [2.25, 3.0, 1], [2.25, 3.25, 1], [2.25, 3.5, 1], [2.25, 4.0, 1], [2.5, 1.25, 1], [2.5, 2.0, 1], [2.5, 2.25, 2], [2.5, 2.5, 2], [2.5, 2.75, 2], [2.5, 3.0, 2], [2.75, 1.5, 1], [2.75, 2.0, 2], [2.75, 2.25, 1], [2.75, 2.5, 2], [2.75, 2.75, 1], [2.75, 3.0, 5], [2.75, 3.25, 3], [2.75, 3.5, 1], [2.75, 3.75, 1], [2.75, 4.0, 2], [3.0, 1.75, 2], [3.0, 2.0, 3], [3.0, 2.25, 1], [3.0, 2.75, 5], [3.0, 3.0, 5], [3.0, 3.25, 4], [3.0, 3.5, 3], [3.0, 3.75, 2], [3.0, 4.0, 1], [3.25, 2.5, 3], [3.25, 3.0, 2], [3.25, 3.25, 4], [3.25, 3.5, 1], [3.25, 3.75, 3], [3.25, 4.25, 1], [3.5, 1.5, 2], [3.5, 1.75, 1], [3.5, 2.5, 1], [3.5, 2.75, 3], [3.5, 3.0, 7], [3.5, 3.25, 3], [3.5, 3.5, 5], [3.5, 3.75, 4], [3.5, 4.0, 4], [3.5, 4.25, 4], [3.75, 1.25, 1], [3.75, 1.5, 1], [3.75, 2.25, 1], [3.75, 2.5, 1], [3.75, 3.0, 2], [3.75, 3.25, 7], [3.75, 3.5, 7], [3.75, 3.75, 8], [3.75, 4.0, 8], [3.75, 4.25, 2], [3.75, 4.5, 2], [3.75, 5.0, 1], [4.0, 2.0, 1], [4.0, 2.25, 1], [4.0, 2.5, 1], [4.0, 2.75, 2], [4.0, 3.25, 3], [4.0, 3.5, 7], [4.0, 3.75, 10], [4.0, 4.0, 11], [4.0, 4.25, 8], [4.0, 4.5, 1], [4.0, 4.75, 2], [4.0, 5.0, 1], [4.25, 1.5, 2], [4.25, 2.25, 2], [4.25, 2.75, 2], [4.25, 3.0, 1], [4.25, 3.25, 1], [4.25, 3.5, 1], [4.25, 3.75, 5], [4.25, 4.0, 4], [4.25, 4.25, 4], [4.25, 5.0, 1], [4.5, 2.75, 1], [4.5, 3.5, 2], [4.5, 4.0, 2], [4.5, 4.25, 1], [4.5, 5.0, 1], [4.75, 3.25, 1], [4.75, 4.0, 1], [4.75, 4.75, 1], [5.0, 5.0, 1]]}, {"name": "Technology literacy", "d": 0.125, "xmin": 2.0, "xmax": 5.0, "peers": [[2.0, 4.0], [3.333, 4.5], [3.667, 5.0]], "bottleneck": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 44.4, 44.4, 55.6, 55.6, 55.6], "r": 0.259, "cells": [[2.0, 1.5, 2], [2.0, 2.0, 1], [2.0, 2.25, 1], [2.0, 4.0, 1], [2.333, 1.25, 1], [2.333, 1.5, 1], [2.333, 2.0, 1], [2.333, 2.75, 1], [2.333, 3.25, 2], [2.333, 3.5, 1], [2.333, 3.75, 1], [2.667, 2.0, 3], [2.667, 2.25, 2], [2.667, 2.5, 2], [2.667, 2.75, 2], [2.667, 3.0, 1], [2.667, 3.25, 4], [2.667, 3.5, 4], [2.667, 4.0, 1], [3.0, 1.0, 1], [3.0, 1.5, 1], [3.0, 2.25, 1], [3.0, 2.5, 3], [3.0, 2.75, 4], [3.0, 3.0, 10], [3.0, 3.25, 3], [3.0, 3.5, 2], [3.0, 4.0, 3], [3.333, 2.25, 1], [3.333, 2.5, 2], [3.333, 2.75, 2], [3.333, 3.0, 7], [3.333, 3.25, 6], [3.333, 3.5, 3], [3.333, 3.75, 7], [3.333, 4.0, 1], [3.333, 4.25, 2], [3.333, 4.5, 1], [3.667, 1.25, 1], [3.667, 2.0, 1], [3.667, 2.5, 2], [3.667, 2.75, 3], [3.667, 3.0, 2], [3.667, 3.25, 7], [3.667, 3.5, 6], [3.667, 3.75, 8], [3.667, 4.0, 4], [3.667, 4.25, 6], [3.667, 4.75, 1], [3.667, 5.0, 2], [4.0, 2.0, 1], [4.0, 2.25, 2], [4.0, 2.75, 2], [4.0, 3.0, 2], [4.0, 3.25, 2], [4.0, 3.5, 5], [4.0, 3.75, 13], [4.0, 4.0, 16], [4.0, 4.25, 10], [4.0, 4.75, 1], [4.0, 5.0, 1], [4.333, 1.75, 2], [4.333, 2.0, 1], [4.333, 2.25, 1], [4.333, 2.75, 3], [4.333, 3.0, 3], [4.333, 3.25, 3], [4.333, 3.5, 1], [4.333, 3.75, 3], [4.333, 4.0, 5], [4.333, 4.25, 2], [4.333, 4.5, 2], [4.667, 1.25, 1], [4.667, 1.5, 2], [4.667, 1.75, 2], [4.667, 2.25, 1], [4.667, 2.5, 1], [4.667, 2.75, 1], [4.667, 3.5, 3], [4.667, 3.75, 1], [5.0, 1.75, 1], [5.0, 2.0, 1], [5.0, 3.0, 1], [5.0, 3.25, 1], [5.0, 3.5, 3], [5.0, 4.0, 3], [5.0, 4.75, 1], [5.0, 5.0, 2]]}]};
+const C = D.conditions, fmtd = v => v.toFixed(3);
+const band = v => v < 0.1 ? "small" : v < 0.3 ? "medium" : "large";
+
+/* ---- bottleneck bars ---- */
+const bars = document.getElementById("bars");
+C.forEach((c,i)=>{
+  const r = document.createElement("div"); r.className = "row";
+  r.innerHTML = '<div class="rname">'+c.name+'</div>'+
+    '<div class="track"><div class="fill" id="f'+i+'"></div></div>'+
+    '<div class="rval" id="v'+i+'"></div>';
+  bars.appendChild(r);
+});
+const tgt = document.getElementById("tgt");
+function drawBars(){
+  const lv = +tgt.value, idx = lv/5;
+  document.getElementById("tgtOut").innerHTML = lv + '<small>% of observed range</small>';
+  let binding = [], slack = 0;
+  C.forEach((c,i)=>{
+    const b = c.bottleneck[idx];
+    const f = document.getElementById("f"+i), v = document.getElementById("v"+i);
+    if(b === null || b === 0){ f.style.width = "0%"; f.classList.add("slack");
+      v.innerHTML = '<span class="state">none</span>'; slack++; }
+    else { f.style.width = b + "%"; f.classList.remove("slack");
+      v.textContent = b.toFixed(0) + "%"; binding.push((c.name==="AI awareness"?c.name:c.name.toLowerCase())+" at "+b.toFixed(0)+"%"); }
+  });
+  const V = document.getElementById("verdict");
+  if(!binding.length) V.textContent = "At this level nothing binds. Trust this low is reachable from any starting point, which is why averages describe it well.";
+  else V.innerHTML = "To reach <strong>"+lv+"%</strong> trust a respondent needed at least "+
+    binding.slice(0,-1).join(", ") + (binding.length>1 ? " and " : "") + binding.slice(-1) +
+    ". No one cleared it while below any of these." + (slack ? " The remaining condition is not yet binding." : "");
+}
+tgt.addEventListener("input", drawBars); drawBars();
+
+/* ---- ceiling scatter ---- */
+const tabs = document.getElementById("tabs");
+let sel = 0;
+C.forEach((c,i)=>{
+  const b = document.createElement("button");
+  b.className = "tab"; b.type = "button"; b.role = "tab"; b.textContent = c.name;
+  b.setAttribute("aria-selected", i===0);
+  b.onclick = () => { sel = i; [...tabs.children].forEach((t,j)=>t.setAttribute("aria-selected", j===i)); drawScat(); };
+  tabs.appendChild(b);
+});
+function drawScat(){
+  const c = C[sel], W=520, H=400, M={t:14,r:16,b:46,l:52};
+  const x0=c.xmin, x1=c.xmax, y0=D.trust.min, y1=D.trust.max;
+  const X = v => M.l + (v-x0)/(x1-x0)*(W-M.l-M.r);
+  const Y = v => H-M.b - (v-y0)/(y1-y0)*(H-M.t-M.b);
+  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const ink3 = css("--ink-3"), rule = css("--rule"), lapis = css("--lapis"), soft = css("--lapis-soft");
+  let s = "";
+  // empty-zone polygon above the step ceiling
+  let pts = [[X(x0),Y(y1)]];
+  c.peers.forEach((p,i)=>{ pts.push([X(i===0?x0:p[0]), Y(p[1])]); pts.push([X(i===0?x0:p[0]), Y(p[1])]); });
+  let poly = "M "+X(x0)+" "+Y(y1)+" ";
+  let prevY = null;
+  c.peers.forEach((p,i)=>{ const px = X(i===0 ? x0 : p[0]), py = Y(p[1]);
+    if(prevY!==null) poly += "L "+px+" "+prevY+" ";
+    poly += "L "+px+" "+py+" "; prevY = py; });
+  poly += "L "+X(x1)+" "+prevY+" L "+X(x1)+" "+Y(y1)+" Z";
+  s += '<path d="'+poly+'" fill="'+soft+'" opacity="0.85"/>';
+  // grid
+  for(let k=0;k<=4;k++){ const gy = M.t + k*(H-M.t-M.b)/4;
+    s += '<line x1="'+M.l+'" y1="'+gy+'" x2="'+(W-M.r)+'" y2="'+gy+'" stroke="'+rule+'" stroke-width="1"/>'; }
+  // points
+  // cells are [x, y, count]: one dot per occupied lattice position, its opacity
+  // matching what count overlapping dots at 0.5 would composite to.
+  c.cells.forEach(p=>{ const a = 1 - Math.pow(0.5, p[2]);
+    s += '<circle cx="'+X(p[0]).toFixed(1)+'" cy="'+Y(p[1]).toFixed(1)+'" r="3.1" fill="'+ink3+'" opacity="'+a.toFixed(3)+'"/>'; });
+  // ceiling step line
+  let d2 = ""; prevY = null;
+  c.peers.forEach((p,i)=>{ const px = X(i===0 ? x0 : p[0]), py = Y(p[1]);
+    d2 += (i===0 ? "M " : (prevY!==null ? "L "+px+" "+prevY+" L " : "L ")) + px + " " + py + " "; prevY = py; });
+  d2 += "L "+X(x1)+" "+prevY;
+  s += '<path d="'+d2+'" fill="none" stroke="'+lapis+'" stroke-width="2.2" stroke-linejoin="miter"/>';
+  // axes
+  s += '<line x1="'+M.l+'" y1="'+(H-M.b)+'" x2="'+(W-M.r)+'" y2="'+(H-M.b)+'" stroke="'+ink3+'" stroke-width="1"/>';
+  s += '<line x1="'+M.l+'" y1="'+M.t+'" x2="'+M.l+'" y2="'+(H-M.b)+'" stroke="'+ink3+'" stroke-width="1"/>';
+  const lab = (t,x,y,a) => '<text x="'+x+'" y="'+y+'" fill="'+ink3+'" font-size="12" font-family="IBM Plex Sans,sans-serif" text-anchor="'+a+'">'+t+'</text>';
+  s += lab(x0.toFixed(1), M.l, H-M.b+19, "middle") + lab(x1.toFixed(1), W-M.r, H-M.b+19, "middle");
+  s += lab(y0.toFixed(1), M.l-9, Y(y0)+4, "end") + lab(y1.toFixed(1), M.l-9, Y(y1)+4, "end");
+  s += lab(c.name+" \u2192", (M.l+W-M.r)/2, H-10, "middle");
+  s += '<text transform="translate(15,'+((M.t+H-M.b)/2)+') rotate(-90)" fill="'+ink3+'" font-size="12" font-family="IBM Plex Sans,sans-serif" text-anchor="middle">Trust \u2192</text>';
+  s += '<text x="'+(M.l+14)+'" y="'+(M.t+22)+'" fill="'+lapis+'" font-size="12.5" font-weight="600" font-family="IBM Plex Sans,sans-serif">empty zone</text>';
+  document.getElementById("scat").innerHTML =
+    '<title id="scatTitle">Scatter of '+c.name+' against trust with the ceiling line; the zone above it holds no observations</title>' + s;
+  document.getElementById("dVal").textContent = fmtd(c.d);
+  document.getElementById("dNote").textContent = "A " + band(c.d) + " effect. The empty zone is " +
+    (c.d*100).toFixed(1) + "% of the plot.";
+  document.getElementById("rVal").textContent = c.r.toFixed(2);
+}
+drawScat();
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", drawScat);
+</script>
+</body>
+</html>

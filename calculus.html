@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Privacy Calculus</title>
+<meta name="claude:search" content="An interactive piece about the privacy calculus in AI chatbot use, built from a survey of 594 Malaysian cafe customers. A five by five grid shows average trust at every combination of perceived benefit and perceived privacy risk, and a selector holds risk constant so you can watch benefit buy trust back. Resembles a research figure made manipulable or a data-journalism explainer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* same system as the NCA piece: lapis accent, warm paper, serif display + plex sans; reading column with full-bleed figure */
+:root{
+  --paper:#FBFAF7; --raised:#FFFFFF; --ink:#16181D; --ink-2:#51565F; --ink-3:#8A9099;
+  --rule:#E3E0D9; --lapis:#1B4FA0; --lapis-soft:#E8EEF8; --warn:#A8325A;
+  --display:"Source Serif 4",Georgia,serif; --ui:"IBM Plex Sans",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#13151A; --raised:#1B1E25; --ink:#ECEAE5; --ink-2:#A8ADB6; --ink-3:#737983;
+  --rule:#2C3039; --lapis:#79A6EE; --lapis-soft:#1D2A42; --warn:#E78BAC; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --paper:#13151A; --raised:#1B1E25; --ink:#ECEAE5; --ink-2:#A8ADB6; --ink-3:#737983;
+  --rule:#2C3039; --lapis:#79A6EE; --lapis-soft:#1D2A42; --warn:#E78BAC; color-scheme:dark;}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--ui);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+h1,h2{font-family:var(--display);text-wrap:balance;margin:0}
+</style>
+</head>
+<body>
+
+<style>
+header.top{padding:72px 0 8px}
+.eyebrow{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--lapis);font-weight:600;margin-bottom:18px}
+h1{font-size:clamp(34px,6vw,54px);line-height:1.04;font-weight:700;letter-spacing:-.02em}
+.standfirst{font-family:var(--display);font-size:clamp(18px,2.4vw,21px);line-height:1.5;color:var(--ink-2);margin:22px 0 0;max-width:36em}
+.byline{margin-top:26px;padding-top:16px;border-top:1px solid var(--rule);font-size:13px;color:var(--ink-3);display:flex;flex-wrap:wrap;gap:6px 18px}
+</style>
+<header class="top"><div class="wrap">
+  <div class="eyebrow">Privacy calculus</div>
+  <h1>What people will trade for a faster coffee</h1>
+  <p class="standfirst">Users of AI chatbots are not simply privacy-averse. They run a calculation, and it has a visible shape. 594 caf&#233; customers in Malaysia, and the exchange rate between risk and benefit.</p>
+  <div class="byline"><span>Eid Mohammad Frough</span><span>Independent Researcher, Kuala Lumpur</span><span>n = 594</span></div>
+</div></header>
+
+<style>
+section{padding:44px 0}
+h2{font-size:clamp(23px,3.4vw,30px);line-height:1.2;font-weight:600;letter-spacing:-.01em;margin-bottom:14px}
+p.body{margin:0 0 16px;max-width:36em}
+.lede::first-letter{font-family:var(--display);font-size:3.1em;float:left;line-height:.82;padding:4px 10px 0 0;color:var(--lapis);font-weight:700}
+</style>
+<section><div class="wrap">
+  <p class="body lede">Privacy research often treats concern as a brake: the more worried people are, the less they engage. The privacy calculus says something more awkward. People weigh what they give up against what they get, and will accept a system they distrust if it is useful enough.</p>
+  <p class="body">If that is right, the two forces should be visible at once rather than one cancelling the other. Perceived privacy risk should push trust down, perceived benefit should pull it up, and the interesting question is the rate of exchange: how much benefit is needed to offset a given amount of risk.</p>
+</div></section>
+
+<style>
+.figwrap{background:var(--raised);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:38px 0}
+.figtitle{font-family:var(--display);font-size:20px;font-weight:600;margin-bottom:4px}
+.figsub{font-size:14px;color:var(--ink-2);margin:0 0 26px;max-width:34em}
+.gridwrap{display:grid;grid-template-columns:auto 1fr;gap:8px}
+.ylab{writing-mode:vertical-rl;transform:rotate(180deg);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);font-weight:600;text-align:center;padding-right:2px}
+table.heat{border-collapse:separate;border-spacing:3px;width:100%}
+table.heat td,table.heat th{padding:0}
+th.rh{font-size:11.5px;color:var(--ink-3);font-weight:500;text-align:right;padding-right:8px;white-space:nowrap;width:1%}
+th.ch{font-size:11.5px;color:var(--ink-3);font-weight:500;padding-bottom:5px;text-align:center}
+.cell{position:relative;border-radius:3px;aspect-ratio:1.5/1;display:flex;align-items:center;justify-content:center;cursor:default;border:2px solid transparent}
+.cell span{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.cell:hover,.cell:focus-visible{border-color:var(--ink);outline:none}
+.cell.dim{opacity:.26}
+.xlab{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);font-weight:600;text-align:center;margin-top:10px}
+.tipbar{margin-top:16px;min-height:44px;font-size:14.5px;color:var(--ink-2);line-height:1.45}
+.tipbar b{color:var(--ink)}
+.rowpick{display:flex;gap:4px;flex-wrap:wrap;margin:30px 0 16px}
+.rowpick button{font-family:var(--ui);font-size:13px;font-weight:500;padding:7px 12px;border:1px solid var(--rule);background:transparent;color:var(--ink-2);border-radius:3px;cursor:pointer}
+.rowpick button[aria-pressed=true]{background:var(--lapis);border-color:var(--lapis);color:#fff}
+.rowpick button:focus-visible{outline:2px solid var(--lapis);outline-offset:2px}
+.slope{display:flex;flex-direction:column;gap:3px;margin-top:4px}
+.srow{display:grid;grid-template-columns:92px 1fr 78px;align-items:center;gap:11px;padding:5px 0}
+.sname{font-size:13px;color:var(--ink-2)}
+.strack{height:20px;background:var(--lapis-soft);border-radius:2px;position:relative;overflow:hidden}
+.sfill{position:absolute;inset:0 auto 0 0;background:var(--lapis);border-radius:2px;transition:width .2s ease}
+.sval{font-size:13px;text-align:right;font-variant-numeric:tabular-nums;color:var(--ink-2)}
+.verdict{margin-top:20px;padding:15px 17px;border-left:3px solid var(--lapis);background:var(--lapis-soft);font-size:15px;line-height:1.5;border-radius:0 3px 3px 0}
+@media(max-width:560px){.srow{grid-template-columns:74px 1fr 66px;gap:8px}.cell span{font-size:12px}}
+</style>
+<div class="figwrap"><div class="wrap">
+  <div class="figtitle">Average trust at every combination</div>
+  <p class="figsub">Rows are perceived privacy risk, columns perceived benefit, both split into five bands. Each cell is the mean trust of the respondents in it. Hover or tap a cell for its count.</p>
+  <div class="gridwrap">
+    <div class="ylab">Privacy risk &#8593;</div>
+    <div><table class="heat" id="heat"></table><div class="xlab">Perceived benefit &#8594;</div></div>
+  </div>
+  <div class="tipbar" id="tip"></div>
+
+  <div class="rowpick" id="pick" role="group" aria-label="Hold privacy risk constant"></div>
+  <div class="slope" id="slope"></div>
+  <div class="verdict" id="verdict"></div>
+</div></div>
+
+<style>
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px;margin:6px 0 10px}
+.stat{border-top:2px solid var(--lapis);padding-top:10px}
+.stat.neg{border-top-color:var(--warn)}
+.stat .k{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+.stat .v{font-family:var(--display);font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.15}
+.stat .n{font-size:13px;color:var(--ink-2);margin-top:3px;line-height:1.45}
+footer{border-top:1px solid var(--rule);padding:34px 0 64px;font-size:14px;color:var(--ink-2)}
+footer h3{font-family:var(--ui);font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);margin-bottom:10px;font-weight:600}
+footer p{margin:0 0 12px;max-width:40em}
+footer a{color:var(--lapis)}
+</style>
+<section><div class="wrap">
+  <h2>Three correlations</h2>
+  <div class="stats">
+    <div class="stat"><div class="k">Benefit &#8594; trust</div><div class="v" id="cB"></div><div class="n">The pull.</div></div>
+    <div class="stat neg"><div class="k">Privacy risk &#8594; trust</div><div class="v" id="cR"></div><div class="n">The brake. Weaker than the pull.</div></div>
+    <div class="stat"><div class="k">Marker &#8594; trust</div><div class="v" id="cM"></div><div class="n">A four-item scale about liking the colour blue, included to detect common method bias. Near zero is the result you want.</div></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <h3>Method and data</h3>
+  <p>594 Malaysian caf&#233; and coffee-shop customers with direct experience of AI chatbot ordering. Perceived benefit, perceived privacy risk and trust each measured with three five-point items; reliabilities &#945; = 0.88 to 0.92. Bands split at 2.5, 3.25, 3.75 and 4.25 so that each holds a usable number of respondents; cells report the mean trust of the respondents inside them, not a fitted surface.</p>
+  <p>The marker variable is four items about preferring the colour blue, chosen because it has no theoretical relationship to any construct in the model. Its correlation with trust is 0.008, which is the evidence that shared method rather than substance is not driving the pattern.</p>
+  <p>From Frough, E. M., Hassan, H., &amp; Nathan, R. J. (2026). AI chatbots in the food and beverage industry: Trust, privacy calculus, and customer engagement in a developing economy. <em>Computers in Human Behavior Reports</em>, 23, 101274. <a href="https://doi.org/10.1016/j.chbr.2026.101274">doi.org/10.1016/j.chbr.2026.101274</a>. The published article reports n = 595; this page uses 594 after removing two duplicate response patterns from the working file.</p>
+</div></footer>
+
+<script>
+const D = {"n": 594, "labels": ["lowest", "low", "middle", "high", "highest"], "grid": [[{"n": 71, "t": 2.88}, {"n": 38, "t": 3.54}, {"n": 38, "t": 3.99}, {"n": 13, "t": 4.0}, {"n": 20, "t": 4.63}], [{"n": 35, "t": 2.24}, {"n": 26, "t": 2.97}, {"n": 18, "t": 3.22}, {"n": 22, "t": 3.55}, {"n": 15, "t": 4.02}], [{"n": 36, "t": 2.0}, {"n": 19, "t": 2.68}, {"n": 27, "t": 3.36}, {"n": 14, "t": 3.55}, {"n": 16, "t": 3.75}], [{"n": 18, "t": 1.7}, {"n": 9, "t": 2.41}, {"n": 21, "t": 3.21}, {"n": 10, "t": 3.6}, {"n": 10, "t": 3.73}], [{"n": 31, "t": 1.48}, {"n": 18, "t": 2.04}, {"n": 19, "t": 2.46}, {"n": 20, "t": 2.97}, {"n": 30, "t": 3.44}]], "corr": {"benefit": 0.62, "risk": -0.396, "marker": 0.008}};
+const L = D.labels, G = D.grid;
+let flat = []; G.forEach(r=>r.forEach(c=>{ if(c.t!==null) flat.push(c.t); }));
+const lo = Math.min(...flat), hi = Math.max(...flat);
+const ramp = v => { const k=(v-lo)/(hi-lo);
+  return "color-mix(in oklab, var(--lapis) " + (10+k*88).toFixed(0) + "%, var(--raised))"; };
+const onLapis = v => (v-lo)/(hi-lo) > 0.45;
+
+/* heatmap: rows = risk, printed high risk at top */
+const heat = document.getElementById("heat");
+let h = "<tr><th class='rh'></th>";
+L.forEach(l => h += "<th class='ch'>"+l+"</th>"); h += "</tr>";
+for(let ri=L.length-1; ri>=0; ri--){
+  h += "<tr><th class='rh'>"+L[ri]+"</th>";
+  for(let bi=0; bi<L.length; bi++){
+    const c = G[ri][bi];
+    h += "<td><div class='cell' data-r='"+ri+"' data-b='"+bi+"' tabindex='0' "+
+         "style=\"background:"+(c.t===null?"var(--lapis-soft)":ramp(c.t))+";"+
+         (c.t!==null&&onLapis(c.t)?"color:#fff;":"")+"\">"+
+         "<span>"+(c.t===null?"&#8211;":c.t.toFixed(2))+"</span></div></td>";
+  }
+  h += "</tr>";
+}
+heat.innerHTML = h;
+
+const tip = document.getElementById("tip");
+function describe(ri,bi){
+  const c = G[ri][bi];
+  if(c.t===null){ tip.innerHTML = "No respondents fell in this combination."; return; }
+  tip.innerHTML = "Respondents reporting <b>"+L[bi]+"</b> benefit and <b>"+L[ri]+
+    "</b> privacy risk had mean trust of <b>"+c.t.toFixed(2)+"</b> out of 5. "+c.n+
+    " respondent"+(c.n===1?"":"s")+" in this cell.";
+}
+tip.innerHTML = "Hover or tap a cell.";
+heat.querySelectorAll(".cell").forEach(el=>{
+  const f = () => describe(+el.dataset.r, +el.dataset.b);
+  el.addEventListener("mouseenter", f); el.addEventListener("focus", f);
+});
+
+/* hold risk constant */
+const pick = document.getElementById("pick"), slope = document.getElementById("slope");
+let sel = L.length-1;
+L.forEach((l,i)=>{
+  const b = document.createElement("button"); b.type="button";
+  b.textContent = l.charAt(0).toUpperCase()+l.slice(1)+" risk";
+  b.setAttribute("aria-pressed", i===sel);
+  b.onclick = () => { sel = i; [...pick.children].forEach((x,j)=>x.setAttribute("aria-pressed", j===i)); draw(); };
+  pick.appendChild(b);
+});
+function draw(){
+  const row = G[sel];
+  slope.innerHTML = L.map((l,bi)=>{
+    const c = row[bi]; const w = c.t===null ? 0 : (c.t/5*100);
+    return "<div class='srow'><div class='sname'>"+l+" benefit</div>"+
+      "<div class='strack'><div class='sfill' style='width:"+w.toFixed(1)+"%'></div></div>"+
+      "<div class='sval'>"+(c.t===null?"&#8211;":c.t.toFixed(2)+"  <span style='color:var(--ink-3)'>n"+c.n+"</span>")+"</div></div>";
+  }).join("");
+  heat.querySelectorAll(".cell").forEach(el=>el.classList.toggle("dim", +el.dataset.r !== sel));
+  const lowC = row.find(c=>c.t!==null), hiC = [...row].reverse().find(c=>c.t!==null);
+  const gap = (hiC.t - lowC.t).toFixed(2);
+  const V = document.getElementById("verdict");
+  if(sel === L.length-1)
+    V.innerHTML = "At the <b>highest</b> level of perceived privacy risk, trust still climbs from <b>"+
+      lowC.t.toFixed(2)+"</b> to <b>"+hiC.t.toFixed(2)+"</b> as benefit rises \u2014 a gain of "+gap+
+      " points. Risk does not switch trust off. It raises the price of it.";
+  else
+    V.innerHTML = "Holding privacy risk at <b>"+L[sel]+"</b>, trust moves from <b>"+lowC.t.toFixed(2)+
+      "</b> to <b>"+hiC.t.toFixed(2)+"</b> across the benefit range, a gain of "+gap+" points.";
+}
+draw();
+document.getElementById("cB").textContent = "+" + D.corr.benefit.toFixed(2);
+document.getElementById("cR").textContent = D.corr.risk.toFixed(2);
+document.getElementById("cM").textContent = "+" + D.corr.marker.toFixed(3);
+</script>
+</body>
+</html>

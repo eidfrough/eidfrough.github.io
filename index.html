@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eid Mohammad Frough &#8212; Research Interfaces</title>
+<meta name="description" content="Interactive research interfaces built on original survey data: trust in AI-driven pricing, the privacy calculus in chatbot use, and sampling frames built from public records.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FBFAF7; --raised:#FFFFFF; --ink:#16181D; --ink-2:#51565F; --ink-3:#8A9099;
+  --rule:#E3E0D9; --lapis:#1B4FA0; --lapis-soft:#E8EEF8;
+  --display:"Source Serif 4",Georgia,serif; --ui:"IBM Plex Sans",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#13151A; --raised:#1B1E25; --ink:#ECEAE5; --ink-2:#A8ADB6; --ink-3:#737983;
+  --rule:#2C3039; --lapis:#79A6EE; --lapis-soft:#1D2A42; color-scheme:dark;}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--ui);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+header{padding:84px 0 0}
+.eyebrow{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--lapis);font-weight:600;margin-bottom:18px}
+h1{font-family:var(--display);font-size:clamp(34px,6vw,52px);line-height:1.05;font-weight:700;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.standfirst{font-family:var(--display);font-size:clamp(18px,2.4vw,21px);line-height:1.5;color:var(--ink-2);margin:22px 0 0;max-width:36em}
+.meta{margin-top:26px;padding-top:16px;border-top:1px solid var(--rule);font-size:13.5px;color:var(--ink-3);display:flex;flex-wrap:wrap;gap:6px 18px}
+.meta a{color:var(--ink-3);text-decoration:none;border-bottom:1px solid var(--rule)}
+.meta a:hover{color:var(--lapis);border-color:var(--lapis)}
+section{padding:46px 0 10px}
+h2{font-family:var(--display);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin:0 0 20px;font-family:var(--ui)}
+.card{display:block;text-decoration:none;color:inherit;background:var(--raised);border:1px solid var(--rule);border-radius:4px;padding:22px 24px;margin-bottom:14px;transition:border-color .16s ease,transform .16s ease}
+.card:hover{border-color:var(--lapis);transform:translateY(-1px)}
+.card:focus-visible{outline:2px solid var(--lapis);outline-offset:3px}
+.ctitle{font-family:var(--display);font-size:22px;font-weight:600;line-height:1.25;margin-bottom:7px;letter-spacing:-.01em}
+.cdesc{font-size:15px;color:var(--ink-2);line-height:1.5;margin-bottom:12px;max-width:40em}
+.ctags{font-size:12.5px;color:var(--ink-3);display:flex;flex-wrap:wrap;gap:5px 14px}
+.ctags span::before{content:"";display:inline-block}
+footer{border-top:1px solid var(--rule);margin-top:40px;padding:30px 0 70px;font-size:14px;color:var(--ink-2)}
+footer p{margin:0 0 11px;max-width:40em}
+footer a{color:var(--lapis)}
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+  <div class="eyebrow">Research Interfaces</div>
+  <h1>Eid Mohammad Frough</h1>
+  <p class="standfirst">Research on trust in consumer-facing AI systems, and on what it takes to make a finding legible to the people who have to act on it. Each piece below is built on its own survey data and can be handled rather than only read.</p>
+  <div class="meta">
+    <span>Independent Researcher, Kuala Lumpur</span>
+    <a href="https://orcid.org/0009-0004-1123-9102">ORCID</a>
+    <a href="https://scholar.google.com/citations?user=TcxDAGEAAAAJ&amp;hl=en">Google Scholar</a>
+  </div>
+</div></header>
+
+<section><div class="wrap">
+  <h2>Pieces</h2>
+
+  <a class="card" href="necessary.html">
+    <div class="ctitle">Necessary, Not Merely Helpful</div>
+    <p class="cdesc">Average effects say what moves trust on average. Necessary condition analysis says what has to be in place before high trust is possible at all. Drag a trust target and watch four conditions switch between binding and slack.</p>
+    <div class="ctags"><span>241 consumers</span><span>CE-FDH ceilings</span><span>AI-driven pricing</span></div>
+  </a>
+
+  <a class="card" href="calculus.html">
+    <div class="ctitle">The Privacy Calculus</div>
+    <p class="cdesc">Benefit and privacy risk are usually modelled as two coefficients pulling in opposite directions. Here they form a grid, every cell an observed mean, so you can hold risk at its worst and watch how much trust benefit buys back.</p>
+    <div class="ctags"><span>594 caf&#233; customers</span><span>Observed cell means</span><span>AI chatbots</span></div>
+  </a>
+
+  <a class="card" href="frame.html">
+    <div class="ctitle">Building a Frame from Nothing</div>
+    <p class="cdesc">No register exists of Malaysian firms using AI, so the population had to be constructed before anything could be measured. The funnel from public records to usable responses, then five specifications a sceptic might prefer.</p>
+    <div class="ctags"><span>147 firms</span><span>Robustness intervals</span><span>Sampling</span></div>
+  </a>
+</div></section>
+
+<footer><div class="wrap">
+  <p>All three are built on primary data collected and analysed by the author. Sources, cleaning protocols and the papers behind each piece are stated at the foot of the piece itself.</p>
+  <p>Contact and full publication list: <a href="https://orcid.org/0009-0004-1123-9102">orcid.org/0009-0004-1123-9102</a></p>
+</div></footer>
+
+</body>
+</html>

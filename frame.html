@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Building a Frame from Nothing</title>
+<meta name="claude:search" content="An interactive account of how a sampling frame of 310 Malaysian food and beverage firms was assembled from public records when no register of AI-using firms existed, and what the resulting sample can and cannot support. Shows the funnel from frame to 147 usable responses and lets you switch between five model specifications to see whether the main finding survives. Resembles a methods appendix made manipulable.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* third piece in the same system: lapis accent, warm paper, serif display + plex sans */
+:root{
+  --paper:#FBFAF7; --raised:#FFFFFF; --ink:#16181D; --ink-2:#51565F; --ink-3:#8A9099;
+  --rule:#E3E0D9; --lapis:#1B4FA0; --lapis-soft:#E8EEF8; --slack:#B9B5AC;
+  --display:"Source Serif 4",Georgia,serif; --ui:"IBM Plex Sans",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#13151A; --raised:#1B1E25; --ink:#ECEAE5; --ink-2:#A8ADB6; --ink-3:#737983;
+  --rule:#2C3039; --lapis:#79A6EE; --lapis-soft:#1D2A42; --slack:#5A5F68; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --paper:#13151A; --raised:#1B1E25; --ink:#ECEAE5; --ink-2:#A8ADB6; --ink-3:#737983;
+  --rule:#2C3039; --lapis:#79A6EE; --lapis-soft:#1D2A42; --slack:#5A5F68; color-scheme:dark;}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--ui);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+h1,h2{font-family:var(--display);text-wrap:balance;margin:0}
+</style>
+</head>
+<body>
+
+<style>
+header.top{padding:72px 0 8px}
+.eyebrow{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--lapis);font-weight:600;margin-bottom:18px}
+h1{font-size:clamp(34px,6vw,54px);line-height:1.04;font-weight:700;letter-spacing:-.02em}
+.standfirst{font-family:var(--display);font-size:clamp(18px,2.4vw,21px);line-height:1.5;color:var(--ink-2);margin:22px 0 0;max-width:36em}
+.byline{margin-top:26px;padding-top:16px;border-top:1px solid var(--rule);font-size:13px;color:var(--ink-3);display:flex;flex-wrap:wrap;gap:6px 18px}
+</style>
+<header class="top"><div class="wrap">
+  <div class="eyebrow">Sampling</div>
+  <h1>Building a frame from nothing</h1>
+  <p class="standfirst">No register exists of Malaysian firms using AI. Before anything could be measured, the population had to be constructed &#8212; and every choice made in constructing it is a choice about what the study can afterwards see.</p>
+  <div class="byline"><span>Eid Mohammad Frough</span><span>Independent Researcher, Kuala Lumpur</span><span>n = 147 firms</span></div>
+</div></header>
+
+<style>
+section{padding:44px 0}
+h2{font-size:clamp(23px,3.4vw,30px);line-height:1.2;font-weight:600;letter-spacing:-.01em;margin-bottom:14px}
+p.body{margin:0 0 16px;max-width:36em}
+.lede::first-letter{font-family:var(--display);font-size:3.1em;float:left;line-height:.82;padding:4px 10px 0 0;color:var(--lapis);font-weight:700}
+</style>
+<section><div class="wrap">
+  <p class="body lede">Survey methods textbooks begin with a sampling frame, as though one were always waiting. Often there is none. Nobody maintains a list of which food and beverage firms in Malaysia use artificial intelligence, so the first research task was not measurement but definition: deciding who counted, and then finding them.</p>
+  <p class="body">That work is usually compressed into a sentence in a methods section. It deserves more attention, because the frame decides what the findings can be about. A frame assembled from public records reaches firms that publicise themselves. Those firms are larger, more formal and more digital than the population they stand for, and no amount of careful analysis downstream repairs it.</p>
+</div></section>
+
+<style>
+.figwrap{background:var(--raised);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:38px 0}
+.figtitle{font-family:var(--display);font-size:20px;font-weight:600;margin-bottom:4px}
+.figsub{font-size:14px;color:var(--ink-2);margin:0 0 26px;max-width:34em}
+.step{display:grid;grid-template-columns:86px 1fr;gap:16px;align-items:start;padding:13px 0;border-top:1px solid var(--rule)}
+.step:first-child{border-top:none}
+.stepn{font-family:var(--display);font-size:27px;font-weight:700;color:var(--lapis);font-variant-numeric:tabular-nums;line-height:1.1;text-align:right}
+.stepn.none{font-size:15px;color:var(--ink-3);font-weight:400;font-family:var(--ui);padding-top:6px}
+.stepk{font-size:15px;font-weight:600;margin-bottom:2px}
+.stepnote{font-size:13.5px;color:var(--ink-2);line-height:1.45}
+.sub{margin:22px 0 0;padding:17px 19px;background:var(--lapis-soft);border-radius:3px}
+.sub h4{font-family:var(--ui);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin:0 0 11px;font-weight:600}
+.srow{display:grid;grid-template-columns:1fr 54px;gap:10px;font-size:14px;padding:3px 0;color:var(--ink-2)}
+.srow b{color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+</style>
+<div class="figwrap"><div class="wrap">
+  <div class="figtitle">From public records to 147 firms</div>
+  <p class="figsub">Each step discards. What survives is not a random sample of Malaysian F&amp;B SMEs; it is the set of firms that could be found, were willing, and answered completely.</p>
+  <div id="funnel"></div>
+  <div class="sub">
+    <h4>How the 310 were graded</h4>
+    <div id="tiers"></div>
+    <p style="font-size:13.5px;color:var(--ink-2);margin:11px 0 0;line-height:1.45">Public evidence mostly concerns digital rather than AI systems, so every tier was invited and AI use was established by screening items instead of by the frame.</p>
+  </div>
+  <div class="sub">
+    <h4>What the 60 removed submissions were</h4>
+    <div id="clean"></div>
+  </div>
+</div></div>
+
+<style>
+.tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:22px}
+.tab{font-family:var(--ui);font-size:13px;font-weight:500;padding:7px 12px;border:1px solid var(--rule);background:transparent;color:var(--ink-2);border-radius:3px;cursor:pointer}
+.tab[aria-selected=true]{background:var(--lapis);border-color:var(--lapis);color:#fff}
+.tab:focus-visible{outline:2px solid var(--lapis);outline-offset:2px}
+.specnote{font-size:14px;color:var(--ink-2);margin:0 0 20px;min-height:42px;max-width:36em}
+.ci{margin:4px 0 26px}
+.cirow{display:grid;grid-template-columns:118px 1fr;gap:14px;align-items:center;margin-bottom:9px}
+.cilab{font-size:13.5px;color:var(--ink-2)}
+.cibar{position:relative;height:40px}
+.citrack{position:absolute;left:0;right:0;top:19px;height:1px;background:var(--rule)}
+.cizero{position:absolute;top:4px;bottom:4px;width:1px;background:var(--ink-3)}
+.ciband{position:absolute;top:13px;height:13px;background:var(--lapis-soft);border-radius:2px;transition:left .22s ease,width .22s ease}
+.ciband.neg{background:#E8E5DE}
+.cidot{position:absolute;top:13px;width:13px;height:13px;border-radius:50%;background:var(--lapis);margin-left:-6.5px;transition:left .22s ease}
+.cidot.neg{background:var(--slack)}
+.civ{position:absolute;top:-5px;font-size:12.5px;font-variant-numeric:tabular-nums;color:var(--ink-2);transform:translateX(-50%);white-space:nowrap}
+.axis{position:relative;height:17px;font-size:11.5px;color:var(--ink-3);margin-left:132px}
+.axis span{position:absolute;transform:translateX(-50%)}
+.verdict{padding:15px 17px;border-left:3px solid var(--lapis);background:var(--lapis-soft);font-size:15px;line-height:1.5;border-radius:0 3px 3px 0}
+@media(max-width:560px){.cirow{grid-template-columns:86px 1fr;gap:9px}.axis{margin-left:95px}}
+</style>
+<section><div class="wrap">
+  <h2>Does the finding survive the choices?</h2>
+  <p class="body">A frame built by hand invites the obvious objection: the result is an artefact of who got in. The answer is to re-estimate under the exclusions a sceptic would propose and show the coefficient and its interval each time. Switch between the specifications.</p>
+  <div class="tabs" id="tabs" role="tablist"></div>
+  <p class="specnote" id="note"></p>
+  <div class="ci">
+    <div class="cirow"><div class="cilab">Assimilation depth</div><div class="cibar" id="barA"></div></div>
+    <div class="cirow"><div class="cilab">Tool breadth</div><div class="cibar" id="barB"></div></div>
+    <div class="axis" id="axis"></div>
+  </div>
+  <div class="verdict" id="verdict"></div>
+</div></section>
+
+<style>
+footer{border-top:1px solid var(--rule);padding:34px 0 64px;font-size:14px;color:var(--ink-2)}
+footer h3{font-family:var(--ui);font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);margin-bottom:10px;font-weight:600}
+footer p{margin:0 0 12px;max-width:40em}
+</style>
+<footer><div class="wrap">
+  <h3>Method and data</h3>
+  <p>Firm-level survey of Malaysian food and beverage SMEs, one key informant per firm, August to November 2026. Partial least squares structural equation modelling; coefficients are standardised path estimates with 95&#37; bootstrap confidence intervals. All figures are from the manuscript&#8217;s hypothesis and robustness tables.</p>
+  <p>The limits are stated rather than managed: the sample is purposive rather than representative, the frame over-represents larger and more visible firms, and no reliable response rate can be calculated because invitations could be forwarded within firms and outreach was not logged by channel.</p>
+  <p>From a manuscript under review, <em>From adoption to value: AI assimilation depth and sustained AI value in SMEs</em>, Industrial Management &amp; Data Systems.</p>
+</div></footer>
+
+<script>
+const D = {"funnel": [{"k": "Public sources searched", "v": null, "note": "Government digitalisation programme lists, trade and halal directories, stock-exchange filings, company websites"}, {"k": "Sampling frame built", "v": 310, "note": "F&B manufacturers and processors across Kuala Lumpur, Selangor and seven other cities"}, {"k": "Invitations sent", "v": 390, "note": "Written invitation to the frame, plus in-person fieldwork at more than eighty outlets"}, {"k": "Submissions received", "v": 207, "note": "One key informant per firm, August to November 2026"}, {"k": "Usable responses", "v": 147, "note": "After a documented cleaning protocol"}], "tiers": [{"k": "Documented evidence of digital or AI operations", "v": 50}, {"k": "Structural indicators only, such as size", "v": 73}, {"k": "Directory listing only", "v": 187}], "clean": [{"k": "No item responses", "v": 48, "note": "Exited at consent or a screening item, or submitted a blank form"}, {"k": "Straight-line responses", "v": 7, "note": "Identical answer on all 48 substantive items"}, {"k": "Above the SME employee threshold", "v": 4, "note": "More than 200 full-time employees"}, {"k": "Duplicate submission", "v": 1, "note": ""}], "specs": [{"name": "Main model", "n": 147, "note": "All usable responses, formative AAD measure", "b": 0.392, "lo": 0.185, "hi": 0.613}, {"name": "Without doubtful AI users", "n": 131, "note": "Firms whose only reported categories could be served by conventional software are removed", "b": 0.385, "lo": 0.178, "hi": 0.606}, {"name": "Established adopters only", "n": 108, "note": "At least one year of AI use", "b": 0.351, "lo": 0.101, "hi": 0.605}, {"name": "Excluding “other” positions", "n": 131, "note": "Respondents who did not name a defined role are removed", "b": 0.347, "lo": 0.138, "hi": 0.569}, {"name": "Global depth measure", "n": 147, "note": "Three global items replace the formative AAD construct", "b": 0.385, "lo": 0.198, "hi": 0.556}], "breadth": [{"name": "Main model", "n": 147, "b": -0.064, "lo": -0.205, "hi": 0.083}, {"name": "Without doubtful AI users", "n": 131, "b": -0.053, "lo": -0.213, "hi": 0.108}, {"name": "Established adopters only", "n": 108, "b": -0.074, "lo": -0.267, "hi": 0.131}, {"name": "Excluding “other” positions", "n": 131, "b": -0.049, "lo": -0.216, "hi": 0.119}, {"name": "Global depth measure", "n": 147, "b": -0.053, "lo": -0.2, "hi": 0.094}]};
+
+const fun = document.getElementById("funnel");
+fun.innerHTML = D.funnel.map(s =>
+  '<div class="step"><div class="stepn'+(s.v===null?' none':'')+'">'+(s.v===null?'&#8212;':s.v)+'</div>'+
+  '<div><div class="stepk">'+s.k+'</div><div class="stepnote">'+s.note+'</div></div></div>').join("");
+const rows = a => a.map(t=>'<div class="srow"><span>'+t.k+(t.note?' <span style="color:var(--ink-3)">&#183; '+t.note+'</span>':'')+'</span><b>'+t.v+'</b></div>').join("");
+document.getElementById("tiers").innerHTML = rows(D.tiers);
+document.getElementById("clean").innerHTML = rows(D.clean);
+
+const LO = -0.35, HI = 0.75;
+const pos = v => ((v - LO) / (HI - LO) * 100);
+document.getElementById("axis").innerHTML =
+  [-0.25,0,0.25,0.5,0.75].map(v=>'<span style="left:'+pos(v)+'%">'+v.toFixed(2)+'</span>').join("");
+
+const tabs = document.getElementById("tabs");
+let sel = 0;
+D.specs.forEach((s,i)=>{
+  const b=document.createElement("button"); b.type="button"; b.role="tab"; b.className="tab";
+  b.textContent = s.name; b.setAttribute("aria-selected", i===0);
+  b.onclick = () => { sel=i; [...tabs.children].forEach((t,j)=>t.setAttribute("aria-selected", j===i)); draw(); };
+  tabs.appendChild(b);
+});
+function bar(el, d, neg){
+  el.innerHTML = '<div class="citrack"></div><div class="cizero" style="left:'+pos(0)+'%"></div>'+
+    '<div class="ciband'+(neg?' neg':'')+'" style="left:'+pos(d.lo)+'%;width:'+(pos(d.hi)-pos(d.lo))+'%"></div>'+
+    '<div class="cidot'+(neg?' neg':'')+'" style="left:'+pos(d.b)+'%"></div>'+
+    '<div class="civ" style="left:'+pos(d.b)+'%">'+(d.b>0?'+':'')+d.b.toFixed(3)+'</div>';
+}
+function draw(){
+  const a = D.specs[sel], b = D.breadth[sel];
+  document.getElementById("note").innerHTML = "<strong>"+a.name+"</strong> &#183; n = "+a.n+". "+a.note+".";
+  bar(document.getElementById("barA"), a, false);
+  bar(document.getElementById("barB"), b, true);
+  const crosses = b.lo < 0 && b.hi > 0;
+  document.getElementById("verdict").innerHTML =
+    "Depth sits at <b>"+a.b.toFixed(3)+"</b>, with an interval from "+a.lo.toFixed(3)+" to "+a.hi.toFixed(3)+
+    " that excludes zero. Breadth sits at <b>"+b.b.toFixed(3)+"</b>"+
+    (crosses ? ", with an interval that crosses zero" : "") +
+    ". How deeply a firm embeds AI tracks the value it reports; how many tools it holds does not." +
+    (sel===0 ? "" : " The same holds under this exclusion as in the main model.");
+}
+draw();
+</script>
+</body>
+</html>
