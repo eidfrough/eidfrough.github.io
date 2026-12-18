@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Process &#8212; Eid Mohammad Frough</title>
+<meta name="description" content="How the colour system for three research interfaces was built: five rejected palettes, the validator output that killed each one, and why the fix was better than what it replaced.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<nav class="site"><div class="wrap">
+  <a class="home" href="index.html">Eid Mohammad Frough</a>
+  <a class="nl" href="index.html">Work</a>
+  <a class="nl" href="process.html" aria-current="page">Process</a>
+  <a class="nl" href="research.html">Research</a>
+  <a class="nl" href="practice.html">Practice</a>
+  <a class="nl" href="about.html">About</a>
+</div></nav>
+<header class="top"><div class="wrap">
+  <div class="eyebrow">Process</div>
+  <h1>Five palettes that failed</h1>
+  <p class="standfirst">Colour was the hardest decision in all three pieces, and I got it wrong five times. Every rejection below is real validator output, run against the OKLab colour space with simulated colour-vision deficiency. The sixth attempt worked, and only because the failures had shown me I was solving the wrong problem.</p>
+</div></header>
+
+<section><div class="wrap">
+  <h2>The brief I set myself</h2>
+  <p class="body">Four conditions &#8212; transparency, fairness, AI awareness, technology literacy &#8212; each needing to be told apart in a bar chart. The obvious answer is four colours. A categorical palette has to clear five checks: every hue inside a lightness band so none dominates; enough chroma that none reads as grey; adjacent hues separated by &#8710;E 8 or more under protanopia, deuteranopia and tritanopia; separated by &#8710;E 15 in normal vision; and 3:1 contrast against the background.</p>
+  <p class="body">Five attempts failed at least one. Here they are, with the check that killed each.</p>
+
+  <div class="pal">
+  <div class="palrow">
+    <div class="chips"><div style="background:#1B4FA0"></div><div style="background:#1A7F7A"></div><div style="background:#B07A1E"></div><div style="background:#7B3F7D"></div></div>
+    <div class="palinfo">
+      <div class="palname">Lapis, teal, ochre, plum<span class="verdict v-fail">Failed</span></div>
+      <div class="palwhy">Chroma floor. Teal measured <code>0.087</code> against a floor of <code>0.100</code>. It reads as a desaturated grey beside the others, so a viewer stops seeing it as one of four categories.</div>
+    </div>
+  </div>
+  <div class="palrow">
+    <div class="chips"><div style="background:#1B4FA0"></div><div style="background:#2E7D32"></div><div style="background:#B07A1E"></div><div style="background:#7B3F7D"></div></div>
+    <div class="palinfo">
+      <div class="palname">Lapis, green, ochre, plum<span class="verdict v-fail">Failed</span></div>
+      <div class="palwhy">CVD separation. Ochre against green came out at <code>&#8710;E 4.6</code> under protanopia, where the floor is 8. To roughly one man in twelve those two bars are the same colour.</div>
+    </div>
+  </div>
+  <div class="palrow">
+    <div class="chips"><div style="background:#1B4FA0"></div><div style="background:#1A7F7A"></div><div style="background:#B07A1E"></div><div style="background:#55606E"></div></div>
+    <div class="palinfo">
+      <div class="palname">Lapis, teal, ochre, slate<span class="verdict v-fail">Failed</span></div>
+      <div class="palwhy">Chroma floor, twice. Teal at <code>0.087</code> and slate at <code>0.026</code>. Trying to fix the fourth hue by making it neutral only produced a second grey.</div>
+    </div>
+  </div>
+  <div class="palrow">
+    <div class="chips"><div style="background:#1B4FA0"></div><div style="background:#A8431F"></div><div style="background:#5C7A2E"></div><div style="background:#6B4C9A"></div></div>
+    <div class="palinfo">
+      <div class="palname">Lapis, rust, moss, violet<span class="verdict v-fail">Failed</span></div>
+      <div class="palwhy">CVD separation, badly. Moss against rust at <code>&#8710;E 2.3</code> under deuteranopia. In normal vision they are clearly different at <code>&#8710;E 17.9</code>, which is exactly what makes this failure easy to ship without noticing.</div>
+    </div>
+  </div>
+  <div class="palrow">
+    <div class="chips"><div style="background:#2563EB"></div><div style="background:#EA580C"></div><div style="background:#16A34A"></div><div style="background:#9333EA"></div></div>
+    <div class="palinfo">
+      <div class="palname">Blue, orange, green, purple<span class="verdict v-fail">Warned</span></div>
+      <div class="palwhy">The default categorical set most charting libraries ship. Green against orange at <code>&#8710;E 6.9</code> under deuteranopia &#8212; inside the 6 to 8 band that is permissible only with a second encoding channel. Legal with direct labels. Not good.</div>
+    </div>
+  </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>What the failures were telling me</h2>
+  <p class="body">After the fifth attempt the pattern was hard to miss: four hues that clear every check and still look like a considered palette barely exist. I had been treating that as a colour problem. It was not.</p>
+  <p class="body">The four conditions are not four categories. In a necessary condition analysis each one is in exactly one of two states at any given trust target: it either binds or it does not. Four colours assert a four-way distinction that the data never makes. The palette kept failing because it was encoding something untrue.</p>
+
+  <div class="pal">
+  <div class="palrow">
+    <div class="chips"><div style="background:#1B4FA0"></div><div style="background:#B9B5AC"></div></div>
+    <div class="palinfo">
+      <div class="palname">Lapis and grey &#183; adopted<span class="verdict v-pass">Adopted</span></div>
+      <div class="palwhy">State, not identity. Binding in lapis, slack in grey, every bar labelled by name. Separation is <code>&#8710;E 34.0</code> under protanopia &#8212; four times the floor &#8212; because the two are far apart in lightness as well as hue.</div>
+    </div>
+  </div>
+  </div>
+
+  <p class="body">The validator still reports a failure on that pair, and the reason is instructive. The grey falls below the chroma floor, and its contrast against the background is <code>2.05:1</code> rather than 3:1. Both checks assume a categorical palette, where a grey would be a hue pretending to be a category. Here the grey <em>is</em> the absence of emphasis, and the tool says as much in its own message: a grey meant as context does not belong in that list. The contrast warning is answered by the direct labels every bar already carries.</p>
+  <p class="body">So the final decision was to read the tool rather than obey it. That distinction &#8212; between a check that has found a real problem and a check that is measuring the wrong thing &#8212; is the part of this process I would most want to be judged on.</p>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Dark mode, separately</h2>
+  <p class="body">The dark palette is not the light one inverted. Steps were chosen against the dark surface and validated against it: lapis lifts to <code>#79A6EE</code> and the slack grey to <code>#5A5F68</code>, giving <code>&#8710;E 25.0</code> under deuteranopia on a <code>#1B1E25</code> background. Flipping the light values instead produces an accent that vibrates against dark and a grey that disappears into it.</p>
+  <div class="pal">
+  <div class="palrow">
+    <div class="chips"><div style="background:#79A6EE"></div><div style="background:#5A5F68"></div><div style="background:#1B1E25"></div></div>
+    <div class="palinfo">
+      <div class="palname">Dark surface &#183; adopted<span class="verdict v-pass">Validated</span></div>
+      <div class="palwhy">Accent, slack, surface. Each step picked and checked on the dark background rather than derived from the light set.</div>
+    </div>
+  </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>What this cost, and what it bought</h2>
+  <p class="body">Six rounds of palette work for what ends as two colours is, on its face, a poor use of time. It was not, for two reasons. The constraint produced a better encoding than the one I set out to build, which is the normal way constraints work. And the pieces are now readable by people who would have been quietly excluded by any of the first five &#8212; which, for work whose subject is who gets to trust an automated system, would have been a difficult thing to defend.</p>
+</div></section>
+<footer><div class="wrap">
+  <p>Eid Mohammad Frough &#183; Independent Researcher, Kuala Lumpur &#183; <a href="https://orcid.org/0009-0004-1123-9102">ORCID</a> &#183; <a href="https://scholar.google.com/citations?user=TcxDAGEAAAAJ&amp;hl=en">Google Scholar</a></p>
+</div></footer>
+</body>
+</html>
