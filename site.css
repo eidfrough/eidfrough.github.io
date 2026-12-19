@@ -26,7 +26,7 @@ nav.site .wrap{max-width:720px}
 .wrap.wide .readnote,.wrap.wide .verdict,.wrap.wide p.small{max-width:46em}
 @media(min-width:1100px){.figwrap .wrap.wide .figsub{max-width:34em}}
 /* In a wide container the running text still needs a measure of its own. */
-.wrap.wide .standfirst,.wrap.wide footer p,footer .wrap.wide p{max-width:38em}
+.wrap.wide .standfirst,.wrap.wide .rbody,.wrap.wide footer p,footer .wrap.wide p{max-width:38em}
 a{color:var(--lapis)}
 
 nav.site{border-bottom:1px solid var(--rule);background:var(--paper);position:sticky;top:0;z-index:5}
@@ -234,6 +234,8 @@ nav.site .links{display:flex;gap:17px;align-items:baseline}
 }
 
 /* photographs inside content */
+/* browsers give figure a 40px side margin by default; this site never wants it */
+figure{margin-left:0;margin-right:0}
 figure.fig{margin:22px 0 4px}
 figure.fig img{width:100%;display:block;border-radius:3px;border:1px solid var(--rule)}
 figure.fig figcaption{font-size:12.5px;line-height:1.46;color:var(--ink-3);margin-top:8px;max-width:46em;text-align:left}
