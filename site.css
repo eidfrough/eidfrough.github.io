@@ -14,7 +14,9 @@
 /* HTML width/height attributes must not dictate the rendered box */
 img{max-width:100%;height:auto}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--ui);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
-.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+.wrap{max-width:616px;margin:0 auto;padding:0 20px}
+/* The navigation is not prose and needs the room for five labels. */
+nav.site .wrap{max-width:720px}
 /* Prose stays at 720 because a line much longer than about seventy characters
    is hard to track back to the next line. Grids, figures and photographs have
    no such limit, so they get a wider container rather than being squeezed to
@@ -245,7 +247,7 @@ figure.fig figcaption{font-size:12.5px;line-height:1.46;color:var(--ink-3);margi
    and reaches zero before the reading column does. Two classes, so it wins
    against the element-plus-class margins set earlier in this file. */
 .wider,figure.wider,.fig.wider,.pair.wider,.photos.wider,.pal.wider{
-  --over:max(0px, min(170px, calc((100vw - 760px) / 2)));
+  --over:max(0px, min(222px, calc((100vw - 616px) / 2)));
   margin-left:calc(-1 * var(--over));
   margin-right:calc(-1 * var(--over));
 }
@@ -254,3 +256,20 @@ figure.fig figcaption{font-size:12.5px;line-height:1.46;color:var(--ink-3);margi
 .fig.tall img,figure.tall img{max-width:430px;margin-left:auto;margin-right:auto}
 @media print{.wider,figure.wider,.fig.wider,.pair.wider,.photos.wider,.pal.wider{
   margin-left:0;margin-right:0}}
+
+
+/* One place now controls the measure: the container. Per-element caps in em
+   scaled with each page's font size and left a gutter of a different width on
+   every page, which is what made the right-hand side look ragged against the
+   figures. Inside a reading column, prose fills it; inside a wide container
+   the caps still apply, because there the column is far wider than a measure. */
+.wrap:not(.wide) p.body,
+.wrap:not(.wide) .rbody,
+.wrap:not(.wide) .standfirst,
+.wrap:not(.wide) footer p,
+footer .wrap:not(.wide) p{max-width:none}
+
+/* The portrait-and-biography block is a sidebar layout, not prose: it needs
+   more than a measure, so it takes the same overhang as a figure. */
+.cols.wider{--over:max(0px, min(222px, calc((100vw - 616px) / 2)))}
+.cols.wider > div:last-child > *{max-width:38em}
