@@ -18,9 +18,11 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--ui);fon
 a{color:var(--lapis)}
 
 nav.site{border-bottom:1px solid var(--rule);background:var(--paper);position:sticky;top:0;z-index:5}
-nav.site .wrap{display:flex;align-items:baseline;gap:22px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
-nav.site .home{font-family:var(--display);font-weight:700;font-size:16px;color:var(--ink);text-decoration:none;letter-spacing:-.01em;margin-right:auto}
-nav.site a.nl{font-size:14px;color:var(--ink-2);text-decoration:none}
+/* the five labels are long enough that the row needs tighter metrics than
+   the body text, or the theme toggle drops to a second line */
+nav.site .wrap{display:flex;align-items:baseline;gap:18px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
+nav.site .home{font-family:var(--display);font-weight:700;font-size:15px;white-space:nowrap;color:var(--ink);text-decoration:none;letter-spacing:-.01em;margin-right:auto}
+nav.site a.nl{font-size:13.5px;color:var(--ink-2);text-decoration:none;white-space:nowrap}
 nav.site a.nl:hover,nav.site a.nl[aria-current=page]{color:var(--lapis)}
 nav.site a.nl[aria-current=page]{font-weight:500}
 
@@ -142,7 +144,7 @@ footer p{margin:0 0 11px;max-width:40em}
 .mc .d{font-size:13.5px;color:var(--ink-2);line-height:1.47}
 
 /* ===== navigation ===== */
-nav.site .links{display:flex;gap:22px;align-items:baseline}
+nav.site .links{display:flex;gap:17px;align-items:baseline}
 .menubtn{display:none;background:none;border:0;padding:8px;margin:-8px -8px -8px 0;cursor:pointer;color:var(--ink);line-height:0;order:99;margin-left:auto}
 .menubtn:focus-visible{outline:2px solid var(--lapis);outline-offset:2px;border-radius:2px}
 .menubtn svg{display:block}
