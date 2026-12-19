@@ -200,3 +200,13 @@ nav.site .links{display:flex;gap:22px;align-items:baseline}
   /* card columns are far too narrow to justify: keep them ragged */
   .pc .d,.mc .d,.cdesc,.pc .cdesc,.card .cdesc{text-align:left;hyphens:manual}
 }
+
+/* photographs inside content */
+figure.fig{margin:22px 0 4px}
+figure.fig img{width:100%;display:block;border-radius:3px;border:1px solid var(--rule)}
+figure.fig figcaption{font-size:12.5px;line-height:1.46;color:var(--ink-3);margin-top:8px;max-width:46em;text-align:left}
+.pair{display:grid;gap:14px;margin:22px 0 4px}
+@media(min-width:680px){.pair{grid-template-columns:1fr 1fr;gap:16px}}
+.pair figure{margin:0}
+.pair img{width:100%;display:block;border-radius:3px;border:1px solid var(--rule)}
+.pair figcaption{font-size:12.5px;line-height:1.46;color:var(--ink-3);margin-top:7px;text-align:left}
