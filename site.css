@@ -20,6 +20,7 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--ui);fon
    no such limit, so they get a wider container rather than being squeezed to
    the measure of the text. */
 .wrap.wide{max-width:1060px}
+
 .wrap.wide .readnote,.wrap.wide .verdict,.wrap.wide p.small{max-width:46em}
 @media(min-width:1100px){.figwrap .wrap.wide .figsub{max-width:34em}}
 a{color:var(--lapis)}
@@ -237,3 +238,19 @@ figure.fig figcaption{font-size:12.5px;line-height:1.46;color:var(--ink-3);margi
    the two render to the same height even if a crop is a pixel off */
 .pair img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block;border-radius:3px;border:1px solid var(--rule)}
 .pair figcaption{font-size:12.5px;line-height:1.46;color:var(--ink-3);margin-top:7px;text-align:left}
+
+
+/* For a figure inside a run of prose: widen the figure alone, symmetrically,
+   without moving the text around it. The overhang shrinks with the viewport
+   and reaches zero before the reading column does. Two classes, so it wins
+   against the element-plus-class margins set earlier in this file. */
+.wider,figure.wider,.fig.wider,.pair.wider,.photos.wider,.pal.wider{
+  --over:max(0px, min(170px, calc((100vw - 760px) / 2)));
+  margin-left:calc(-1 * var(--over));
+  margin-right:calc(-1 * var(--over));
+}
+/* An upright photograph gains nothing from width and would simply tower,
+   so it is capped and centred rather than widened. */
+.fig.tall img,figure.tall img{max-width:430px;margin-left:auto;margin-right:auto}
+@media print{.wider,figure.wider,.fig.wider,.pair.wider,.photos.wider,.pal.wider{
+  margin-left:0;margin-right:0}}
