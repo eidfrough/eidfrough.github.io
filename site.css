@@ -69,7 +69,8 @@ footer p{margin:0 0 11px;max-width:40em}
 @media (prefers-reduced-motion:reduce){#field{display:none}}
 
 .pieces{display:grid;gap:2px;background:var(--rule);border:1px solid var(--rule);border-radius:3px;overflow:hidden;margin-top:14px}
-@media(min-width:760px){.pieces{grid-template-columns:1fr 1fr 1fr}}
+/* four pieces sit as a square; three sat in a row */
+@media(min-width:640px){.pieces{grid-template-columns:1fr 1fr}}
 .pc{background:var(--raised);padding:0;text-decoration:none;color:inherit;display:flex;flex-direction:column;transition:background .16s ease}
 .pc:hover{background:var(--lapis-soft)}
 .pc:focus-visible{outline:2px solid var(--lapis);outline-offset:-2px}

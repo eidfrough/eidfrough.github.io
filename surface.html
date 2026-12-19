@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Shape of a Floor</title>
+<meta name="description" content="A necessary condition is a shape, not a coefficient. Turn the trust data in three dimensions and see the volume that two conditions together leave empty.">
+<script>(function(){try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#FBFAF7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#13151A" media="(prefers-color-scheme: dark)">
+<meta name="author" content="Eid Mohammad Frough">
+<link rel="canonical" href="https://eidfrough.github.io/surface.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Eid Mohammad Frough">
+<meta property="og:title" content="The Shape of a Floor">
+<meta property="og:description" content="A necessary condition is a shape, not a coefficient.">
+<meta property="og:url" content="https://eidfrough.github.io/surface.html">
+<meta property="og:image" content="https://eidfrough.github.io/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A terraced empty volume rising above the ceiling surface of two necessary conditions.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Shape of a Floor">
+<meta name="twitter:description" content="A necessary condition is a shape, not a coefficient.">
+<meta name="twitter:image" content="https://eidfrough.github.io/img/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=13">
+<style>
+header.top{padding:52px 0 8px}
+h1{font-size:clamp(34px,6vw,54px);line-height:1.04;font-weight:700;letter-spacing:-.02em}
+.byline{margin-top:26px;padding-top:16px;border-top:1px solid var(--rule);font-size:13px;color:var(--ink-3);display:flex;flex-wrap:wrap;gap:6px 18px}
+.figwrap{background:var(--raised);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:34px 0 30px;margin-top:38px}
+.figtitle{font-family:var(--display);font-size:20px;font-weight:600;margin-bottom:4px}
+.figsub{font-size:14px;color:var(--ink-2);margin:0 0 20px;max-width:34em}
+
+/* the stage holds the canvas and the caption that changes as the camera lifts */
+.stage{position:relative;width:100%;aspect-ratio:4/3;max-height:74vh;
+  border:1px solid var(--rule);border-radius:4px;background:var(--paper);overflow:hidden;
+  touch-action:none;cursor:grab}
+.stage:active{cursor:grabbing}
+.stage:focus-visible{outline:2px solid var(--lapis);outline-offset:3px}
+@media(max-width:560px){.stage{aspect-ratio:1/1}}
+canvas{display:block;width:100%;height:100%}
+.cap{position:absolute;left:0;right:0;top:0;padding:15px 17px 22px;pointer-events:none;
+  font-size:14.5px;line-height:1.45;color:var(--ink-2);max-width:30em;
+  background:linear-gradient(var(--paper) 55%,transparent)}
+.cap b{color:var(--ink);font-weight:600}
+.cap span{display:block;transition:opacity .5s ease}
+.cap span[hidden]{display:block;opacity:0;position:absolute;top:15px;left:17px;right:17px}
+.hint{position:absolute;right:13px;bottom:11px;font-size:11.5px;letter-spacing:.05em;
+  text-transform:uppercase;color:var(--ink-3);pointer-events:none;transition:opacity .4s ease}
+
+/* axis pickers: two rows of chips, so choosing an axis also names it */
+.legend{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;
+  gap:6px 20px;font-size:12.5px;color:var(--ink-2)}
+.legend li{display:flex;align-items:center;gap:7px}
+.sw{width:15px;height:15px;flex:0 0 15px;border-radius:2px;display:inline-block}
+.sw.dot{width:9px;height:9px;flex-basis:9px;border-radius:50%;background:var(--ink-2);opacity:.72}
+.sw.vol{background:rgba(27,79,160,.17);border:1px solid rgba(27,79,160,.4)}
+:root[data-theme="dark"] .sw.vol{background:rgba(121,166,238,.2);border-color:rgba(121,166,238,.45)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sw.vol{
+  background:rgba(121,166,238,.2);border-color:rgba(121,166,238,.45)}}
+.sw.line{height:0;border-top:2px solid var(--lapis);border-radius:0}
+.sw.non{background:transparent;border:1px dashed var(--ink-3)}
+.pickers{margin-top:18px;display:grid;gap:11px}
+.prow{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.plab{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);
+  font-weight:600;min-width:74px}
+.chip{font:inherit;font-size:13px;padding:5px 11px;border-radius:3px;cursor:pointer;
+  border:1px solid var(--rule);background:transparent;color:var(--ink-2)}
+.chip:hover:not(:disabled){border-color:var(--ink-3);color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--lapis);border-color:var(--lapis);color:var(--paper);font-weight:500}
+.chip:disabled{opacity:.34;cursor:default}
+.chip:focus-visible{outline:2px solid var(--lapis);outline-offset:2px}
+.replay{font:inherit;font-size:13px;background:none;border:0;padding:0;color:var(--lapis);
+  cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+
+.readnote{margin-top:22px;padding:15px 17px;border-left:3px solid var(--lapis);
+  background:var(--lapis-soft);font-size:15px;line-height:1.52;border-radius:0 3px 3px 0}
+.readnote .num{font-family:var(--display);font-weight:700;color:var(--lapis);
+  font-variant-numeric:tabular-nums}
+.steps{margin:26px 0 6px;border-top:1px solid var(--rule)}
+.step{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:11px 2px;
+  border-bottom:1px solid var(--rule);font-size:14.5px}
+.step .k{color:var(--ink-2)}
+.step .v{font-variant-numeric:tabular-nums;font-weight:500}
+.step.none .v{color:var(--ink-3);font-weight:400}
+/* a table cannot be clipped by overflow on itself — it lays out to its own
+   content width and widens the page — so the hiding goes on a wrapper */
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;
+  overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+</style>
+</head>
+<body>
+<nav class="site"><div class="wrap">
+  <a class="home" href="index.html">Eid Mohammad Frough</a>
+  <button class="themebtn" type="button" aria-pressed="false" aria-label="Switch theme" title="Switch theme"><svg class="sun" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="3.6" stroke="currentColor" stroke-width="1.5"/><path d="M9 1.2v2M9 14.8v2M1.2 9h2M14.8 9h2M3.5 3.5l1.4 1.4M13.1 13.1l1.4 1.4M14.5 3.5l-1.4 1.4M4.9 13.1l-1.4 1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><svg class="moon" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M15 11.2A6.6 6.6 0 0 1 6.8 3a6.6 6.6 0 1 0 8.2 8.2z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+  <button class="menubtn" type="button" style="display:none" aria-expanded="false" aria-controls="sitemenu" aria-label="Open menu"><svg class="bars" width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="x" width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"><path d="M5 5l12 12M17 5L5 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  <div class="links menu" id="sitemenu">
+    <a class="nl" href="index.html">Work</a>
+    <a class="nl" href="research.html">Research</a>
+    <a class="nl" href="practice.html">Practice</a>
+    <a class="nl" href="process.html">Process</a>
+    <a class="nl" href="about.html">About</a>
+  </div>
+</div></nav>
+
+<header class="top"><div class="wrap">
+  <div class="eyebrow">Necessary conditions in three dimensions</div>
+  <h1>The shape of a floor</h1>
+  <p class="standfirst">A necessary condition is not a coefficient. It is a region of the data where nothing lives. With one condition that region is a corner of a chart. With two it is a solid, and you have to turn it to see it.</p>
+  <div class="byline"><span>Eid Mohammad Frough</span><span>Built from 241 survey responses</span><span>No charting library</span></div>
+</div></header>
+
+<section><div class="wrap">
+  <p class="body lede">The flat version of this is already on the site. <a href="necessary.html">Necessary, Not Merely Helpful</a> plots one condition at a time against trust and shows the empty corner above the ceiling line: no respondent with low fairness perception reported high trust, whatever else was true of them. That chart is honest as far as it goes, and it is how necessary condition analysis is almost always published.</p>
+  <p class="body">But the claim in the manuscript is not about one condition. It is that four of them are necessary at once, and a reader is entitled to ask what that means together. Does a shortfall in one get covered by a surplus in another? At what rate? The two-dimensional chart cannot answer, because the question is not two-dimensional. Put two conditions on the floor and trust on the vertical, and the ceiling line becomes a ceiling surface. The empty corner becomes an empty volume with a shape, and the shape is the finding.</p>
+  <p class="body">So the piece below begins exactly where the flat chart ends. It opens looking straight down one axis, which renders as the chart you have already seen. Then it lifts.</p>
+</div></section>
+
+<div class="figwrap"><div class="wrap">
+  <div class="figtitle">The empty volume</div>
+  <p class="figsub">The pale solid is the region no respondent occupies. Its underside is the ceiling, a staircase rather than a sheet, and the deeper the solid hangs above a point on the floor the further that combination of the two conditions is from supporting high trust.</p>
+
+  <div class="stage" id="stage" tabindex="0" role="img" aria-describedby="srdesc">
+    <canvas id="cv"></canvas>
+    <div class="cap" aria-hidden="true">
+      <span id="capA"><b>Looking straight down the second axis.</b> This is the flat chart: transparency across, trust up, and an empty corner at the top left.</span>
+      <span id="capB" hidden><b>The corner was a face.</b> It opens back into a solid. Drag to turn it.</span>
+    </div>
+    <div class="hint" id="hint" style="opacity:0">Drag to turn</div>
+  </div>
+  <p id="srdesc" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">A three-dimensional plot. Two necessary conditions lie on the horizontal plane and trust rises on the vertical axis. Observations form a cloud in the lower region. Above them a terraced volume marks the combinations of the two conditions and trust that no respondent reached. The figures in the table and the text below report the same values.</p>
+
+  <ul class="legend" id="legend">
+    <li><span class="sw dot"></span>a response, darker where several coincide</li>
+    <li><span class="sw vol"></span>the empty volume: reached by nobody</li>
+    <li><span class="sw line"></span>the floor line at the chosen trust target</li>
+    <li><span class="sw non"></span>ceiling not estimable: no case at or below</li>
+  </ul>
+
+  <div class="pickers">
+    <div class="prow"><span class="plab">Across</span><span id="rowA"></span></div>
+    <div class="prow"><span class="plab">Into depth</span><span id="rowB"></span></div>
+    <div class="prow"><span class="plab">Floor line</span><span id="rowY"></span>
+      <button class="replay" id="replay" type="button">Replay the lift</button></div>
+  </div>
+
+  <div class="readnote" id="note"></div>
+  <div class="steps" id="steps"></div>
+  <div class="sr"><table id="srtab"></table></div>
+</div></div>
+
+<section><div class="wrap">
+  <h2>What the terraces are</h2>
+  <p class="body">The ceiling is estimated by free disposal hull, the same estimator as the flat chart, extended to two conditions. For any pair of levels, the ceiling is the highest trust reported by anyone who had at most those levels of both. That function only ever steps upward, so the underside of the solid is a staircase rather than a smooth sheet, and what you are looking at is its closed boundary: the ceiling itself, a vertical riser wherever two neighbouring positions sit at different heights, the outer walls where the solid meets the sides of the box, and one flat lid at the top of the trust scale.</p>
+  <p class="body">None of that is a sampling of the solid. The ceiling changes value only at the levels where an efficient observation sits, so I used those observations&#8217; own coordinates as the grid rather than a regular mesh. Every edge in the picture therefore falls exactly where the estimate steps, and the cell sizes are uneven because the data are. Nothing is interpolated and nothing is smoothed.</p>
+  <h2>What it shows that the flat chart does not</h2>
+  <p class="body" id="prose1"></p>
+  <p class="body">That is a trade-off, but a shallow and bounded one, and it is invisible in both the regression table and the one-condition chart. The regression reports average effects and so says nothing about floors at all. The one-condition chart reports a floor but treats the other conditions as though they were not there. Only the joint view distinguishes <em>fairness matters</em> from <em>fairness cannot be bought</em>, and the second is the stronger and more useful claim for anyone designing a pricing system.</p>
+  <h2>How it is drawn</h2>
+  <p class="body">There is no 3D library here, and no charting library anywhere on this site. The projection is about thirty lines: rotate each point by the current yaw and pitch, divide by depth for perspective, and sort every surface back to front before painting. Painting in that order is what makes the translucency read correctly, and getting it wrong is what makes most hand-rolled 3D look muddy. The whole piece is a canvas element and roughly four hundred lines of JavaScript.</p>
+  <p class="body">The opening movement is doing work rather than decorating. It starts at the exact camera angle of the flat chart so the reader recognises what they are looking at, holds long enough to read it, then rotates and lifts over two and a half seconds with an eased curve so the solid resolves gradually instead of snapping. If the reader has asked their system for reduced motion, it begins at the resolved angle instead and the caption says so directly.</p>
+  <h2>What it does not show</h2>
+  <p class="body">The third dimension creates a problem the flat chart does not have, and building this is how I found it. In one dimension there is always someone at or below any level you pick, so the ceiling is defined everywhere. In two there need not be: ask what the highest trust is among people who were low on <em>both</em> conditions, and for some pairs of levels the answer is that nobody was. My first version quietly treated those cells as though the ceiling sat at the bottom of the scale, which drew a void running all the way to the floor and inflated the empty share by up to seven percentage points on one pair. They are now left open, marked on the floor with a dashed outline, and excluded from the figure quoted. Unknown and empty are different claims and the picture should not conflate them.</p>
+  <p class="body">Two further limits. Free disposal hull ceilings are sensitive to single extreme observations, and a ceiling in two dimensions is governed by fewer points than a ceiling in one, so the surface here rests on a smaller set of cases than the flat chart does. The empty share quoted for each pair is the proportion of the estimable box lying above the ceiling, which generalises the <em>d</em> of bivariate necessary condition analysis, but Dul&#8217;s published thresholds for small, medium and large effects were defined for the bivariate case, so I report the number and do not attach those labels to it. And necessity is a statement about what the data contain, not about what is possible. An empty region means nobody in this sample reached that combination. It does not prove nobody could.</p>
+</div></section>
+
+<footer><div class="wrap">
+  <h3>Method and data</h3>
+  <p>241 consumers of AI-priced platforms in Malaysia, after removing eleven cases flagged for straight-lining or duplication from 252 collected. Constructs measured on five-point scales: transparency and fairness four items each, AI awareness four, technology literacy three, trust four. Reliabilities &#945; = 0.74 to 0.85.</p>
+  <p>Ceilings estimated by CE-FDH, extended to two conditions as the free disposal hull of the joint input space. Cells with no case at or below them are treated as unestimable rather than empty and are excluded from the quoted share; across the six pairs they run from 3 to 16 per cent of the floor. The page carries the efficient frontier points and counts of responses per lattice cell, not the response records themselves.</p>
+  <p>From a manuscript under review, <em>What High Consumer Trust in AI-Driven Pricing Requires: Transparency, Fairness and AI Awareness as Necessary Conditions</em>. The companion published study of average effects is Frough, E. M., Hassan, H., &amp; Nathan, R. J. (2027). <em>Fairness in AI-driven pricing: The role of trust in predicting purchase and loyalty</em>. Gadjah Mada International Journal of Business, 29(1), 97&#8211;120.</p>
+  <p><a href="necessary.html">The flat version of this analysis</a> &#183; <a href="index.html">All pieces</a></p>
+</div></footer>
+
+<script>
+/* ------------------------------------------------------------------
+   The shape of a floor.
+   Hand-written perspective projection on a 2D canvas: no 3D library.
+   The empty volume is rendered exactly, not sampled — see buildSolid.
+   ------------------------------------------------------------------ */
+const DATA = {"n":241,"trust":{"min":1.0,"max":5.0},"conditions":{"Transparency":{"min":1.25,"max":5.0},"Fairness":{"min":2.0,"max":5.0},"AI awareness":{"min":1.5,"max":5.0},"Technology literacy":{"min":2.0,"max":5.0}},"pairs":[{"a":"Transparency","b":"Fairness","amin":1.25,"amax":5.0,"bmin":2.0,"bmax":5.0,"empty":0.417,"undefined":0.034,"frontier":[[1.25,2.5,2.25],[2.0,2.0,2.25],[2.5,2.5,2.5],[2.5,2.75,3.25],[2.75,2.75,3.5],[2.75,3.25,4.0],[3.0,2.5,3.0],[3.0,3.0,3.75],[3.25,2.25,2.75],[3.25,2.5,3.5],[3.25,4.0,4.25],[3.5,2.25,3.0],[3.5,3.75,4.5],[3.75,2.0,2.75],[4.0,3.5,4.25],[4.0,4.0,5.0],[4.25,3.0,4.0],[4.5,3.75,4.75]],"cloud":[[1.25,2.5,2.25,1],[1.5,2.75,2.0,1],[2.0,2.0,2.25,1],[2.0,4.25,1.75,1],[2.25,2.25,1.5,1],[2.25,3.0,2.25,1],[2.5,2.5,2.5,1],[2.5,2.75,1.5,1],[2.5,2.75,3.25,2],[2.5,3.0,3.0,1],[2.5,3.5,2.0,1],[2.5,3.75,2.75,1],[2.5,4.75,2.75,1],[2.75,2.5,2.0,1],[2.75,2.75,2.0,1],[2.75,2.75,2.25,1],[2.75,2.75,2.75,1],[2.75,2.75,3.25,2],[2.75,2.75,3.5,1],[2.75,3.0,2.0,1],[2.75,3.0,3.25,1],[2.75,3.25,4.0,1],[2.75,3.5,3.0,1],[2.75,4.75,2.0,1],[2.75,5.0,1.5,1],[3.0,2.25,2.0,1],[3.0,2.5,3.0,2],[3.0,2.75,2.0,1],[3.0,2.75,3.0,1],[3.0,3.0,2.25,1],[3.0,3.0,2.5,1],[3.0,3.0,2.75,2],[3.0,3.0,3.0,2],[3.0,3.0,3.75,1],[3.0,3.25,3.0,1],[3.0,3.5,2.5,1],[3.0,3.5,3.0,1],[3.0,3.5,3.5,1],[3.0,3.5,3.75,1],[3.0,3.75,3.5,1],[3.0,3.75,3.75,1],[3.0,4.0,3.25,1],[3.0,4.75,3.25,1],[3.25,2.25,1.75,1],[3.25,2.25,2.75,1],[3.25,2.5,1.0,1],[3.25,2.5,2.75,1],[3.25,2.5,3.5,1],[3.25,2.75,2.5,1],[3.25,2.75,2.75,1],[3.25,3.0,2.5,2],[3.25,3.0,3.0,2],[3.25,3.0,3.25,1],[3.25,3.0,3.5,1],[3.25,3.25,3.0,2],[3.25,3.25,3.75,1],[3.25,3.5,2.25,1],[3.25,3.5,3.25,3],[3.25,3.5,3.5,4],[3.25,3.5,4.0,1],[3.25,4.0,4.25,1],[3.25,4.25,2.75,1],[3.25,4.25,3.25,1],[3.25,4.5,3.5,1],[3.25,4.5,4.0,1],[3.5,2.25,2.75,1],[3.5,2.25,3.0,1],[3.5,2.5,1.25,1],[3.5,2.5,2.75,1],[3.5,2.5,3.0,1],[3.5,2.75,2.5,1],[3.5,2.75,3.5,2],[3.5,3.25,2.5,1],[3.5,3.25,2.75,2],[3.5,3.25,3.0,1],[3.5,3.25,3.25,2],[3.5,3.25,3.75,1],[3.5,3.5,3.0,1],[3.5,3.5,3.25,2],[3.5,3.5,3.5,2],[3.5,3.5,3.75,1],[3.5,3.75,1.75,1],[3.5,3.75,3.25,2],[3.5,3.75,3.75,4],[3.5,3.75,4.0,1],[3.5,3.75,4.25,1],[3.5,3.75,4.5,1],[3.5,4.0,1.5,1],[3.5,4.0,3.5,2],[3.5,4.0,4.0,1],[3.5,4.0,4.25,1],[3.75,2.0,2.75,1],[3.75,3.0,3.0,1],[3.75,3.0,3.25,2],[3.75,3.25,2.5,1],[3.75,3.25,3.0,1],[3.75,3.25,3.25,1],[3.75,3.25,3.5,1],[3.75,3.25,3.75,2],[3.75,3.25,4.0,1],[3.75,3.5,2.0,1],[3.75,3.5,3.5,1],[3.75,3.5,3.75,2],[3.75,3.5,4.0,1],[3.75,3.75,3.0,1],[3.75,3.75,3.25,1],[3.75,3.75,3.5,2],[3.75,3.75,3.75,2],[3.75,3.75,4.0,1],[3.75,3.75,4.25,3],[3.75,4.0,2.75,1],[3.75,4.0,3.0,1],[3.75,4.0,3.75,2],[3.75,4.0,4.0,1],[3.75,4.0,4.25,2],[3.75,4.25,3.0,1],[3.75,4.25,3.5,2],[3.75,4.25,3.75,1],[3.75,4.25,4.0,2],[3.75,4.5,1.5,1],[3.75,4.5,2.25,1],[3.75,4.75,3.75,1],[3.75,4.75,4.0,1],[4.0,2.75,3.25,1],[4.0,3.0,2.75,1],[4.0,3.0,3.25,1],[4.0,3.0,3.5,1],[4.0,3.25,3.25,1],[4.0,3.25,4.0,1],[4.0,3.5,3.25,1],[4.0,3.5,3.5,1],[4.0,3.5,3.75,1],[4.0,3.5,4.0,1],[4.0,3.5,4.25,1],[4.0,3.75,3.5,1],[4.0,3.75,3.75,2],[4.0,3.75,4.0,1],[4.0,3.75,4.25,1],[4.0,4.0,3.5,1],[4.0,4.0,3.75,1],[4.0,4.0,4.0,8],[4.0,4.0,4.25,2],[4.0,4.0,5.0,2],[4.0,4.25,3.75,1],[4.0,4.25,4.5,1],[4.0,4.5,4.0,2],[4.25,2.75,3.0,1],[4.25,3.0,3.0,1],[4.25,3.0,3.25,1],[4.25,3.0,4.0,1],[4.25,3.25,2.75,1],[4.25,3.5,1.75,1],[4.25,3.5,3.75,1],[4.25,3.5,4.25,1],[4.25,3.75,3.75,1],[4.25,3.75,4.0,1],[4.25,3.75,4.25,3],[4.25,4.0,3.5,1],[4.25,4.0,3.75,5],[4.25,4.0,4.0,3],[4.25,4.0,4.25,1],[4.25,4.0,4.5,1],[4.25,4.0,4.75,1],[4.25,4.25,3.75,1],[4.25,4.25,4.0,1],[4.25,4.25,4.25,1],[4.25,4.5,1.5,1],[4.25,4.5,4.25,1],[4.5,2.5,3.0,2],[4.5,2.75,2.75,1],[4.5,3.5,2.25,1],[4.5,3.5,2.5,1],[4.5,3.75,3.25,1],[4.5,3.75,4.25,1],[4.5,3.75,4.75,1],[4.5,4.0,4.0,1],[4.5,4.25,3.5,1],[4.5,4.75,1.25,1],[4.5,4.75,4.75,1],[4.5,4.75,5.0,1],[4.5,5.0,4.0,1],[4.75,2.75,2.25,1],[4.75,3.75,4.0,1],[5.0,3.0,1.25,1],[5.0,4.25,1.75,1],[5.0,5.0,5.0,2]]},{"a":"Transparency","b":"AI awareness","amin":1.25,"amax":5.0,"bmin":1.5,"bmax":5.0,"empty":0.379,"undefined":0.11,"frontier":[[1.25,3.0,2.25],[1.5,2.75,2.0],[2.0,2.75,2.25],[2.25,2.0,2.25],[2.5,1.5,2.75],[2.5,2.5,3.0],[2.5,2.75,3.25],[2.75,2.25,4.0],[3.0,2.0,3.0],[3.25,2.0,3.25],[3.25,3.25,4.25],[3.5,3.75,4.5],[4.0,4.0,5.0],[4.5,3.75,5.0]],"cloud":[[1.25,3.0,2.25,1],[1.5,2.75,2.0,1],[2.0,2.75,2.25,1],[2.0,3.0,1.75,1],[2.25,2.0,2.25,1],[2.25,3.5,1.5,1],[2.5,1.5,2.75,1],[2.5,2.25,2.0,1],[2.5,2.5,2.5,1],[2.5,2.5,3.0,1],[2.5,2.75,3.25,1],[2.5,3.0,3.25,1],[2.5,4.25,1.5,1],[2.5,4.25,2.75,1],[2.75,2.25,2.0,1],[2.75,2.25,4.0,1],[2.75,2.5,2.0,1],[2.75,2.5,2.25,1],[2.75,2.75,1.5,1],[2.75,2.75,2.0,1],[2.75,2.75,3.0,1],[2.75,3.0,2.0,1],[2.75,3.0,2.75,1],[2.75,3.25,3.25,1],[2.75,3.5,3.25,1],[2.75,3.5,3.5,1],[2.75,3.75,3.25,1],[3.0,2.0,3.0,1],[3.0,2.5,2.75,1],[3.0,2.75,3.0,1],[3.0,2.75,3.25,1],[3.0,3.0,2.0,1],[3.0,3.0,2.75,1],[3.0,3.0,3.0,2],[3.0,3.25,2.5,1],[3.0,3.25,3.0,1],[3.0,3.5,3.0,1],[3.0,3.5,3.75,1],[3.0,3.75,2.25,1],[3.0,3.75,3.0,1],[3.0,3.75,3.75,2],[3.0,4.0,2.0,1],[3.0,4.0,2.5,1],[3.0,4.0,3.5,2],[3.0,4.75,3.25,1],[3.25,2.0,3.25,1],[3.25,2.25,1.0,1],[3.25,2.25,3.0,1],[3.25,2.25,3.5,1],[3.25,2.75,2.5,2],[3.25,2.75,3.5,1],[3.25,3.0,1.75,1],[3.25,3.0,2.75,1],[3.25,3.0,3.5,2],[3.25,3.25,3.25,2],[3.25,3.25,3.75,1],[3.25,3.25,4.25,1],[3.25,3.5,2.75,2],[3.25,3.5,3.0,2],[3.25,3.5,3.5,2],[3.25,3.75,2.5,1],[3.25,3.75,3.0,1],[3.25,3.75,3.25,2],[3.25,3.75,3.5,1],[3.25,3.75,4.0,1],[3.25,4.0,4.0,1],[3.25,4.25,2.25,1],[3.25,4.25,2.75,1],[3.5,2.0,1.25,1],[3.5,2.25,2.75,1],[3.5,2.5,3.0,1],[3.5,2.75,2.75,1],[3.5,2.75,3.0,1],[3.5,2.75,3.75,1],[3.5,3.0,2.75,1],[3.5,3.0,3.75,1],[3.5,3.25,2.5,1],[3.5,3.25,3.0,1],[3.5,3.25,3.75,1],[3.5,3.5,1.75,1],[3.5,3.5,2.5,1],[3.5,3.5,3.0,1],[3.5,3.5,3.25,2],[3.5,3.5,3.5,2],[3.5,3.5,4.0,1],[3.5,3.5,4.25,1],[3.5,3.75,1.5,1],[3.5,3.75,3.25,2],[3.5,3.75,3.5,2],[3.5,3.75,3.75,2],[3.5,3.75,4.5,1],[3.5,4.0,3.25,2],[3.5,4.0,3.75,1],[3.5,4.0,4.0,1],[3.5,4.25,3.5,1],[3.5,4.25,4.25,1],[3.5,4.5,2.75,1],[3.5,4.5,3.5,1],[3.75,2.5,2.5,1],[3.75,2.75,3.0,1],[3.75,3.0,2.0,1],[3.75,3.0,3.0,1],[3.75,3.25,3.5,1],[3.75,3.5,3.0,2],[3.75,3.5,3.75,1],[3.75,3.5,4.0,1],[3.75,3.5,4.25,1],[3.75,3.75,3.25,2],[3.75,3.75,3.5,3],[3.75,3.75,3.75,2],[3.75,3.75,4.0,1],[3.75,4.0,2.75,2],[3.75,4.0,3.25,1],[3.75,4.0,3.5,2],[3.75,4.0,3.75,5],[3.75,4.0,4.0,3],[3.75,4.0,4.25,2],[3.75,4.25,1.5,1],[3.75,4.25,2.25,1],[3.75,4.25,3.0,1],[3.75,4.25,3.25,1],[3.75,4.25,3.75,2],[3.75,4.25,4.0,1],[3.75,4.25,4.25,1],[3.75,4.5,4.0,1],[3.75,4.5,4.25,1],[4.0,2.25,3.25,1],[4.0,2.75,4.0,1],[4.0,3.0,2.75,1],[4.0,3.0,3.25,2],[4.0,3.0,3.5,1],[4.0,3.0,4.0,1],[4.0,3.25,3.25,1],[4.0,3.25,3.75,1],[4.0,3.5,3.75,1],[4.0,3.5,4.0,1],[4.0,3.5,4.25,1],[4.0,3.75,3.5,1],[4.0,3.75,3.75,1],[4.0,3.75,4.0,4],[4.0,3.75,4.25,1],[4.0,4.0,3.5,2],[4.0,4.0,3.75,1],[4.0,4.0,4.0,4],[4.0,4.0,4.25,1],[4.0,4.0,4.5,1],[4.0,4.0,5.0,1],[4.0,4.25,3.75,1],[4.0,4.25,4.0,1],[4.0,4.25,4.25,1],[4.0,4.25,5.0,1],[4.0,4.5,4.0,1],[4.25,2.0,1.75,1],[4.25,2.75,3.0,1],[4.25,2.75,3.25,1],[4.25,2.75,4.0,1],[4.25,3.0,3.0,1],[4.25,3.0,3.75,1],[4.25,3.5,1.5,1],[4.25,3.5,2.75,1],[4.25,3.5,3.75,1],[4.25,3.5,4.0,1],[4.25,3.5,4.25,1],[4.25,3.75,3.75,1],[4.25,3.75,4.0,1],[4.25,3.75,4.25,1],[4.25,3.75,4.5,1],[4.25,4.0,3.5,1],[4.25,4.0,3.75,3],[4.25,4.0,4.0,2],[4.25,4.0,4.25,4],[4.25,4.0,4.75,1],[4.25,4.25,3.75,2],[4.25,4.25,4.0,1],[4.25,4.25,4.25,1],[4.5,2.5,1.25,1],[4.5,2.5,2.75,1],[4.5,3.0,3.0,1],[4.5,3.0,3.25,1],[4.5,3.25,2.5,1],[4.5,3.5,3.0,1],[4.5,3.75,4.0,1],[4.5,3.75,5.0,1],[4.5,4.0,2.25,1],[4.5,4.0,4.25,1],[4.5,4.0,4.75,1],[4.5,4.5,3.5,1],[4.5,4.75,4.0,1],[4.5,4.75,4.75,1],[4.75,2.5,2.25,1],[4.75,4.25,4.0,1],[5.0,1.75,1.75,1],[5.0,3.75,1.25,1],[5.0,4.5,5.0,1],[5.0,5.0,5.0,1]]},{"a":"Transparency","b":"Technology literacy","amin":1.25,"amax":5.0,"bmin":2.0,"bmax":5.0,"empty":0.306,"undefined":0.155,"frontier":[[1.25,4.0,2.25],[2.0,3.0,2.25],[2.25,2.0,2.25],[2.5,2.333,3.25],[2.75,2.0,4.0],[3.25,4.0,4.25],[3.5,3.333,4.5],[4.0,3.667,5.0]],"cloud":[[1.25,4.0,2.25,1],[1.5,5.0,2.0,1],[2.0,3.0,2.25,1],[2.0,4.75,1.75,1],[2.25,2.0,2.25,1],[2.25,2.25,1.5,1],[2.5,2.0,1.5,1],[2.5,2.25,3.25,1],[2.5,2.75,2.5,1],[2.5,3.0,3.0,1],[2.5,3.0,3.25,1],[2.5,3.75,2.75,1],[2.5,4.0,2.75,1],[2.5,4.25,2.0,1],[2.75,2.0,2.0,1],[2.75,2.0,4.0,1],[2.75,2.75,2.0,2],[2.75,2.75,2.25,1],[2.75,2.75,3.0,1],[2.75,3.0,2.75,1],[2.75,3.25,3.25,1],[2.75,3.75,3.25,1],[2.75,3.75,3.5,1],[2.75,4.0,2.0,1],[2.75,4.25,3.25,1],[2.75,4.75,1.5,1],[3.0,2.25,2.75,1],[3.0,2.75,2.0,1],[3.0,2.75,2.5,1],[3.0,2.75,3.25,1],[3.0,3.0,2.5,1],[3.0,3.0,3.0,4],[3.0,3.0,3.25,1],[3.0,3.25,3.0,2],[3.0,3.25,3.75,3],[3.0,3.75,2.0,1],[3.0,3.75,2.75,1],[3.0,3.75,3.0,1],[3.0,3.75,3.5,1],[3.0,4.0,2.25,1],[3.0,5.0,3.5,1],[3.25,2.25,3.25,1],[3.25,2.25,3.5,1],[3.25,2.75,2.75,1],[3.25,2.75,3.25,1],[3.25,2.75,3.5,3],[3.25,3.0,1.0,1],[3.25,3.0,2.5,1],[3.25,3.0,2.75,2],[3.25,3.0,3.0,1],[3.25,3.25,2.25,1],[3.25,3.25,2.5,1],[3.25,3.25,3.0,2],[3.25,3.25,3.5,1],[3.25,3.75,3.25,1],[3.25,3.75,3.5,1],[3.25,3.75,3.75,1],[3.25,4.0,3.25,1],[3.25,4.0,4.0,2],[3.25,4.0,4.25,1],[3.25,4.25,1.75,1],[3.25,4.25,2.75,1],[3.25,4.25,3.0,1],[3.25,4.75,2.5,1],[3.25,5.0,3.25,1],[3.25,5.0,3.5,1],[3.5,2.0,1.5,1],[3.5,2.25,1.25,1],[3.5,2.25,3.75,1],[3.5,2.75,2.75,1],[3.5,2.75,3.25,2],[3.5,3.0,2.5,1],[3.5,3.0,2.75,1],[3.5,3.0,3.0,1],[3.5,3.25,2.5,1],[3.5,3.25,2.75,1],[3.5,3.25,3.0,1],[3.5,3.25,3.25,4],[3.5,3.25,3.5,1],[3.5,3.25,4.5,1],[3.5,3.75,3.5,2],[3.5,3.75,3.75,3],[3.5,3.75,4.25,2],[3.5,4.0,3.5,1],[3.5,4.0,3.75,2],[3.5,4.0,4.0,1],[3.5,4.25,3.0,2],[3.5,4.25,3.5,1],[3.5,4.75,2.75,1],[3.5,5.0,1.75,1],[3.5,5.0,3.5,1],[3.5,5.0,4.0,1],[3.75,2.25,2.0,1],[3.75,2.75,3.5,1],[3.75,3.0,1.5,1],[3.75,3.0,3.0,3],[3.75,3.0,3.5,1],[3.75,3.0,4.0,1],[3.75,3.25,3.0,2],[3.75,3.25,3.25,1],[3.75,3.25,3.75,3],[3.75,3.75,2.5,1],[3.75,3.75,2.75,1],[3.75,3.75,3.25,3],[3.75,3.75,3.5,1],[3.75,3.75,3.75,3],[3.75,3.75,4.0,2],[3.75,3.75,4.25,2],[3.75,4.0,2.75,1],[3.75,4.0,3.5,3],[3.75,4.0,3.75,4],[3.75,4.0,4.0,2],[3.75,4.0,4.25,3],[3.75,4.25,4.0,2],[3.75,4.75,2.25,1],[4.0,2.75,4.0,1],[4.0,3.0,3.25,1],[4.0,3.0,3.5,1],[4.0,3.0,4.0,2],[4.0,3.25,2.75,1],[4.0,3.25,3.5,1],[4.0,3.75,3.25,1],[4.0,3.75,3.75,1],[4.0,3.75,4.25,2],[4.0,3.75,5.0,1],[4.0,4.0,3.75,2],[4.0,4.0,4.0,6],[4.0,4.0,4.25,2],[4.0,4.25,3.25,2],[4.0,4.25,3.75,2],[4.0,4.25,4.0,2],[4.0,4.25,4.5,1],[4.0,4.75,3.5,2],[4.0,5.0,4.0,2],[4.0,5.0,5.0,1],[4.25,3.25,3.75,1],[4.25,3.25,4.25,2],[4.25,3.75,3.0,1],[4.25,3.75,4.0,1],[4.25,4.0,3.0,1],[4.25,4.0,3.25,1],[4.25,4.0,3.75,5],[4.25,4.0,4.0,4],[4.25,4.0,4.25,3],[4.25,4.0,4.75,1],[4.25,4.25,2.75,1],[4.25,4.25,3.75,1],[4.25,4.25,4.0,1],[4.25,4.25,4.25,2],[4.25,4.25,4.5,1],[4.25,4.75,1.5,1],[4.25,4.75,1.75,1],[4.25,4.75,3.5,1],[4.25,4.75,3.75,1],[4.5,3.75,1.25,1],[4.5,3.75,2.5,1],[4.5,3.75,3.25,1],[4.5,3.75,4.0,1],[4.5,3.75,4.75,1],[4.5,4.0,3.0,1],[4.5,4.0,3.5,1],[4.5,4.0,4.0,1],[4.5,4.0,4.25,1],[4.5,4.0,5.0,1],[4.5,4.25,2.25,1],[4.5,4.25,2.75,1],[4.5,5.0,3.0,1],[4.5,5.0,4.75,1],[4.75,2.75,2.25,1],[4.75,3.25,4.0,1],[5.0,3.75,5.0,1],[5.0,4.25,1.75,1],[5.0,4.75,1.25,1],[5.0,5.0,5.0,1]]},{"a":"Fairness","b":"AI awareness","amin":2.0,"amax":5.0,"bmin":1.5,"bmax":5.0,"empty":0.322,"undefined":0.119,"frontier":[[2.0,2.75,2.25],[2.0,4.0,2.75],[2.25,2.75,3.0],[2.5,2.0,1.25],[2.5,2.5,3.0],[2.5,3.5,3.5],[2.75,2.75,3.25],[3.0,2.0,3.0],[3.0,2.25,3.25],[3.0,2.75,4.0],[3.25,2.25,4.0],[3.5,2.0,3.25],[3.5,4.0,4.25],[3.75,1.5,2.75],[3.75,3.5,4.25],[3.75,3.75,4.5],[3.75,4.0,4.75],[4.0,3.25,4.25],[4.0,4.0,5.0],[4.75,3.75,5.0]],"cloud":[[2.0,2.75,2.25,1],[2.0,4.0,2.75,1],[2.25,2.75,3.0,1],[2.25,3.0,1.75,1],[2.25,3.5,1.5,1],[2.25,3.5,2.75,1],[2.25,4.0,2.0,1],[2.25,4.5,2.75,1],[2.5,2.0,1.25,1],[2.5,2.25,1.0,1],[2.5,2.5,2.0,1],[2.5,2.5,2.5,1],[2.5,2.5,3.0,1],[2.5,2.75,2.75,1],[2.5,2.75,3.0,1],[2.5,3.0,2.25,1],[2.5,3.0,3.0,2],[2.5,3.5,2.75,1],[2.5,3.5,3.0,1],[2.5,3.5,3.5,1],[2.75,2.5,2.25,2],[2.75,2.5,2.75,1],[2.75,2.75,2.0,1],[2.75,2.75,2.5,1],[2.75,2.75,3.25,1],[2.75,3.0,2.0,2],[2.75,3.0,2.75,2],[2.75,3.0,3.0,1],[2.75,3.0,3.25,2],[2.75,3.25,3.0,1],[2.75,3.5,2.5,1],[2.75,3.5,3.25,1],[2.75,3.5,3.5,2],[2.75,3.75,3.25,1],[2.75,3.75,3.5,1],[2.75,4.25,1.5,1],[3.0,2.0,2.25,1],[3.0,2.0,3.0,1],[3.0,2.25,2.0,1],[3.0,2.25,3.0,1],[3.0,2.25,3.25,1],[3.0,2.5,2.75,1],[3.0,2.5,3.0,1],[3.0,2.75,2.5,1],[3.0,2.75,3.0,2],[3.0,2.75,3.25,1],[3.0,2.75,4.0,1],[3.0,3.0,2.75,2],[3.0,3.0,3.0,1],[3.0,3.25,3.25,2],[3.0,3.5,3.0,1],[3.0,3.5,3.5,1],[3.0,3.75,1.25,1],[3.0,3.75,2.25,1],[3.0,3.75,2.5,1],[3.0,3.75,3.25,2],[3.0,3.75,3.75,1],[3.0,4.0,2.5,1],[3.0,4.0,3.5,1],[3.25,2.25,2.75,1],[3.25,2.25,4.0,1],[3.25,2.5,2.5,1],[3.25,3.0,2.75,1],[3.25,3.25,2.5,1],[3.25,3.25,3.0,1],[3.25,3.25,3.25,1],[3.25,3.25,3.5,1],[3.25,3.25,3.75,1],[3.25,3.5,2.75,1],[3.25,3.5,3.0,1],[3.25,3.5,3.25,1],[3.25,3.75,3.0,2],[3.25,3.75,3.25,1],[3.25,3.75,3.75,1],[3.25,4.0,3.25,1],[3.25,4.0,3.75,2],[3.25,4.0,4.0,2],[3.25,4.25,3.0,1],[3.5,2.0,1.75,1],[3.5,2.0,3.25,1],[3.5,2.25,2.0,1],[3.5,2.75,3.0,1],[3.5,2.75,3.5,1],[3.5,3.0,2.0,1],[3.5,3.0,3.25,1],[3.5,3.0,3.5,2],[3.5,3.25,2.5,2],[3.5,3.5,3.0,2],[3.5,3.5,3.25,1],[3.5,3.5,3.75,1],[3.5,3.5,4.0,1],[3.5,3.75,3.25,2],[3.5,3.75,3.5,3],[3.5,3.75,3.75,4],[3.5,4.0,2.25,1],[3.5,4.0,3.25,1],[3.5,4.0,3.5,2],[3.5,4.0,4.0,2],[3.5,4.0,4.25,2],[3.5,4.25,2.25,1],[3.5,4.25,3.75,1],[3.5,4.5,3.5,1],[3.75,1.5,2.75,1],[3.75,2.75,3.75,1],[3.75,3.0,3.25,1],[3.75,3.0,3.5,1],[3.75,3.0,3.75,1],[3.75,3.25,3.75,1],[3.75,3.5,1.75,1],[3.75,3.5,3.0,1],[3.75,3.5,3.75,1],[3.75,3.5,4.0,1],[3.75,3.5,4.25,4],[3.75,3.75,3.25,1],[3.75,3.75,3.5,1],[3.75,3.75,3.75,2],[3.75,3.75,4.5,1],[3.75,4.0,3.25,1],[3.75,4.0,3.5,2],[3.75,4.0,3.75,4],[3.75,4.0,4.0,1],[3.75,4.0,4.25,3],[3.75,4.0,4.75,1],[3.75,4.25,3.25,1],[3.75,4.25,4.0,2],[3.75,4.25,4.25,2],[3.75,4.5,4.0,1],[4.0,2.75,3.25,1],[4.0,2.75,4.0,1],[4.0,3.0,3.75,1],[4.0,3.0,4.0,1],[4.0,3.25,3.75,1],[4.0,3.25,4.25,1],[4.0,3.5,3.0,1],[4.0,3.5,3.5,1],[4.0,3.5,3.75,2],[4.0,3.5,4.0,2],[4.0,3.75,1.5,1],[4.0,3.75,3.5,1],[4.0,3.75,4.0,3],[4.0,3.75,4.25,1],[4.0,3.75,4.5,1],[4.0,4.0,2.75,1],[4.0,4.0,3.5,1],[4.0,4.0,3.75,2],[4.0,4.0,4.0,5],[4.0,4.0,4.25,2],[4.0,4.0,4.75,1],[4.0,4.0,5.0,1],[4.0,4.25,3.5,1],[4.0,4.25,3.75,2],[4.0,4.25,4.0,1],[4.0,4.25,4.25,2],[4.0,4.25,5.0,1],[4.0,4.5,4.0,1],[4.0,4.5,4.25,1],[4.25,1.75,1.75,1],[4.25,3.0,1.75,1],[4.25,3.0,3.0,1],[4.25,3.25,3.25,1],[4.25,3.75,3.5,1],[4.25,3.75,4.0,2],[4.25,4.0,3.5,1],[4.25,4.0,3.75,2],[4.25,4.0,4.0,1],[4.25,4.0,4.25,1],[4.25,4.0,4.5,1],[4.25,4.25,2.75,1],[4.25,4.25,3.75,1],[4.25,4.5,3.5,1],[4.5,2.25,3.5,1],[4.5,3.5,1.5,1],[4.5,3.75,4.0,3],[4.5,3.75,4.25,1],[4.5,4.25,1.5,1],[4.5,4.25,2.25,1],[4.75,2.5,1.25,1],[4.75,2.75,2.0,1],[4.75,3.75,5.0,1],[4.75,4.25,2.75,1],[4.75,4.25,3.75,1],[4.75,4.25,4.0,1],[4.75,4.75,3.25,1],[4.75,4.75,4.75,1],[5.0,2.75,1.5,1],[5.0,4.5,5.0,1],[5.0,4.75,4.0,1],[5.0,5.0,5.0,1]]},{"a":"Fairness","b":"Technology literacy","amin":2.0,"amax":5.0,"bmin":2.0,"bmax":5.0,"empty":0.277,"undefined":0.047,"frontier":[[2.0,3.0,2.25],[2.0,3.667,2.75],[2.25,2.333,1.5],[2.25,2.667,2.75],[2.25,4.333,3.0],[2.5,2.333,3.5],[2.75,2.0,1.5],[3.0,2.0,2.25],[3.0,3.333,3.75],[3.0,4.0,4.0],[3.25,2.0,4.0],[3.5,3.667,4.25],[3.75,3.333,4.5],[3.75,3.667,4.75],[4.0,3.667,5.0]],"cloud":[[2.0,3.0,2.25,1],[2.0,3.75,2.75,1],[2.25,2.25,1.5,1],[2.25,2.75,2.0,1],[2.25,2.75,2.75,1],[2.25,4.25,1.75,1],[2.25,4.25,3.0,1],[2.25,4.75,2.75,1],[2.5,2.25,1.25,1],[2.5,2.25,3.5,1],[2.5,2.75,2.0,1],[2.5,2.75,2.5,1],[2.5,2.75,2.75,1],[2.5,3.0,1.0,1],[2.5,3.0,2.75,1],[2.5,3.0,3.0,2],[2.5,4.0,2.25,1],[2.5,4.0,3.0,1],[2.5,4.25,3.0,1],[2.5,5.0,3.0,1],[2.75,2.0,1.5,1],[2.75,2.25,3.25,1],[2.75,2.75,2.0,1],[2.75,2.75,2.25,2],[2.75,3.0,2.75,2],[2.75,3.0,3.25,1],[2.75,3.25,2.5,1],[2.75,3.25,3.0,1],[2.75,3.75,2.0,1],[2.75,3.75,3.0,1],[2.75,3.75,3.25,2],[2.75,3.75,3.5,1],[2.75,4.25,2.75,1],[2.75,4.25,3.25,1],[2.75,4.25,3.5,1],[2.75,4.75,2.5,1],[2.75,5.0,2.0,1],[2.75,5.0,3.5,1],[3.0,2.0,2.0,1],[3.0,2.0,2.25,1],[3.0,2.25,2.75,1],[3.0,2.75,3.25,1],[3.0,2.75,3.5,1],[3.0,3.0,2.5,2],[3.0,3.0,3.0,4],[3.0,3.25,2.5,1],[3.0,3.25,2.75,1],[3.0,3.25,3.0,1],[3.0,3.25,3.25,1],[3.0,3.25,3.5,1],[3.0,3.25,3.75,1],[3.0,3.75,2.75,1],[3.0,3.75,3.25,2],[3.0,4.0,2.25,1],[3.0,4.0,3.0,1],[3.0,4.0,3.25,1],[3.0,4.0,4.0,1],[3.0,4.25,3.0,1],[3.0,4.25,3.25,1],[3.0,4.75,1.25,1],[3.25,2.0,4.0,1],[3.25,2.75,3.25,1],[3.25,3.0,2.5,1],[3.25,3.0,2.75,1],[3.25,3.0,3.0,2],[3.25,3.0,3.25,1],[3.25,3.25,2.75,1],[3.25,3.25,3.0,2],[3.25,3.25,3.25,1],[3.25,3.75,2.5,1],[3.25,3.75,3.0,1],[3.25,3.75,3.25,1],[3.25,3.75,3.75,3],[3.25,4.0,3.5,1],[3.25,4.0,3.75,1],[3.25,4.0,4.0,2],[3.25,4.25,2.75,1],[3.5,2.25,2.0,1],[3.5,2.25,3.25,1],[3.5,2.75,2.5,1],[3.5,2.75,3.0,1],[3.5,2.75,3.5,2],[3.5,3.0,4.0,1],[3.5,3.25,2.25,1],[3.5,3.25,3.0,2],[3.5,3.25,3.25,2],[3.5,3.25,3.5,1],[3.5,3.25,3.75,1],[3.5,3.75,2.5,1],[3.5,3.75,3.25,1],[3.5,3.75,3.5,2],[3.5,3.75,4.25,1],[3.5,4.0,3.25,1],[3.5,4.0,3.5,2],[3.5,4.0,3.75,3],[3.5,4.0,4.0,1],[3.5,4.0,4.25,1],[3.5,4.25,2.0,1],[3.5,4.25,2.25,1],[3.5,4.25,3.25,1],[3.5,4.25,3.75,2],[3.5,4.75,1.75,1],[3.5,4.75,3.5,1],[3.5,5.0,3.5,1],[3.5,5.0,4.0,1],[3.75,2.25,3.75,1],[3.75,2.75,3.25,1],[3.75,3.0,3.5,2],[3.75,3.25,3.0,1],[3.75,3.25,3.25,2],[3.75,3.25,3.75,3],[3.75,3.25,4.0,1],[3.75,3.25,4.25,1],[3.75,3.25,4.5,1],[3.75,3.75,3.25,1],[3.75,3.75,3.5,1],[3.75,3.75,3.75,3],[3.75,3.75,4.25,2],[3.75,3.75,4.75,1],[3.75,4.0,2.75,1],[3.75,4.0,3.5,1],[3.75,4.0,3.75,3],[3.75,4.0,4.0,2],[3.75,4.0,4.25,5],[3.75,4.25,4.0,2],[3.75,4.25,4.25,1],[3.75,5.0,1.75,1],[4.0,2.0,1.5,1],[4.0,2.75,4.0,1],[4.0,3.0,3.0,1],[4.0,3.0,3.25,1],[4.0,3.0,4.0,2],[4.0,3.25,3.5,1],[4.0,3.25,3.75,2],[4.0,3.25,4.25,1],[4.0,3.75,3.5,1],[4.0,3.75,3.75,1],[4.0,3.75,4.0,3],[4.0,3.75,4.25,3],[4.0,3.75,5.0,1],[4.0,4.0,2.75,1],[4.0,4.0,3.75,4],[4.0,4.0,4.0,5],[4.0,4.0,4.25,3],[4.0,4.0,4.75,1],[4.0,4.25,4.0,1],[4.0,4.25,4.5,1],[4.0,4.75,3.5,2],[4.0,4.75,3.75,1],[4.0,5.0,4.0,2],[4.0,5.0,5.0,1],[4.25,2.75,3.5,1],[4.25,3.0,3.0,1],[4.25,3.75,3.5,1],[4.25,3.75,3.75,1],[4.25,3.75,4.0,1],[4.25,4.0,3.5,1],[4.25,4.0,3.75,1],[4.25,4.0,4.0,1],[4.25,4.25,1.75,1],[4.25,4.25,2.75,1],[4.25,4.25,3.75,1],[4.25,4.25,4.0,1],[4.25,4.25,4.25,1],[4.25,4.25,4.5,1],[4.25,4.75,1.75,1],[4.25,5.0,3.25,1],[4.5,3.0,1.5,1],[4.5,4.0,4.0,2],[4.5,4.0,4.25,1],[4.5,4.25,4.0,1],[4.5,4.75,1.5,1],[4.5,4.75,2.25,1],[4.5,5.0,3.5,1],[4.75,2.75,3.25,1],[4.75,3.75,1.25,1],[4.75,3.75,2.75,1],[4.75,4.0,2.0,1],[4.75,4.0,3.75,1],[4.75,4.0,4.0,1],[4.75,4.0,5.0,1],[4.75,5.0,4.75,1],[5.0,3.75,5.0,1],[5.0,4.0,4.0,1],[5.0,4.75,1.5,1],[5.0,5.0,5.0,1]]},{"a":"AI awareness","b":"Technology literacy","amin":1.5,"amax":5.0,"bmin":2.0,"bmax":5.0,"empty":0.232,"undefined":0.095,"frontier":[[1.5,4.0,2.75],[2.0,2.0,2.25],[2.0,2.333,3.25],[2.25,2.0,4.0],[3.25,4.0,4.25],[3.5,3.333,4.25],[3.75,3.333,4.5],[3.75,4.0,5.0],[4.0,3.667,5.0]],"cloud":[[1.5,4.0,2.75,1],[1.75,4.25,1.75,1],[2.0,2.0,2.25,1],[2.0,2.25,1.25,1],[2.0,2.25,3.25,1],[2.0,3.0,3.0,1],[2.0,4.75,1.75,1],[2.25,2.0,2.0,1],[2.25,2.0,4.0,1],[2.25,3.0,1.0,1],[2.25,3.25,2.75,1],[2.25,4.25,2.0,1],[2.25,4.25,3.0,1],[2.25,4.25,3.25,1],[2.25,5.0,3.5,1],[2.5,2.25,2.75,1],[2.5,2.75,2.0,1],[2.5,2.75,2.25,2],[2.5,2.75,2.5,1],[2.5,3.0,3.0,1],[2.5,3.75,1.25,1],[2.5,3.75,2.5,1],[2.5,4.25,2.75,1],[2.5,4.25,3.0,1],[2.75,2.25,3.75,1],[2.75,2.75,2.75,1],[2.75,2.75,3.0,1],[2.75,2.75,3.5,1],[2.75,3.0,2.25,1],[2.75,3.0,2.5,1],[2.75,3.0,3.0,2],[2.75,3.0,3.25,2],[2.75,3.0,4.0,1],[2.75,4.0,2.0,1],[2.75,4.0,3.0,1],[2.75,4.0,3.25,1],[2.75,4.0,4.0,1],[2.75,4.25,3.0,1],[2.75,4.75,1.5,1],[2.75,4.75,2.5,1],[2.75,5.0,2.0,1],[3.0,2.25,2.0,1],[3.0,2.25,3.25,1],[3.0,2.75,2.0,1],[3.0,2.75,3.5,1],[3.0,3.0,2.75,3],[3.0,3.0,3.0,3],[3.0,3.0,3.5,1],[3.0,3.0,4.0,1],[3.0,3.25,2.75,1],[3.0,3.25,3.75,1],[3.0,3.75,2.0,1],[3.0,3.75,2.75,1],[3.0,3.75,3.0,1],[3.0,3.75,3.25,2],[3.0,3.75,3.5,1],[3.0,4.0,2.25,1],[3.0,4.0,3.0,1],[3.0,4.0,3.75,1],[3.0,4.25,1.75,1],[3.0,4.25,3.25,1],[3.0,4.75,1.75,1],[3.25,2.75,2.5,1],[3.25,2.75,3.25,1],[3.25,3.0,2.5,1],[3.25,3.0,3.0,1],[3.25,3.0,3.25,1],[3.25,3.25,3.0,1],[3.25,3.25,3.25,1],[3.25,3.75,2.5,1],[3.25,3.75,3.75,2],[3.25,4.0,3.5,1],[3.25,4.0,3.75,1],[3.25,4.0,4.25,1],[3.25,5.0,3.25,1],[3.5,2.25,1.5,1],[3.5,2.25,3.5,1],[3.5,2.75,2.75,1],[3.5,2.75,3.5,1],[3.5,2.75,4.0,1],[3.5,3.0,2.75,1],[3.5,3.0,3.0,2],[3.5,3.0,4.0,1],[3.5,3.25,2.5,1],[3.5,3.25,3.0,4],[3.5,3.25,3.25,2],[3.5,3.25,3.5,1],[3.5,3.25,3.75,2],[3.5,3.25,4.25,1],[3.5,3.75,3.5,1],[3.5,3.75,4.25,1],[3.5,4.0,3.75,2],[3.5,4.0,4.0,2],[3.5,4.0,4.25,2],[3.5,4.25,2.75,1],[3.5,4.25,3.25,1],[3.5,4.75,1.5,1],[3.5,5.0,1.75,1],[3.5,5.0,3.0,1],[3.5,5.0,3.5,1],[3.75,2.0,1.5,1],[3.75,2.75,3.25,2],[3.75,3.25,2.5,1],[3.75,3.25,3.0,1],[3.75,3.25,3.5,1],[3.75,3.25,3.75,2],[3.75,3.25,4.5,1],[3.75,3.75,3.0,1],[3.75,3.75,3.25,4],[3.75,3.75,3.5,1],[3.75,3.75,3.75,2],[3.75,3.75,4.0,2],[3.75,3.75,4.25,1],[3.75,4.0,2.25,1],[3.75,4.0,3.25,1],[3.75,4.0,3.5,3],[3.75,4.0,3.75,3],[3.75,4.0,4.0,5],[3.75,4.0,4.25,1],[3.75,4.0,5.0,1],[3.75,4.25,3.5,1],[3.75,4.25,3.75,1],[3.75,4.25,4.0,1],[3.75,4.25,4.5,1],[3.75,4.75,1.25,1],[3.75,4.75,3.5,1],[4.0,2.75,2.0,1],[4.0,2.75,3.5,1],[4.0,3.0,2.5,1],[4.0,3.0,3.5,1],[4.0,3.25,3.25,2],[4.0,3.25,3.5,1],[4.0,3.25,3.75,2],[4.0,3.25,4.25,1],[4.0,3.75,2.75,1],[4.0,3.75,3.25,1],[4.0,3.75,3.5,1],[4.0,3.75,3.75,3],[4.0,3.75,4.0,2],[4.0,3.75,4.25,3],[4.0,3.75,4.75,1],[4.0,3.75,5.0,1],[4.0,4.0,2.75,1],[4.0,4.0,3.75,4],[4.0,4.0,4.0,4],[4.0,4.0,4.25,2],[4.0,4.0,4.75,1],[4.0,4.25,2.25,1],[4.0,4.25,3.75,1],[4.0,4.25,4.0,2],[4.0,4.25,4.25,2],[4.0,4.25,4.5,1],[4.0,4.75,3.5,2],[4.0,5.0,3.5,1],[4.0,5.0,4.0,3],[4.25,2.0,1.5,1],[4.25,3.0,1.5,1],[4.25,3.25,2.25,1],[4.25,3.25,3.0,1],[4.25,3.25,3.25,1],[4.25,3.25,4.0,1],[4.25,3.75,2.75,1],[4.25,3.75,3.5,1],[4.25,3.75,3.75,1],[4.25,3.75,4.25,1],[4.25,4.0,3.75,2],[4.25,4.0,4.0,3],[4.25,4.0,4.25,3],[4.25,4.25,2.75,1],[4.25,4.25,3.75,1],[4.25,4.75,2.25,1],[4.25,4.75,3.75,1],[4.25,5.0,5.0,1],[4.5,3.75,3.5,1],[4.5,3.75,5.0,1],[4.5,4.0,3.5,1],[4.5,4.0,4.25,1],[4.5,4.25,4.0,2],[4.5,4.75,2.75,1],[4.75,2.75,3.25,1],[4.75,4.0,4.0,1],[4.75,5.0,4.75,1],[5.0,5.0,5.0,1]]}]};
+
+const NAMES = ["Transparency","Fairness","AI awareness","Technology literacy"];
+const SHORT = {"Transparency":"Transparency","Fairness":"Fairness",
+               "AI awareness":"AI awareness","Technology literacy":"Tech literacy"};
+// lower case for running prose, but a proper noun keeps its capitals
+const LOW = {"Transparency":"transparency","Fairness":"fairness",
+             "AI awareness":"AI awareness","Technology literacy":"technology literacy"};
+const LEVELS = [0.60, 0.80, 0.90];
+
+let axA = "Transparency", axB = "Fairness", lvl = 0.80;
+let yaw = 0, pitch = 0, dragging = false, lastX = 0, lastY = 0, anim = null;
+const END_YAW = -0.64, END_PITCH = 0.40;          // the resolved three-quarter view
+const reduce = matchMedia("(prefers-reduced-motion:reduce)").matches;
+
+const cv = document.getElementById("cv");
+const ctx = cv.getContext("2d");
+const stage = document.getElementById("stage");
+
+/* ---------- data helpers ---------------------------------------- */
+
+function pairFor(a, b){
+  return DATA.pairs.find(p => (p.a===a&&p.b===b)) ||
+         DATA.pairs.find(p => (p.a===b&&p.b===a));
+}
+// the chosen pair, with its axes oriented so that axA is across and axB into depth
+function current(){
+  const p = pairFor(axA, axB), flip = (p.a !== axA);
+  const F = p.frontier.map(f => flip ? [f[1],f[0],f[2]] : f);
+  const cloud = p.cloud.map(c => flip ? [c[1],c[0],c[2],c[3]] : c);
+  return {empty:p.empty, F, cloud,
+          amin: flip?p.bmin:p.amin, amax: flip?p.bmax:p.amax,
+          bmin: flip?p.amin:p.bmin, bmax: flip?p.amax:p.bmax};
+}
+/* The ceiling: the highest trust anyone reached with at most these levels of
+   both conditions.  Null where nobody sits at or below that pair of levels —
+   there the ceiling cannot be estimated, so the space above it is unknown
+   rather than empty, and the piece leaves it open. */
+function ceil(F, a, b){
+  let m = null;
+  for(const f of F) if(f[0]<=a+1e-9 && f[1]<=b+1e-9 && (m===null || f[2]>m)) m = f[2];
+  return m;
+}
+
+/* Build the empty volume exactly, as a closed surface.
+   The ceiling steps only at the coordinates of efficient observations, so those
+   coordinates are the grid: within a cell the ceiling is exactly constant.
+   The void above it is therefore a terraced solid whose boundary is
+     - the ceiling itself, a staircase of horizontal faces
+     - a vertical riser wherever two neighbouring cells sit at different heights
+     - the outer walls, where the solid meets the sides of the box
+     - one flat lid at the top of the trust scale.
+   Nothing is interpolated: every edge below falls where the estimate steps. */
+function buildSolid(c){
+  const ga = [...new Set([c.amin, ...c.F.map(f=>f[0]), c.amax])].sort((x,y)=>x-y);
+  const gb = [...new Set([c.bmin, ...c.F.map(f=>f[1]), c.bmax])].sort((x,y)=>x-y);
+  const NI = ga.length-1, NJ = gb.length-1, TOP = DATA.trust.max;
+
+  const C = [];
+  for(let j=0;j<NJ;j++){ C.push([]);
+    for(let i=0;i<NI;i++) C[j].push(ceil(c.F, ga[i], gb[j])); }
+
+  const faces = [], blank = [];
+  const quad = (pts, nrm, kind) => faces.push({pts, nrm, kind});
+  const has = (j,i) => C[j][i] !== null;
+  const solidAt = (j,i) => has(j,i) && C[j][i] < TOP - 1e-9;
+
+  // ceiling: merge neighbouring cells at the same height into one face
+  for(let j=0;j<NJ;j++){
+    let i = 0;
+    while(i < NI){
+      if(!solidAt(j,i)){
+        if(!has(j,i)) blank.push({a0:ga[i], a1:ga[i+1], b0:gb[j], b1:gb[j+1]});
+        i++; continue;
+      }
+      let k = i;
+      while(k+1 < NI && has(j,k+1) && C[j][k+1] === C[j][i]) k++;
+      quad([[ga[i],gb[j],C[j][i]],[ga[k+1],gb[j],C[j][i]],
+            [ga[k+1],gb[j+1],C[j][i]],[ga[i],gb[j+1],C[j][i]]], [0,0,1], "ceil");
+      i = k + 1;
+    }
+  }
+  // risers: a vertical step wherever two neighbouring cells sit at different
+  // heights, and a full-height face where the solid meets an unestimable cell
+  const riser = (j1,i1,j2,i2, pts, nrm) => {
+    const c1 = has(j1,i1) ? C[j1][i1] : null, c2 = has(j2,i2) ? C[j2][i2] : null;
+    if(c1 === null && c2 === null) return;
+    const lo = (c1===null||c2===null) ? (c1===null?c2:c1) : Math.min(c1,c2);
+    const hi = (c1===null||c2===null) ? TOP : Math.max(c1,c2);
+    if(hi - lo <= 1e-9) return;
+    quad(pts(lo,hi), nrm, "riser");
+  };
+  for(let j=0;j<NJ;j++) for(let i=0;i<NI-1;i++)
+    riser(j,i,j,i+1, (lo,hi)=>[[ga[i+1],gb[j],lo],[ga[i+1],gb[j+1],lo],
+                               [ga[i+1],gb[j+1],hi],[ga[i+1],gb[j],hi]], [1,0,0]);
+  for(let i=0;i<NI;i++) for(let j=0;j<NJ-1;j++)
+    riser(j,i,j+1,i, (lo,hi)=>[[ga[i],gb[j+1],lo],[ga[i+1],gb[j+1],lo],
+                               [ga[i+1],gb[j+1],hi],[ga[i],gb[j+1],hi]], [0,1,0]);
+  // outer walls
+  for(let i=0;i<NI;i++)
+    [[0,gb[0],[0,-1,0]],[NJ-1,gb[NJ],[0,1,0]]].forEach(([j,bv,n])=>{
+      if(solidAt(j,i))
+        quad([[ga[i],bv,C[j][i]],[ga[i+1],bv,C[j][i]],
+              [ga[i+1],bv,TOP],[ga[i],bv,TOP]], n, "wall"); });
+  for(let j=0;j<NJ;j++)
+    [[0,ga[0],[-1,0,0]],[NI-1,ga[NI],[1,0,0]]].forEach(([i,av,n])=>{
+      if(solidAt(j,i))
+        quad([[av,gb[j],C[j][i]],[av,gb[j+1],C[j][i]],
+              [av,gb[j+1],TOP],[av,gb[j],TOP]], n, "wall"); });
+  // the lid, over the estimable part only
+  for(let j=0;j<NJ;j++){
+    let i = 0;
+    while(i < NI){
+      if(!solidAt(j,i)){ i++; continue; }
+      let k = i; while(k+1 < NI && solidAt(j,k+1)) k++;
+      quad([[ga[i],gb[j],TOP],[ga[k+1],gb[j],TOP],
+            [ga[k+1],gb[j+1],TOP],[ga[i],gb[j+1],TOP]], [0,0,1], "lid");
+      i = k + 1;
+    }
+  }
+  return {faces, blank, ga, gb, C};
+}
+
+/* The floor line: for each level of the depth condition, the least amount of the
+   across condition that any respondent needed to reach the trust target. */
+function floorLine(c, target){
+  const y = DATA.trust.min + target*(DATA.trust.max - DATA.trust.min);
+  const gb = [...new Set([c.bmin, ...c.F.map(f=>f[1]), c.bmax])].sort((x,y)=>x-y);
+  const ga = [...new Set([c.amin, ...c.F.map(f=>f[0]), c.amax])].sort((x,y)=>x-y);
+  const segs = [], rows = [];
+  for(let j=0;j<gb.length-1;j++){
+    let found = null;
+    // the ceiling is constant for b across [gb[j], gb[j+1]), so evaluate at gb[j]
+    for(const a of ga){ const v = ceil(c.F, a, gb[j]);
+      if(v !== null && v >= y - 1e-9){ found = a; break; } }
+    rows.push({b0:gb[j], b1:gb[j+1], a:found});
+  }
+  // merge consecutive rows that need the same amount, into a staircase
+  let i = 0;
+  while(i < rows.length){
+    let k = i;
+    while(k+1 < rows.length && rows[k+1].a === rows[i].a) k++;
+    if(rows[i].a !== null) segs.push({a:rows[i].a, b0:rows[i].b0, b1:rows[k].b1});
+    i = k + 1;
+  }
+  return {segs, y};
+}
+
+/* ---------- projection ------------------------------------------ */
+
+const BOX = {x:1.06, y:1.06, z:0.92};
+let W = 0, H = 0, SCALE = 1, CX = 0, CY = 0;
+const FOCAL = 16.0, DIST = 14.0;                  // long lens: almost no distortion
+
+function project(u, v, w){                        // u,v,w in 0..1
+  const X = (u-0.5)*BOX.x, Y = (v-0.5)*BOX.y, Z = (w-0.5)*BOX.z;
+  const cy = Math.cos(yaw), sy = Math.sin(yaw);
+  const xr =  X*cy + Y*sy;
+  const yr = -X*sy + Y*cy;
+  const cp = Math.cos(pitch), sp = Math.sin(pitch);
+  const depth =  yr*cp - Z*sp;                    // away from the camera
+  const up    =  yr*sp + Z*cp;                    // screen vertical
+  const k = FOCAL/(FOCAL + depth + DIST);
+  return {x: CX + xr*k*SCALE, y: CY - up*k*SCALE, d: depth, k};
+}
+
+/* ---------- drawing --------------------------------------------- */
+
+function css(n){ return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+function rgba(hex, a){
+  const h = hex.replace("#","");
+  const f = h.length===3 ? h.split("").map(c=>c+c).join("") : h;
+  const n = parseInt(f,16);
+  return "rgba("+((n>>16)&255)+","+((n>>8)&255)+","+(n&255)+","+a+")";
+}
+
+function resize(){
+  const r = stage.getBoundingClientRect(), dpr = Math.min(devicePixelRatio||1, 2);
+  W = r.width; H = r.height;
+  cv.width = Math.round(W*dpr); cv.height = Math.round(H*dpr);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  const tight = W < 560;
+  SCALE = Math.min(W*(tight?0.84:0.90), H*(tight?0.86:0.97));
+  CX = W/2; CY = H/2 + H*(tight?0.015:0.030);
+  draw();
+}
+
+let solid = null, line = null, cur = null;
+function rebuild(){
+  cur = current(); solid = buildSolid(cur); line = floorLine(cur, lvl);
+}
+
+function draw(){
+  if(!cur) rebuild();
+  const ink = css("--ink"), ink2 = css("--ink-2"), ink3 = css("--ink-3"),
+        rule = css("--rule"), lapis = css("--lapis"), paper = css("--paper");
+  const lift = Math.min(1, Math.max(0, (Math.abs(pitch)/END_PITCH)));  // 0 flat, 1 resolved
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle = paper; ctx.fillRect(0,0,W,H);
+
+  const nA = (x)=> (x-cur.amin)/(cur.amax-cur.amin);
+  const nB = (x)=> (x-cur.bmin)/(cur.bmax-cur.bmin);
+  const nY = (x)=> (x-DATA.trust.min)/(DATA.trust.max-DATA.trust.min);
+
+  // --- the box: the whole wireframe, back edges firmer than front ones, so the
+  //     solid inside always has something to sit in
+  const corners = [[0,0,0],[1,0,0],[1,1,0],[0,1,0],[0,0,1],[1,0,1],[1,1,1],[0,1,1]];
+  const P = corners.map(c => project(c[0],c[1],c[2]));
+  const EDGES = [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
+  const ds = P.map(p=>p.d), dmin = Math.min(...ds), dmax = Math.max(...ds);
+  ctx.lineWidth = 1;
+  EDGES.forEach(([i,j])=>{
+    const t = ((P[i].d+P[j].d)/2 - dmin)/Math.max(1e-6, dmax-dmin);  // 0 near, 1 far
+    ctx.beginPath(); ctx.moveTo(P[i].x,P[i].y); ctx.lineTo(P[j].x,P[j].y);
+    ctx.strokeStyle = rgba(ink3, 0.40 - 0.23*t); ctx.stroke();
+  });
+
+  // --- everything that needs depth sorting, gathered then painted far to near.
+  //     Painting in this order is the whole trick: translucency only composites
+  //     correctly if the far surfaces are already on the canvas.
+  const items = [];
+  const L = [-0.42, -0.56, 0.72];                 // a fixed light, so turning reveals form
+
+  solid.faces.forEach(f=>{
+    const q = f.pts.map(p => project(nA(p[0]), nB(p[1]), nY(p[2])));
+    items.push({d:(q[0].d+q[1].d+q[2].d+q[3].d)/4, kind:"face", q, f});
+  });
+  cur.cloud.forEach(c=>{
+    const p = project(nA(c[0]), nB(c[1]), nY(c[2]));
+    items.push({d:p.d, kind:"dot", p, n:c[3]});
+  });
+  items.sort((a,b)=> b.d - a.d);
+
+  /* The published flat chart, drawn only while the camera is near the plane.
+     It is NOT the silhouette of the solid: seen edge-on you look through the
+     whole depth, which shades far more than the one-condition chart does. So
+     the flat reading is drawn as itself and handed over to the solid as the
+     camera lifts. */
+  const flatA = Math.max(0, 1 - lift*3.2);
+  if(flatA > 0.01){
+    const steps = [];                              // the one-condition ceiling
+    const as = [...new Set([cur.amin, ...cur.F.map(f=>f[0]), cur.amax])].sort((x,y)=>x-y);
+    let run = null;
+    as.forEach(a=>{
+      let m = null;
+      for(const f of cur.F) if(f[0] <= a+1e-9 && (m===null || f[2]>m)) m = f[2];
+      if(m !== null && m !== run){ steps.push([a, m]); run = m; }
+    });
+    if(steps.length){
+      ctx.save(); ctx.globalAlpha = flatA;
+      const pt = (a,y)=> project(nA(a), 0.5, nY(y));
+      ctx.beginPath();
+      let p = pt(steps[0][0], steps[0][1]); ctx.moveTo(p.x, p.y);
+      for(let i=1;i<steps.length;i++){
+        p = pt(steps[i][0], steps[i-1][1]); ctx.lineTo(p.x, p.y);
+        p = pt(steps[i][0], steps[i][1]);   ctx.lineTo(p.x, p.y);
+      }
+      p = pt(cur.amax, steps[steps.length-1][1]); ctx.lineTo(p.x, p.y);
+      ctx.strokeStyle = rgba(lapis, .85); ctx.lineWidth = 2; ctx.stroke();
+      p = pt(cur.amax, DATA.trust.max); ctx.lineTo(p.x, p.y);
+      p = pt(steps[0][0], DATA.trust.max); ctx.lineTo(p.x, p.y);
+      ctx.closePath(); ctx.fillStyle = rgba(lapis, .13); ctx.fill();
+      ctx.restore();
+    }
+  }
+
+  const BASE = {ceil:0.150, riser:0.125, wall:0.070, lid:0.048};
+  const solidA = Math.max(0, Math.min(1, (lift - 0.06)*1.7));
+  items.forEach(it=>{
+    if(it.kind==="face"){
+      if(solidA < 0.01) return;
+      const n = it.f.nrm;
+      const lam = Math.max(0, n[0]*L[0] + n[1]*L[1] + n[2]*L[2]);
+      const a = BASE[it.f.kind] * (0.62 + 0.75*lam) * solidA;
+      ctx.beginPath();
+      it.q.forEach((p,k)=> k ? ctx.lineTo(p.x,p.y) : ctx.moveTo(p.x,p.y));
+      ctx.closePath();
+      ctx.fillStyle = rgba(lapis, a); ctx.fill();
+      if(it.f.kind === "ceil" || it.f.kind === "riser"){
+        ctx.strokeStyle = rgba(lapis, (it.f.kind === "ceil" ? 0.34 : 0.18)*solidA);
+        ctx.lineWidth = 0.7; ctx.stroke();
+      }
+    } else {
+      const a = 1 - Math.pow(0.5, it.n);          // overlapping responses read as weight
+      ctx.beginPath();
+      ctx.arc(it.p.x, it.p.y, 3.4*it.p.k*1.9, 0, 6.2832);
+      ctx.fillStyle = rgba(ink2, a*0.72); ctx.fill();
+    }
+  });
+
+  // --- where the ceiling cannot be estimated, mark the floor and leave the
+  //     space above it open: unknown is not the same as empty
+  if(solid.blank.length && lift > 0.12){
+    ctx.save(); ctx.setLineDash([3,3]); ctx.lineWidth = 1;
+    ctx.strokeStyle = rgba(ink3, .55); ctx.fillStyle = rgba(ink3, .07);
+    solid.blank.forEach(k=>{
+      const q = [project(nA(k.a0),nB(k.b0),0), project(nA(k.a1),nB(k.b0),0),
+                 project(nA(k.a1),nB(k.b1),0), project(nA(k.a0),nB(k.b1),0)];
+      ctx.beginPath(); q.forEach((p,n)=> n?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+    });
+    ctx.restore();
+  }
+
+  // --- the floor line, drawn on the base plane
+  if(line.segs.length && lift > .15){
+    ctx.beginPath();
+    let first = true, prev = null;
+    line.segs.forEach(s=>{
+      const p0 = project(nA(s.a), nB(s.b0), 0), p1 = project(nA(s.a), nB(s.b1), 0);
+      if(first){ ctx.moveTo(p0.x,p0.y); first = false; }
+      else { const j = project(nA(s.a), nB(prev), 0); ctx.lineTo(j.x,j.y); }
+      ctx.lineTo(p1.x,p1.y); prev = s.b1;
+    });
+    ctx.strokeStyle = rgba(lapis, .75*lift); ctx.lineWidth = 2; ctx.stroke();
+  }
+
+  // --- labels.  The trust scale is hung on whichever vertical edge currently
+  //     sits furthest left, so it never lands on top of the solid.
+  const UI = css("--ui") || "sans-serif";
+  ctx.textAlign = "center"; ctx.textBaseline = "middle";
+
+  const verts = [[0,0],[1,0],[1,1],[0,1]].map(([u,v])=>({
+    u, v, lo: project(u,v,0), hi: project(u,v,1)}));
+  const edge = verts.reduce((a,b)=> (a.lo.x + a.hi.x) < (b.lo.x + b.hi.x) ? a : b);
+  ctx.font = "400 11px " + UI; ctx.fillStyle = rgba(ink3, .95); ctx.textAlign = "right";
+  ctx.fillText(DATA.trust.max.toFixed(1), edge.hi.x - 9, edge.hi.y);
+  ctx.fillText(DATA.trust.min.toFixed(1), edge.lo.x - 9, edge.lo.y);
+  ctx.save();
+  ctx.translate(Math.min(edge.lo.x, edge.hi.x) - 34, (edge.lo.y + edge.hi.y)/2);
+  ctx.rotate(-Math.PI/2); ctx.textAlign = "center";
+  ctx.font = "500 12px " + UI; ctx.fillStyle = ink3; ctx.fillText("Trust", 0, 0);
+  ctx.restore();
+
+  // the two floor axes, each along its own front edge
+  const lab = (p0, p1, text, alpha) => {
+    let dx = p1.x - p0.x, dy = p1.y - p0.y;
+    if(dx < 0){ dx = -dx; dy = -dy; }            // never set type upside down
+    const L = Math.hypot(dx,dy) || 1;
+    ctx.save(); ctx.globalAlpha = alpha;
+    ctx.translate((p0.x+p1.x)/2 - (dy/L)*30, (p0.y+p1.y)/2 + (dx/L)*30);
+    ctx.rotate(Math.atan2(dy, dx));
+    ctx.font = "500 12px " + UI; ctx.fillStyle = ink3; ctx.textAlign = "center";
+    ctx.fillText(text, 0, 0); ctx.restore();
+  };
+  /* Each floor axis has two parallel edges on the box. Label whichever of the
+     two currently sits nearest the viewer, so nothing is ever written across
+     the solid however far the reader turns it. */
+  const fl = {o:project(0,0,0), a:project(1,0,0), b:project(0,1,0), ab:project(1,1,0)};
+  const nearer = (p,q,r,t)=> (p.y+q.y) >= (r.y+t.y) ? [p,q] : [r,t];
+  const [aFrom, aTo] = nearer(fl.o, fl.a, fl.b, fl.ab);     // along the across axis
+  const [bFrom, bTo] = nearer(fl.o, fl.b, fl.a, fl.ab);     // along the depth axis
+
+  const tick = (p0, p1, atEnd, text, alpha) => {
+    const dx = p1.x - p0.x, dy = p1.y - p0.y, L = Math.hypot(dx,dy) || 1;
+    const ux = dx/L, uy = dy/L, nx = -uy, ny = ux;
+    const s = (ny < 0) ? -1 : 1;                 // always push away from the box
+    const at = atEnd ? p1 : p0, pull = atEnd ? -15 : 15;   // off the shared corner
+    ctx.save(); ctx.globalAlpha = alpha;
+    ctx.font = "400 11px " + UI; ctx.fillStyle = rgba(ink3, .95); ctx.textAlign = "center";
+    ctx.fillText(text, at.x + ux*pull + nx*s*13, at.y + uy*pull + ny*s*13 + 3);
+    ctx.restore();
+  };
+  lab(aFrom, aTo, SHORT[axA], 1);
+  tick(aFrom, aTo, false, cur.amin.toFixed(1), 1);
+  tick(aFrom, aTo, true,  cur.amax.toFixed(1), 1);
+  const dA = Math.max(0, Math.min(1, (lift-.2)*1.8));
+  if(dA > .02){
+    lab(bFrom, bTo, SHORT[axB], dA);
+    tick(bFrom, bTo, false, cur.bmin.toFixed(1), dA);
+    tick(bFrom, bTo, true,  cur.bmax.toFixed(1), dA);
+  }
+}
+
+/* ---------- the opening lift ------------------------------------ */
+
+function ease(t){ return t<.5 ? 4*t*t*t : 1 - Math.pow(-2*t+2,3)/2; }
+
+function runLift(){
+  if(anim) cancelAnimationFrame(anim);
+  const capA = document.getElementById("capA"), capB = document.getElementById("capB"),
+        hint = document.getElementById("hint");
+  if(reduce){
+    yaw = END_YAW; pitch = END_PITCH; draw();
+    capA.hidden = true; capB.hidden = false;
+    capB.innerHTML = "<b>The empty corner is a face of a solid.</b> Drag to turn it. " +
+                     "The opening movement is not played because your system asks for reduced motion.";
+    hint.style.opacity = 1; return;
+  }
+  capA.hidden = false; capB.hidden = true; hint.style.opacity = 0;
+  yaw = 0; pitch = 0; draw();
+  const HOLD = 1300, RUN = 2600, t0 = performance.now();
+  (function step(now){
+    const t = now - t0;
+    if(t < HOLD){ anim = requestAnimationFrame(step); return; }
+    const p = Math.min(1, (t - HOLD)/RUN), e = ease(p);
+    yaw = END_YAW*e; pitch = END_PITCH*e;
+    if(p > .32 && capB.hidden){ capA.hidden = true; capB.hidden = false; }
+    draw();
+    if(p < 1) anim = requestAnimationFrame(step);
+    else { hint.style.opacity = 1; setTimeout(()=>{hint.style.opacity = 0;}, 3200); }
+  })(performance.now());
+}
+
+/* ---------- interaction ----------------------------------------- */
+
+function startDrag(x,y){ dragging = true; lastX = x; lastY = y;
+  if(anim) cancelAnimationFrame(anim);
+  document.getElementById("capA").hidden = true;
+  document.getElementById("capB").hidden = false;
+  document.getElementById("hint").style.opacity = 0; }
+function moveDrag(x,y){
+  if(!dragging) return;
+  yaw += (x-lastX)*0.009; pitch += (y-lastY)*0.007;
+  pitch = Math.max(-0.08, Math.min(1.15, pitch));
+  lastX = x; lastY = y; draw();
+}
+stage.addEventListener("pointerdown", e=>{ stage.setPointerCapture(e.pointerId); startDrag(e.clientX,e.clientY); });
+stage.addEventListener("pointermove", e=> moveDrag(e.clientX, e.clientY));
+stage.addEventListener("pointerup",   ()=> dragging = false);
+stage.addEventListener("pointercancel", ()=> dragging = false);
+stage.addEventListener("keydown", e=>{
+  const k = {ArrowLeft:[-.12,0], ArrowRight:[.12,0], ArrowUp:[0,-.08], ArrowDown:[0,.08]}[e.key];
+  if(!k) return;
+  e.preventDefault();
+  yaw += k[0]; pitch = Math.max(-0.08, Math.min(1.15, pitch + k[1]));
+  document.getElementById("capA").hidden = true;
+  document.getElementById("capB").hidden = false;
+  draw();
+});
+
+/* ---------- controls and the written reading --------------------- */
+
+function chips(host, items, isOn, onPick, isOff){
+  host.innerHTML = "";
+  items.forEach(it=>{
+    const b = document.createElement("button");
+    b.className = "chip"; b.type = "button";
+    b.textContent = it.label;
+    b.setAttribute("aria-pressed", isOn(it.value) ? "true" : "false");
+    if(isOff && isOff(it.value)) b.disabled = true;
+    b.addEventListener("click", ()=> onPick(it.value));
+    host.appendChild(b);
+    host.appendChild(document.createTextNode(" "));
+  });
+}
+
+function fmt(x){ return x.toFixed(2).replace(/\.00$/, ""); }
+
+function updateReading(){
+  const c = cur, L = line;
+  const pct = Math.round(lvl*100);
+  const need = L.segs.length ? L.segs[L.segs.length-1] : null;
+  const lowestB = L.segs.length ? L.segs[0].b0 : null;
+  const least = L.segs.length ? Math.min(...L.segs.map(s=>s.a)) : null;
+
+  const p = pairFor(axA, axB);
+  document.getElementById("note").innerHTML =
+    "Across this pair, <span class=\"num\">" + Math.round(p.empty*100) + "%</span> of the box is empty: " +
+    "no respondent reached those combinations of " + LOW[axA] + ", " + LOW[axB] + " and trust. " +
+    (p.undefined > 0.01
+      ? "A further <span class=\"num\">" + Math.round(p.undefined*100) + "%</span> of the floor holds " +
+        "no case at or below it, so no ceiling can be estimated there and the piece leaves it open. "
+      : "") +
+    (lowestB === null
+      ? "At this target no combination in the data reaches it."
+      : "To reach trust of <span class=\"num\">" + fmt(L.y) + "</span> on the five-point scale, the " +
+        pct + "th percentile of its observed range, " + LOW[axB] +
+        " had to reach at least <span class=\"num\">" + fmt(lowestB) + "</span> &#8212; and below that nothing else compensated.");
+
+  const host = document.getElementById("steps");
+  host.innerHTML = "";
+  const head = document.createElement("div");
+  head.className = "step";
+  head.innerHTML = "<div class=\"k\" style=\"font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);font-weight:600\">" +
+    SHORT[axB] + " at least</div><div class=\"v\" style=\"font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);font-weight:600\">" +
+    SHORT[axA] + " then needed</div>";
+  host.appendChild(head);
+  if(!L.segs.length){
+    const r = document.createElement("div"); r.className = "step none";
+    r.innerHTML = "<div class=\"k\">any level</div><div class=\"v\">not reached in this sample</div>";
+    host.appendChild(r);
+  } else {
+    L.segs.forEach(s=>{
+      const r = document.createElement("div"); r.className = "step";
+      r.innerHTML = "<div class=\"k\">" + fmt(s.b0) + "</div><div class=\"v\">" + fmt(s.a) + "</div>";
+      host.appendChild(r);
+    });
+  }
+
+  // the same numbers as a table, for anyone not reading the picture
+  let t = "<caption>Minimum level of " + SHORT[axA] + " required at each level of " + SHORT[axB] +
+          " to reach trust of " + fmt(L.y) + "</caption><tr><th>" + SHORT[axB] + "</th><th>" + SHORT[axA] + "</th></tr>";
+  L.segs.forEach(s=> t += "<tr><td>" + fmt(s.b0) + "</td><td>" + fmt(s.a) + "</td></tr>");
+  document.getElementById("srtab").innerHTML = t;
+
+  // the prose paragraph in the section below, written from the live figures
+  const tf = pairFor("Transparency","Fairness");
+  const cc = {F: tf.frontier, amin:tf.amin, amax:tf.amax, bmin:tf.bmin, bmax:tf.bmax};
+  const L80 = floorLine({F:tf.frontier, amin:tf.amin, amax:tf.amax, bmin:tf.bmin, bmax:tf.bmax}, 0.80);
+  if(L80.segs.length){
+    const lo = L80.segs[0], hi = L80.segs[L80.segs.length-1];
+    document.getElementById("prose1").innerHTML =
+      "Take transparency and fairness, the two conditions the manuscript leans on hardest. To reach trust of " +
+      fmt(L80.y) + ", four-fifths of the way up its observed range, fairness has to reach " + fmt(lo.b0) +
+      " before any level of transparency is enough. Below that the volume is solid: there is no transparency " +
+      "score in the data that rescues a low fairness score. Above it the two do substitute, but slowly. At fairness " +
+      fmt(lo.b0) + " transparency must reach " + fmt(lo.a) + "; at fairness " + fmt(hi.b0) +
+      " it need only reach " + fmt(hi.a) + " \u2014 half a point of fairness buying three-quarters of a point of transparency, " +
+      "and only inside that narrow band.";
+  }
+}
+
+function rebuildAll(){
+  rebuild(); updateReading(); draw();
+  chips(document.getElementById("rowA"),
+        NAMES.map(n=>({label:SHORT[n], value:n})),
+        v=> v===axA, v=>{ axA = v; rebuildAll(); }, v=> v===axB);
+  chips(document.getElementById("rowB"),
+        NAMES.map(n=>({label:SHORT[n], value:n})),
+        v=> v===axB, v=>{ axB = v; rebuildAll(); }, v=> v===axA);
+  chips(document.getElementById("rowY"),
+        LEVELS.map(l=>({label:Math.round(l*100)+"% of trust", value:l})),
+        v=> v===lvl, v=>{ lvl = v; rebuildAll(); });
+}
+
+/* ---------- go --------------------------------------------------- */
+
+new ResizeObserver(resize).observe(stage);
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", draw);
+new MutationObserver(draw).observe(document.documentElement, {attributes:true, attributeFilter:["data-theme"]});
+document.getElementById("replay").addEventListener("click", runLift);
+
+rebuildAll();
+resize();
+let played = false;
+new IntersectionObserver((es)=>{
+  es.forEach(e=>{ if(e.isIntersecting && !played){ played = true; runLift(); } });
+}, {threshold:.35}).observe(stage);
+</script>
+<script src="site.js?v=13"></script>
+</body>
+</html>
