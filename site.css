@@ -25,6 +25,8 @@ nav.site .wrap{max-width:720px}
 
 .wrap.wide .readnote,.wrap.wide .verdict,.wrap.wide p.small{max-width:46em}
 @media(min-width:1100px){.figwrap .wrap.wide .figsub{max-width:34em}}
+/* In a wide container the running text still needs a measure of its own. */
+.wrap.wide .standfirst,.wrap.wide footer p,footer .wrap.wide p{max-width:38em}
 a{color:var(--lapis)}
 
 nav.site{border-bottom:1px solid var(--rule);background:var(--paper);position:sticky;top:0;z-index:5}
@@ -55,11 +57,13 @@ p.body{margin:0 0 16px;max-width:36em}
 .cdesc{font-size:14.5px;color:var(--ink-2);line-height:1.5;margin-bottom:11px;max-width:40em}
 .ctags{font-size:12.5px;color:var(--ink-3);display:flex;flex-wrap:wrap;gap:5px 14px}
 
-.entry{padding:16px 0;border-top:1px solid var(--rule)}
+/* A reference list is scanned, not read in sequence, so it is denser than
+   prose and sits at the full figure width rather than the text measure. */
+.entry{padding:11px 0;border-top:1px solid var(--rule)}
 .entry:first-of-type{border-top:none}
-.etitle{font-family:var(--display);font-size:17.5px;font-weight:600;line-height:1.35;margin-bottom:4px}
+.etitle{font-family:var(--display);font-size:17.5px;font-weight:600;line-height:1.32;margin-bottom:3px}
 .evenue{font-size:14px;color:var(--ink-2);line-height:1.45}
-.enote{font-size:13.5px;color:var(--ink-3);line-height:1.45;margin-top:5px}
+.enote{font-size:13.5px;color:var(--ink-3);line-height:1.45;margin-top:4px}
 .evenue em{font-style:italic}
 
 .role{padding:22px 0;border-top:1px solid var(--rule)}
