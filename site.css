@@ -254,6 +254,9 @@ figure.fig figcaption{font-size:12.5px;line-height:1.46;color:var(--ink-3);margi
 /* An upright photograph gains nothing from width and would simply tower,
    so it is capped and centred rather than widened. */
 .fig.tall img,figure.tall img{max-width:430px;margin-left:auto;margin-right:auto}
+/* A photograph that is only as wide as its own file: shown at native size
+   rather than scaled up into a soft image. */
+.fig.native img{max-width:564px;margin-left:auto;margin-right:auto}
 @media print{.wider,figure.wider,.fig.wider,.pair.wider,.photos.wider,.pal.wider{
   margin-left:0;margin-right:0}}
 
