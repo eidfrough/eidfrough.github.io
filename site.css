@@ -191,3 +191,10 @@ nav.site .links{display:flex;gap:22px;align-items:baseline}
 .themebtn[aria-pressed="true"] .sun{display:none}
 @media(max-width:719px){.themebtn{margin-right:8px}}
 @media print{.themebtn{display:none!important}}
+
+/* Justified setting where the measure is long enough to carry it.
+   Narrow columns stay ragged-right: justifying a short line opens rivers. */
+@media(min-width:720px){
+  p.body,.cdesc,.rbody,.sk,.palwhy,.d,.enote,footer p{text-align:justify;hyphens:auto}
+  .standfirst,.sub,.cap,figcaption,.ctags,.evenue,.rwhere,.m{text-align:left}
+}
