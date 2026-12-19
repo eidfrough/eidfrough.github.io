@@ -47,7 +47,7 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--ui);fon
 h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
 a{color:var(--lapis)}
 </style>
-<link rel="stylesheet" href="site.css?v=19">
+<link rel="stylesheet" href="site.css?v=20">
 </head>
 <body>
 <nav class="site"><div class="wrap">
@@ -117,7 +117,7 @@ input[type=range]:focus-visible{outline:2px solid var(--lapis);outline-offset:3p
 .verdict{margin-top:22px;padding:15px 17px;border-left:3px solid var(--lapis);background:var(--lapis-soft);font-size:15px;line-height:1.5;border-radius:0 3px 3px 0}
 @media(max-width:520px){.row{grid-template-columns:110px 1fr 52px;gap:9px}.rname{font-size:13px}}
 </style>
-<div class="figwrap"><div class="wrap">
+<div class="figwrap"><div class="wrap wide">
   <div class="figtitle">What each condition has to supply</div>
   <p class="figsub">Drag the target. Each bar shows the minimum level of that condition observed among respondents who reached it. Grey means the condition is not binding yet.</p>
   <div class="ctl"><label for="tgt">Trust target</label><div class="readout" id="tgtOut">80<small>% of observed range</small></div></div>
@@ -266,6 +266,6 @@ function drawScat(){
 drawScat();
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", drawScat);
 </script>
-<script src="site.js?v=19"></script>
+<script src="site.js?v=20"></script>
 </body>
 </html>

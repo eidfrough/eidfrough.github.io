@@ -15,6 +15,13 @@
 img{max-width:100%;height:auto}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--ui);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
 .wrap{max-width:720px;margin:0 auto;padding:0 20px}
+/* Prose stays at 720 because a line much longer than about seventy characters
+   is hard to track back to the next line. Grids, figures and photographs have
+   no such limit, so they get a wider container rather than being squeezed to
+   the measure of the text. */
+.wrap.wide{max-width:1060px}
+.wrap.wide .readnote,.wrap.wide .verdict,.wrap.wide p.small{max-width:46em}
+@media(min-width:1100px){.figwrap .wrap.wide .figsub{max-width:34em}}
 a{color:var(--lapis)}
 
 nav.site{border-bottom:1px solid var(--rule);background:var(--paper);position:sticky;top:0;z-index:5}
