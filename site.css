@@ -83,6 +83,17 @@ footer p{margin:0 0 11px;max-width:40em}
 .pc .t{font-family:var(--display);font-size:20px;font-weight:600;line-height:1.2;margin-bottom:7px;letter-spacing:-.01em}
 .pc .d{font-size:14px;color:var(--ink-2);line-height:1.48}
 .pc .m{font-size:12.5px;color:var(--ink-3);margin-top:11px}
+/* The whole card is the link, so this cannot be an anchor of its own — it is
+   a visual affordance driven by the card's own hover and focus. It names the
+   interaction rather than saying "read more", so a reader who does not know
+   what an interactive piece is still learns what clicking will let them do.
+   It is visible at rest, not on hover, because a touch screen has no hover. */
+.pc .body{display:flex;flex-direction:column;flex:1 1 auto}
+.pc .go{margin-top:auto;padding-top:17px;display:flex;align-items:center;gap:7px;
+  font-size:13.5px;font-weight:500;color:var(--lapis)}
+.pc .go svg{flex:0 0 auto;transition:transform .18s ease}
+.pc:hover .go svg,.pc:focus-visible .go svg{transform:translateX(4px)}
+@media (prefers-reduced-motion:reduce){.pc .go svg{transition:none}}
 
 .pal{display:grid;grid-template-columns:1fr;gap:0;border:1px solid var(--rule);border-radius:3px;overflow:hidden;margin:12px 0 26px}
 .palrow{display:grid;grid-template-columns:170px 1fr;gap:0;border-top:1px solid var(--rule);background:var(--raised)}
@@ -181,6 +192,7 @@ nav.site .links{display:flex;gap:17px;align-items:baseline}
   h2,h3{break-after:avoid;page-break-after:avoid}
   .pieces,.minicards{display:block}
   .pc,.mc{border:1px solid #bbb;margin-bottom:8pt}
+  .pc .go{display:none}   /* nothing to click on paper */
   footer{border-top:1px solid #bbb;margin-top:12pt}
   img{max-width:100%!important}
 }
