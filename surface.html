@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=13">
+<link rel="stylesheet" href="site.css?v=14">
 <style>
 header.top{padding:52px 0 8px}
 h1{font-size:clamp(34px,6vw,54px);line-height:1.04;font-weight:700;letter-spacing:-.02em}
@@ -59,6 +59,7 @@ canvas{display:block;width:100%;height:100%}
 .legend li{display:flex;align-items:center;gap:7px}
 .sw{width:15px;height:15px;flex:0 0 15px;border-radius:2px;display:inline-block}
 .sw.dot{width:9px;height:9px;flex-basis:9px;border-radius:50%;background:var(--ink-2);opacity:.72}
+.sw.peer{width:10px;height:10px;flex-basis:10px;border-radius:50%;background:var(--lapis)}
 .sw.vol{background:rgba(27,79,160,.17);border:1px solid rgba(27,79,160,.4)}
 :root[data-theme="dark"] .sw.vol{background:rgba(121,166,238,.2);border-color:rgba(121,166,238,.45)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sw.vol{
@@ -137,6 +138,7 @@ canvas{display:block;width:100%;height:100%}
 
   <ul class="legend" id="legend">
     <li><span class="sw dot"></span>a response, darker where several coincide</li>
+    <li><span class="sw peer"></span>an observation that sets the ceiling</li>
     <li><span class="sw vol"></span>the empty volume: reached by nobody</li>
     <li><span class="sw line"></span>the floor line at the chosen trust target</li>
     <li><span class="sw non"></span>ceiling not estimable: no case at or below</li>
@@ -166,7 +168,7 @@ canvas{display:block;width:100%;height:100%}
   <p class="body">The opening movement is doing work rather than decorating. It starts at the exact camera angle of the flat chart so the reader recognises what they are looking at, holds long enough to read it, then rotates and lifts over two and a half seconds with an eased curve so the solid resolves gradually instead of snapping. If the reader has asked their system for reduced motion, it begins at the resolved angle instead and the caption says so directly.</p>
   <h2>What it does not show</h2>
   <p class="body">The third dimension creates a problem the flat chart does not have, and building this is how I found it. In one dimension there is always someone at or below any level you pick, so the ceiling is defined everywhere. In two there need not be: ask what the highest trust is among people who were low on <em>both</em> conditions, and for some pairs of levels the answer is that nobody was. My first version quietly treated those cells as though the ceiling sat at the bottom of the scale, which drew a void running all the way to the floor and inflated the empty share by up to seven percentage points on one pair. They are now left open, marked on the floor with a dashed outline, and excluded from the figure quoted. Unknown and empty are different claims and the picture should not conflate them.</p>
-  <p class="body">Two further limits. Free disposal hull ceilings are sensitive to single extreme observations, and a ceiling in two dimensions is governed by fewer points than a ceiling in one, so the surface here rests on a smaller set of cases than the flat chart does. The empty share quoted for each pair is the proportion of the estimable box lying above the ceiling, which generalises the <em>d</em> of bivariate necessary condition analysis, but Dul&#8217;s published thresholds for small, medium and large effects were defined for the bivariate case, so I report the number and do not attach those labels to it. And necessity is a statement about what the data contain, not about what is possible. An empty region means nobody in this sample reached that combination. It does not prove nobody could.</p>
+  <p class="body">Two further limits. Free disposal hull ceilings are sensitive to single extreme observations, and a ceiling in two dimensions is governed by fewer points than a ceiling in one. Rather than leave that as a disclaimer I have marked the observations that set the surface, so you can see how few of the 241 are doing the work and judge for yourself how much weight the shape will bear. The empty share quoted for each pair is the proportion of the estimable box lying above the ceiling, which generalises the <em>d</em> of bivariate necessary condition analysis, but Dul&#8217;s published thresholds for small, medium and large effects were defined for the bivariate case, so I report the number and do not attach those labels to it. And necessity is a statement about what the data contain, not about what is possible. An empty region means nobody in this sample reached that combination. It does not prove nobody could.</p>
 </div></section>
 
 <footer><div class="wrap">
@@ -414,6 +416,12 @@ function draw(){
     const p = project(nA(c[0]), nB(c[1]), nY(c[2]));
     items.push({d:p.d, kind:"dot", p, n:c[3]});
   });
+  // the handful of observations that actually set the ceiling, at their exact
+  // coordinates rather than binned: the surface rests on these and no others
+  cur.F.forEach(f=>{
+    const p = project(nA(f[0]), nB(f[1]), nY(f[2]));
+    items.push({d:p.d - 1e-4, kind:"peer", p});
+  });
   items.sort((a,b)=> b.d - a.d);
 
   /* The published flat chart, drawn only while the camera is near the plane.
@@ -465,11 +473,17 @@ function draw(){
         ctx.strokeStyle = rgba(lapis, (it.f.kind === "ceil" ? 0.34 : 0.18)*solidA);
         ctx.lineWidth = 0.7; ctx.stroke();
       }
+    } else if(it.kind === "peer"){
+      const r = 4.2*it.p.k*1.9;
+      ctx.beginPath(); ctx.arc(it.p.x, it.p.y, r, 0, 6.2832);
+      ctx.fillStyle = rgba(lapis, .92); ctx.fill();
+      ctx.lineWidth = 1.6; ctx.strokeStyle = rgba(paper, .95); ctx.stroke();
     } else {
       const a = 1 - Math.pow(0.5, it.n);          // overlapping responses read as weight
+      // once the solid is up, the cloud steps back so the terraces can be read
       ctx.beginPath();
-      ctx.arc(it.p.x, it.p.y, 3.4*it.p.k*1.9, 0, 6.2832);
-      ctx.fillStyle = rgba(ink2, a*0.72); ctx.fill();
+      ctx.arc(it.p.x, it.p.y, 3.4*it.p.k*1.9*(1 - 0.16*lift), 0, 6.2832);
+      ctx.fillStyle = rgba(ink2, a*0.72*(1 - 0.42*lift)); ctx.fill();
     }
   });
 
@@ -651,7 +665,9 @@ function updateReading(){
       ? "At this target no combination in the data reaches it."
       : "To reach trust of <span class=\"num\">" + fmt(L.y) + "</span> on the five-point scale, the " +
         pct + "th percentile of its observed range, " + LOW[axB] +
-        " had to reach at least <span class=\"num\">" + fmt(lowestB) + "</span> &#8212; and below that nothing else compensated.");
+        " had to reach at least <span class=\"num\">" + fmt(lowestB) + "</span> &#8212; and below that nothing else compensated.") +
+    " The whole surface rests on the <span class=\"num\">" + c.F.length + "</span> marked observations out of " +
+    DATA.n + ": every other response lies below it and leaves it unchanged.";
 
   const host = document.getElementById("steps");
   host.innerHTML = "";
@@ -723,6 +739,6 @@ new IntersectionObserver((es)=>{
   es.forEach(e=>{ if(e.isIntersecting && !played){ played = true; runLift(); } });
 }, {threshold:.35}).observe(stage);
 </script>
-<script src="site.js?v=13"></script>
+<script src="site.js?v=14"></script>
 </body>
 </html>
