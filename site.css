@@ -26,7 +26,7 @@ nav.site .wrap{max-width:720px}
 .wrap.wide .readnote,.wrap.wide .verdict,.wrap.wide p.small{max-width:46em}
 @media(min-width:1100px){.figwrap .wrap.wide .figsub{max-width:34em}}
 /* In a wide container the running text still needs a measure of its own. */
-.wrap.wide .standfirst,.wrap.wide .rbody,.wrap.wide footer p,footer .wrap.wide p{max-width:38em}
+.wrap.wide .standfirst,.wrap.wide p.body,.wrap.wide .rbody,.wrap.wide footer p,footer .wrap.wide p{max-width:38em}
 a{color:var(--lapis)}
 
 nav.site{border-bottom:1px solid var(--rule);background:var(--paper);position:sticky;top:0;z-index:5}
@@ -58,8 +58,18 @@ p.body{margin:0 0 16px;max-width:36em}
 .ctags{font-size:12.5px;color:var(--ink-3);display:flex;flex-wrap:wrap;gap:5px 14px}
 
 /* A reference list is scanned, not read in sequence, so it is denser than
-   prose and sits at the full figure width rather than the text measure. */
+   prose and sits at the full figure width rather than the text measure. The
+   kind of output goes in a rail on the right, which is what the width is for:
+   a reader looking only for journal articles can run down that edge. */
 .entry{padding:11px 0;border-top:1px solid var(--rule)}
+@media(min-width:900px){
+  .entry{display:grid;grid-template-columns:1fr 132px;column-gap:28px;align-items:baseline}
+  .entry > .etype{grid-row:1 / span 4;grid-column:2;align-self:start;padding-top:3px}
+  .entry > *:not(.etype){grid-column:1}
+}
+.etype{font-size:11px;letter-spacing:.07em;text-transform:uppercase;font-weight:600;
+  color:var(--ink-3);white-space:nowrap}
+@media(max-width:899px){.etype{display:block;margin-top:6px}}
 .entry:first-of-type{border-top:none}
 .etitle{font-family:var(--display);font-size:17.5px;font-weight:600;line-height:1.32;margin-bottom:3px}
 .evenue{font-size:14px;color:var(--ink-2);line-height:1.45}
@@ -142,6 +152,11 @@ footer p{margin:0 0 11px;max-width:40em}
 .portraitfig{margin:0}
 .portraitfig img{width:100%;max-width:330px;display:block;border-radius:3px}
 .photos{display:grid;gap:18px;margin:18px 0 6px}
+@media(min-width:680px){
+  .photos{grid-template-columns:1fr 1fr;align-items:start}
+  /* a pair reads as a pair only if the two sit to the same height */
+  .photos img{height:340px;width:100%;object-fit:cover;object-position:center 32%;max-height:none}
+}
 
 .photos figure{margin:0}
 .photos img{width:100%;display:block;border-radius:3px;border:1px solid var(--rule)}
@@ -240,7 +255,10 @@ figure.fig{margin:22px 0 4px}
 figure.fig img{width:100%;display:block;border-radius:3px;border:1px solid var(--rule)}
 figure.fig figcaption{font-size:12.5px;line-height:1.46;color:var(--ink-3);margin-top:8px;max-width:46em;text-align:left}
 .pair{display:grid;gap:14px;margin:22px 0 4px}
-@media(min-width:680px){.pair{grid-template-columns:1fr 1fr;gap:16px}}
+@media(min-width:680px){
+  .pair{grid-template-columns:1fr 1fr;gap:16px}
+  .pair img{height:340px;width:100%;object-fit:cover;object-position:center 32%;max-height:none}
+}
 .pair figure{margin:0}
 /* paired photos are cropped to 3:2 at build time; the ratio here guarantees
    the two render to the same height even if a crop is a pixel off */
@@ -257,9 +275,12 @@ figure.fig figcaption{font-size:12.5px;line-height:1.46;color:var(--ink-3);margi
   margin-left:calc(-1 * var(--over));
   margin-right:calc(-1 * var(--over));
 }
-/* An upright photograph gains nothing from width and would simply tower,
-   so it is capped and centred rather than widened. */
-.fig.tall img,figure.tall img{max-width:430px;margin-left:auto;margin-right:auto}
+/* No photograph on the site is taller than this. A portrait image shrinks to
+   fit rather than running a thousand pixels down the page, and is centred in
+   the column; a landscape one is unaffected. Nothing is cropped. */
+figure img{max-height:540px;width:auto;height:auto;max-width:100%;
+  margin-left:auto;margin-right:auto}
+.fig.tall img,figure.tall img{max-width:430px}
 /* A photograph that is only as wide as its own file: shown at native size
    rather than scaled up into a soft image. */
 .fig.native img{max-width:564px;margin-left:auto;margin-right:auto}

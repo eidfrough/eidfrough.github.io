@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=27">
+<link rel="stylesheet" href="site.css?v=28">
 </head>
 <body>
 <nav class="site"><div class="wrap">
@@ -42,18 +42,18 @@
     <a class="nl" href="about.html">About</a>
   </div>
 </div></nav>
-<header class="top"><div class="wrap">
+<header class="top"><div class="wrap wide">
   <div class="eyebrow">Design decisions</div>
   <h1>Five palettes that failed</h1>
   <p class="standfirst">Colour was the hardest decision on this site, and I got it wrong five times. Every rejection below is real validator output, run against the OKLab colour space with simulated colour-vision deficiency. The sixth attempt worked, and only because the failures had shown me I was solving the wrong problem.</p>
 </div></header>
 
-<section><div class="wrap">
+<section><div class="wrap wide">
   <h2>The brief I set myself</h2>
   <p class="body">Four conditions &#8212; transparency, fairness, AI awareness, technology literacy &#8212; each needing to be told apart in a bar chart. The obvious answer is four colours. A categorical palette has to clear five checks: every hue inside a lightness band so none dominates; enough chroma that none reads as grey; adjacent hues separated by &#8710;E 8 or more under protanopia, deuteranopia and tritanopia; separated by &#8710;E 15 in normal vision; and 3:1 contrast against the background.</p>
   <p class="body">Five attempts failed at least one. Here they are, with the check that killed each.</p>
 
-  <div class="pal wider">
+  <div class="pal">
   <div class="palrow">
     <div class="chips"><div style="background:#1B4FA0"></div><div style="background:#1A7F7A"></div><div style="background:#B07A1E"></div><div style="background:#7B3F7D"></div></div>
     <div class="palinfo">
@@ -92,12 +92,12 @@
   </div>
 </div></section>
 
-<section><div class="wrap">
+<section><div class="wrap wide">
   <h2>What the failures were telling me</h2>
   <p class="body">After the fifth attempt the pattern was hard to miss: four hues that clear every check and still look like a considered palette barely exist. I had been treating that as a colour problem. It was not.</p>
   <p class="body">The four conditions are not four categories. In a necessary condition analysis each one is in exactly one of two states at any given trust target: it either binds or it does not. Four colours assert a four-way distinction that the data never makes. The palette kept failing because it was encoding something untrue.</p>
 
-  <div class="pal wider">
+  <div class="pal">
   <div class="palrow">
     <div class="chips"><div style="background:#1B4FA0"></div><div style="background:#B9B5AC"></div></div>
     <div class="palinfo">
@@ -111,10 +111,10 @@
   <p class="body">So the final decision was to read the tool rather than obey it. That distinction &#8212; between a check that has found a real problem and a check that is measuring the wrong thing &#8212; is the part of this process I would most want to be judged on.</p>
 </div></section>
 
-<section><div class="wrap">
+<section><div class="wrap wide">
   <h2>Dark mode, separately</h2>
   <p class="body">The dark palette is not the light one inverted. Steps were chosen against the dark surface and validated against it: lapis lifts to <code>#79A6EE</code> and the slack grey to <code>#5A5F68</code>, giving <code>&#8710;E 25.0</code> under deuteranopia on a <code>#1B1E25</code> background. Flipping the light values instead produces an accent that vibrates against dark and a grey that disappears into it.</p>
-  <div class="pal wider">
+  <div class="pal">
   <div class="palrow">
     <div class="chips"><div style="background:#79A6EE"></div><div style="background:#5A5F68"></div><div style="background:#1B1E25"></div></div>
     <div class="palinfo">
@@ -125,14 +125,14 @@
   </div>
 </div></section>
 
-<section><div class="wrap">
+<section><div class="wrap wide">
   <h2>What this cost, and what it bought</h2>
   <p class="body">Six rounds of palette work for what ends as two colours is, on its face, a poor use of time. It was not, for two reasons. The constraint produced a better encoding than the one I set out to build, which is the normal way constraints work. And the pieces are now readable by people who would have been quietly excluded by any of the first five &#8212; which, for work whose subject is who gets to trust an automated system, would have been a difficult thing to defend.</p>
   <p class="body">The habit is not specific to colour. Building <a href="surface.html">The Shape of a Floor</a> turned up an error of the same kind in the analysis rather than the design: drawn in three dimensions, the estimator I had been using silently treated a region where nothing could be estimated as a region where nothing existed, and overstated the result by up to seven percentage points. I would not have seen it in a table. Making the thing visible is what caught it, and that is the case for drawing your own work rather than describing it.</p>
 </div></section>
-<footer><div class="wrap">
+<footer><div class="wrap wide">
   <p>Eid Mohammad Frough &#183; Independent Researcher, Kuala Lumpur &#183; <a href="https://orcid.org/0009-0004-1123-9102">ORCID</a> &#183; <a href="https://scholar.google.com/citations?user=TcxDAGEAAAAJ&amp;hl=en">Google Scholar</a></p>
 </div></footer>
-<script src="site.js?v=27"></script>
+<script src="site.js?v=28"></script>
 </body>
 </html>
