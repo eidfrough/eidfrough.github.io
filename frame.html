@@ -5,6 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Building a Frame from Nothing</title>
 <meta name="claude:search" content="An interactive account of how a sampling frame of 310 Malaysian food and beverage firms was assembled from public records because no register records AI use, and what the resulting sample can and cannot support. Shows the funnel from frame to 147 usable responses and lets you switch between five model specifications to see whether the main finding survives. Resembles a methods appendix made manipulable.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#FBFAF7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#13151A" media="(prefers-color-scheme: dark)">
+<meta name="author" content="Eid Mohammad Frough">
+<link rel="canonical" href="https://eidfrough.github.io/frame.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Eid Mohammad Frough">
+<meta property="og:title" content="Building a Frame from Nothing">
+<meta property="og:description" content="Research on trust in consumer-facing AI systems.">
+<meta property="og:url" content="https://eidfrough.github.io/frame.html">
+<meta property="og:image" content="https://eidfrough.github.io/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Trust has a floor — step curves showing the minimum level of each condition required to reach a given level of trust.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Building a Frame from Nothing">
+<meta name="twitter:description" content="Research on trust in consumer-facing AI systems.">
+<meta name="twitter:image" content="https://eidfrough.github.io/img/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -27,7 +45,7 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--ui);fon
 .wrap{max-width:720px;margin:0 auto;padding:0 20px}
 h1,h2{font-family:var(--display);text-wrap:balance;margin:0}
 </style>
-<link rel="stylesheet" href="site.css?v=3">
+<link rel="stylesheet" href="site.css?v=4">
 </head>
 <body>
 <nav class="site"><div class="wrap">
@@ -162,10 +180,29 @@ document.getElementById("axis").innerHTML =
 
 const tabs = document.getElementById("tabs");
 let sel = 0;
+function select(i){
+  sel = i;
+  [...tabs.children].forEach((t,j)=>{
+    t.setAttribute("aria-selected", j===i);
+    t.setAttribute("tabindex", j===i ? "0" : "-1");
+  });
+  draw();
+}
 D.specs.forEach((s,i)=>{
   const b=document.createElement("button"); b.type="button"; b.role="tab"; b.className="tab";
   b.textContent = s.name; b.setAttribute("aria-selected", i===0);
-  b.onclick = () => { sel=i; [...tabs.children].forEach((t,j)=>t.setAttribute("aria-selected", j===i)); draw(); };
+  b.setAttribute("tabindex", i===0 ? "0" : "-1");
+  b.onclick = () => select(i);
+  b.onkeydown = (ev) => {
+    const n = D.specs.length;
+    let t = null;
+    if (ev.key === "ArrowRight" || ev.key === "ArrowDown") t = (sel + 1) % n;
+    else if (ev.key === "ArrowLeft" || ev.key === "ArrowUp") t = (sel - 1 + n) % n;
+    else if (ev.key === "Home") t = 0;
+    else if (ev.key === "End") t = n - 1;
+    if (t === null) return;
+    ev.preventDefault(); select(t); tabs.children[t].focus();
+  };
   tabs.appendChild(b);
 });
 function bar(el, d, neg){
@@ -189,6 +226,6 @@ function draw(){
 }
 draw();
 </script>
-<script src="site.js?v=3"></script>
+<script src="site.js?v=4"></script>
 </body>
 </html>

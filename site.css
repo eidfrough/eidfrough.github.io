@@ -155,3 +155,25 @@ nav.site .links{display:flex;gap:22px;align-items:baseline}
   nav.site .links a.nl:first-child{border-top:none}
 }
 @media (prefers-reduced-motion:reduce){nav.site .links{transition:none!important}}
+
+/* ===== print ===== */
+@media print{
+  :root{--paper:#fff;--raised:#fff;--ink:#000;--ink-2:#222;--ink-3:#555;--rule:#bbb;--lapis:#14407f;--lapis-soft:#eef2f8}
+  nav.site,.menubtn{display:none!important}
+  body{font-size:10.5pt;line-height:1.45;background:#fff}
+  .wrap{max-width:none;padding:0}
+  @page{margin:18mm}
+  h1{font-size:26pt}h2{font-size:12pt}
+  .hero{padding:0}
+  .herogrid{grid-template-columns:1fr!important;gap:14pt}
+  a{color:#000;text-decoration:none}
+  /* a printed page must still carry its links */
+  .cdesc a[href^="http"]::after,.body a[href^="http"]::after,p a[href^="http"]::after,
+  .enote a[href^="http"]::after,.evenue a[href^="http"]::after{content:" (" attr(href) ")";font-size:8.5pt;color:#555;word-break:break-all}
+  .card,.pc,.mc,.band-link,.strand,.palrow,figure,.entry,.role{break-inside:avoid;page-break-inside:avoid}
+  h2,h3{break-after:avoid;page-break-after:avoid}
+  .pieces,.minicards{display:block}
+  .pc,.mc{border:1px solid #bbb;margin-bottom:8pt}
+  footer{border-top:1px solid #bbb;margin-top:12pt}
+  img{max-width:100%!important}
+}
