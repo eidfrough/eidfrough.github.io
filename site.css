@@ -271,5 +271,6 @@ footer .wrap:not(.wide) p{max-width:none}
 
 /* The portrait-and-biography block is a sidebar layout, not prose: it needs
    more than a measure, so it takes the same overhang as a figure. */
-.cols.wider{--over:max(0px, min(222px, calc((100vw - 616px) / 2)))}
-.cols.wider > div:last-child > *{max-width:38em}
+/* The biography block keeps the wider column it was designed in: the
+   portrait plus a readable text column needs more than a bare measure. */
+.wrap.bio{max-width:720px}
