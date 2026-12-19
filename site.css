@@ -195,6 +195,8 @@ nav.site .links{display:flex;gap:22px;align-items:baseline}
 /* Justified setting where the measure is long enough to carry it.
    Narrow columns stay ragged-right: justifying a short line opens rivers. */
 @media(min-width:720px){
-  p.body,.cdesc,.rbody,.sk,.palwhy,.d,.enote,footer p{text-align:justify;hyphens:auto}
+  p.body,.rbody,.sk,.palwhy,.enote,footer p,.band-link .cap .d{text-align:justify;hyphens:auto}
   .standfirst,.sub,.cap,figcaption,.ctags,.evenue,.rwhere,.m{text-align:left}
+  /* card columns are far too narrow to justify: keep them ragged */
+  .pc .d,.mc .d,.cdesc,.pc .cdesc,.card .cdesc{text-align:left;hyphens:manual}
 }
