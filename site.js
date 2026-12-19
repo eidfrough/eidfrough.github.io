@@ -35,3 +35,43 @@
     if (mq.matches) set(false);
   });
 })();
+
+/* Theme. Three states: follow the system, force light, force dark.
+   Applied before paint by an inline snippet in <head> so there is no flash. */
+(function () {
+  var nav = document.querySelector("nav.site");
+  if (!nav) return;
+  var btn = nav.querySelector(".themebtn");
+  if (!btn) return;
+  var root = document.documentElement;
+
+  function current() { try { return localStorage.getItem("theme") || "auto"; } catch (e) { return "auto"; } }
+  function apply(mode) {
+    if (mode === "auto") root.removeAttribute("data-theme");
+    else root.setAttribute("data-theme", mode);
+    var sysDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    var isDark = mode === "dark" || (mode === "auto" && sysDark);
+    btn.setAttribute("aria-pressed", isDark ? "true" : "false");
+    btn.setAttribute("aria-label",
+      mode === "auto" ? "Theme: following your system. Switch to " + (isDark ? "light" : "dark")
+                      : "Theme: " + mode + ". Switch to " + (isDark ? "light" : "dark"));
+    btn.setAttribute("title", btn.getAttribute("aria-label"));
+  }
+  apply(current());
+
+  btn.addEventListener("click", function () {
+    var sysDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    var isDark = root.getAttribute("data-theme") === "dark" ||
+                 (!root.hasAttribute("data-theme") && sysDark);
+    var next = isDark ? "light" : "dark";
+    // choosing the system's own value returns control to the system
+    if ((next === "dark") === sysDark) next = "auto";
+    try { localStorage.setItem("theme", next); } catch (e) {}
+    apply(next);
+  });
+
+  var mq = window.matchMedia("(prefers-color-scheme: dark)");
+  (mq.addEventListener ? mq.addEventListener.bind(mq, "change") : mq.addListener.bind(mq))(function () {
+    if (current() === "auto") apply("auto");
+  });
+})();

@@ -5,7 +5,10 @@
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --paper:#13151A; --raised:#1B1E25; --ink:#ECEAE5; --ink-2:#A8ADB6; --ink-3:#737983;
-  --rule:#2C3039; --lapis:#79A6EE; --lapis-soft:#1D2A42; color-scheme:dark;}}
+  --rule:#2C3039; --lapis:#79A6EE; --lapis-soft:#1D2A42; --sand:#1A1D23; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --paper:#13151A; --raised:#1B1E25; --ink:#ECEAE5; --ink-2:#A8ADB6; --ink-3:#737983;
+  --rule:#2C3039; --lapis:#79A6EE; --lapis-soft:#1D2A42; --sand:#1A1D23; color-scheme:dark;}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
 *{box-sizing:border-box}
 /* HTML width/height attributes must not dictate the rendered box */
@@ -89,6 +92,7 @@ footer p{margin:0 0 11px;max-width:40em}
 .v-fail{background:#F3E7E4;color:#8C3A28}
 .v-pass{background:var(--lapis-soft);color:var(--lapis)}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .v-fail{background:#3A2320;color:#E6A594}}
+:root[data-theme="dark"] .v-fail{background:#3A2320;color:#E6A594}
 .palwhy{font-size:13px;color:var(--ink-2);line-height:1.45}
 .palwhy code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;background:var(--paper);padding:1px 4px;border-radius:2px}
 @media(max-width:620px){.palrow{grid-template-columns:1fr}.chips div{min-height:40px}}
@@ -177,3 +181,13 @@ nav.site .links{display:flex;gap:22px;align-items:baseline}
   footer{border-top:1px solid #bbb;margin-top:12pt}
   img{max-width:100%!important}
 }
+
+.themebtn{background:none;border:0;padding:7px;margin:-7px 2px -7px 0;cursor:pointer;color:var(--ink-3);line-height:0;order:98}
+.themebtn:hover{color:var(--lapis)}
+.themebtn:focus-visible{outline:2px solid var(--lapis);outline-offset:2px;border-radius:2px}
+.themebtn svg{display:block}
+.themebtn .moon{display:none}
+.themebtn[aria-pressed="true"] .moon{display:block}
+.themebtn[aria-pressed="true"] .sun{display:none}
+@media(max-width:719px){.themebtn{margin-right:8px}}
+@media print{.themebtn{display:none!important}}
