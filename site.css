@@ -89,8 +89,11 @@ footer p{margin:0 0 11px;max-width:40em}
    what an interactive piece is still learns what clicking will let them do.
    It is visible at rest, not on hover, because a touch screen has no hover. */
 .pc .body{display:flex;flex-direction:column;flex:1 1 auto}
-.pc .go{margin-top:auto;padding-top:17px;display:flex;align-items:center;gap:7px;
+/* On a device with a cursor the hover tint already says the card is a link,
+   so the cue is only drawn where there is no hover to rely on. */
+.pc .go{display:none;margin-top:auto;padding-top:17px;align-items:center;gap:7px;
   font-size:13.5px;font-weight:500;color:var(--lapis)}
+@media (hover:none){.pc .go{display:flex}}
 .pc .go svg{flex:0 0 auto;transition:transform .18s ease}
 .pc:hover .go svg,.pc:focus-visible .go svg{transform:translateX(4px)}
 @media (prefers-reduced-motion:reduce){.pc .go svg{transition:none}}
