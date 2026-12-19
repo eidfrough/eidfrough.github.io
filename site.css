@@ -208,5 +208,7 @@ figure.fig figcaption{font-size:12.5px;line-height:1.46;color:var(--ink-3);margi
 .pair{display:grid;gap:14px;margin:22px 0 4px}
 @media(min-width:680px){.pair{grid-template-columns:1fr 1fr;gap:16px}}
 .pair figure{margin:0}
-.pair img{width:100%;display:block;border-radius:3px;border:1px solid var(--rule)}
+/* paired photos are cropped to 3:2 at build time; the ratio here guarantees
+   the two render to the same height even if a crop is a pixel off */
+.pair img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block;border-radius:3px;border:1px solid var(--rule)}
 .pair figcaption{font-size:12.5px;line-height:1.46;color:var(--ink-3);margin-top:7px;text-align:left}
