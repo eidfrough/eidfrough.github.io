@@ -45,7 +45,7 @@ export default function App() {
   </Ctx.Provider>;
 }
 
-const PageHead = ({ title }) => { const { t, lang } = use(); return <div className="phead"><h1 tabIndex="-1">{title}</h1><Guide t={t} lang={lang} /></div>; };
+const PageHead = ({ title, children }) => { const { t, lang } = use(); return <div className="phead"><h1 tabIndex="-1">{title}</h1><Guide t={t} lang={lang} />{children}</div>; };
 const ICON = { yes: Check, no: X, check: CircleHelp };
 const Verdict = ({ v }) => { const { t } = use(); const I = ICON[v]; return <span className={`verdict ${v}`}><I size={20} strokeWidth={3} aria-hidden="true" />{t(v)}</span>; };
 const Select = ({ label, value, onChange, children }) => <label className="field"><span>{label}</span><select value={value} onChange={(e) => onChange(e.target.value)}>{children}</select></label>;
@@ -87,7 +87,7 @@ function List() {
   const shown = f.tab === "list" ? mine : f.tab && me ? base.filter((r) => r.res?.v === f.tab) : base;
   const tabs = [["", "tabAll"], ...(me ? [["yes", "yes"], ["check", "check"], ["no", "no"]] : []), ...(mine.length || f.tab === "list" ? [["list", "myList"]] : [])];
   return <>
-    <PageHead title={t("h1")} />{me && <p className="mine">{t("forYou")}: <b>{cname(me.nat, lang)}{lang === "fa" ? "، " : ", "}{t(me.want)}</b> <a href="#/me">{t("change")}</a></p>}
+    <PageHead title={t("h1")}>{phone && !me && <a className="begin" href="#/me"><UserRound size={15} aria-hidden="true" />{t("begin")}</a>}</PageHead>{me && <p className="mine">{t("forYou")}: <b>{cname(me.nat, lang)}{lang === "fa" ? "، " : ", "}{t(me.want)}</b> <a href="#/me">{t("change")}</a></p>}
     <div className="finder">
       {!phone && <><section className="byname"><label className="field"><span>{t("search")}</span><input type="search" value={f.q} onChange={(e) => byName(e.target.value)} placeholder={t("searchPh")} /></label></section>
       <p className="or"><span>{t("or")}</span></p></>}
