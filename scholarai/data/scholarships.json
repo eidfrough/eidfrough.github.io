@@ -621,7 +621,6 @@
     ],
     "othersAsk": true
    },
-   "state": "unknown",
    "covers": [
     "tuition",
     "living"
@@ -629,10 +628,17 @@
    "apply": "online",
    "url": "https://the.akdn/en/what-we-do/developing-human-capacity/education/international-scholarships",
    "note": {
-    "en": "Half is a gift and half is a loan you must pay back. The next round is expected in early 2027.",
-    "fa": "نصف آن بخشش و نصف دیگر قرضه است که باید پس بدهید. دور بعدی در آغاز ۲۰۲۷ انتظار می‌رود."
+    "en": "Half is a gift and half is a loan you must pay back.",
+    "fa": "نصف آن بخشش و نصف دیگر قرضه است که باید پس بدهید."
    },
-   "checked": "2026-12-25"
+   "checked": "2026-12-25",
+   "cycles": [
+    {
+     "intake": "2026/27",
+     "opens": "2026-01-01",
+     "closes": "2026-03-31"
+    }
+   ]
   },
   {
    "id": "turkiye-burslari",
@@ -802,7 +808,6 @@
     }
    },
    "noHigher": true,
-   "state": "unknown",
    "apply": "embassy",
    "docs": [
     "form",
@@ -818,7 +823,14 @@
     "en": "You cannot apply if you already have a bachelor's degree.",
     "fa": "اگر لیسانس دارید نمی‌توانید درخواست بدهید."
    },
-   "checked": "2026-12-25"
+   "checked": "2026-12-25",
+   "cycles": [
+    {
+     "intake": "2027",
+     "opens": "2026-09-15",
+     "closes": "2026-09-30"
+    }
+   ]
   },
   {
    "id": "mext-research",
@@ -1055,7 +1067,6 @@
     }
    },
    "ielts": 6,
-   "state": "unknown",
    "apply": "online",
    "docs": [
     "passport",
@@ -1070,7 +1081,14 @@
     "en": "Rules are from 2026. An earlier degree taught in English can replace the English test.",
     "fa": "شرایط مربوط سال ۲۰۲۶ است. اگر تحصیل قبلی شما به انگلیسی بوده، امتحان انگلیسی لازم نیست."
    },
-   "checked": "2026-12-25"
+   "checked": "2026-12-25",
+   "cycles": [
+    {
+     "intake": "2026/27",
+     "opens": "2026-03-04",
+     "closes": "2026-04-03"
+    }
+   ]
   },
   {
    "id": "knb-indonesia",
@@ -1347,14 +1365,20 @@
      "TW"
     ]
    },
-   "state": "unknown",
    "apply": "online",
    "url": "https://oia.ncku.edu.tw/p/403-1032-3416.php?Lang=en",
    "note": {
-    "en": "Full and partial awards. The autumn 2027 deadline is expected in mid-March.",
-    "fa": "کامل و قسمی. مهلت خزان ۲۰۲۷ در نیمه مارچ انتظار می‌رود."
+    "en": "Full and partial awards.",
+    "fa": "کامل و قسمی."
    },
-   "checked": "2026-12-25"
+   "checked": "2026-12-25",
+   "cycles": [
+    {
+     "intake": "2027/28",
+     "closes": "2027-03-15",
+     "expected": true
+    }
+   ]
   },
   {
    "id": "hong-kong-phd",
@@ -1419,7 +1443,6 @@
      40
     ]
    },
-   "state": "unknown",
    "apply": "embassy",
    "docs": [
     "passport",
@@ -1432,7 +1455,14 @@
     "en": "Rules are from 2026/27. Afghans outside India should look at the online scholarship first.",
     "fa": "شرایط مربوط ۲۰۲۶/۲۷ است. افغان‌های بیرون از هند اول بورسیه آنلاین را ببینند."
    },
-   "checked": "2026-12-25"
+   "checked": "2026-12-25",
+   "cycles": [
+    {
+     "intake": "2026/27",
+     "opens": "2026-02-27",
+     "closes": "2026-04-22"
+    }
+   ]
   },
   {
    "id": "thai-ait",
@@ -1552,14 +1582,20 @@
      44
     ]
    },
-   "state": "unknown",
    "apply": "nomination",
    "url": "https://studyinazerbaijan.edu.az/",
    "note": {
     "en": "For Islamic Cooperation and Non-Aligned countries. Your government nominates you. Rules are from 2026/27.",
     "fa": "برای کشورهای همکاری اسلامی و غیرمنسلک. دولت شما باید معرفی کند. شرایط مربوط ۲۰۲۶/۲۷ است."
    },
-   "checked": "2026-12-25"
+   "checked": "2026-12-25",
+   "cycles": [
+    {
+     "intake": "2026/27",
+     "opens": "2026-02-16",
+     "closes": "2026-04-15"
+    }
+   ]
   },
   {
    "id": "kazakhstan",
@@ -1780,14 +1816,22 @@
      35
     ]
    },
-   "state": "unknown",
    "apply": "online",
    "url": "https://www.isdb.org/scholarships",
    "note": {
     "en": "Science and technology in a member country. You need university admission first.",
     "fa": "ساینس و تکنالوژی در یک کشور عضو. اول پذیرش پوهنتون لازم است."
    },
-   "checked": "2026-12-25"
+   "checked": "2026-12-25",
+   "cycles": [
+    {
+     "intake": "2026/27",
+     "closes": "2026-01-31"
+    },
+    {
+     "intake": "2027/28"
+    }
+   ]
   },
   {
    "id": "isdb-least-developed",
@@ -1810,14 +1854,22 @@
      24
     ]
    },
-   "state": "unknown",
    "apply": "online",
    "url": "https://www.isdb.org/scholarships",
    "note": {
     "en": "For students in financial need, usually at a public university in their own country.",
     "fa": "برای محصلان نیازمند، معمولاً در پوهنتون دولتی کشور خودشان."
    },
-   "checked": "2026-12-25"
+   "checked": "2026-12-25",
+   "cycles": [
+    {
+     "intake": "2026/27",
+     "closes": "2026-01-31"
+    },
+    {
+     "intake": "2027/28"
+    }
+   ]
   },
   {
    "id": "qatar-university",
@@ -1869,14 +1921,20 @@
     "living",
     "travel"
    ],
-   "state": "unknown",
    "apply": "admission",
    "url": "https://www.hbku.edu.qa/en/scholarship",
    "note": {
     "en": "Fee reduction and, on some courses, monthly money.",
     "fa": "تخفیف فیس و در بعضی رشته‌ها معاش ماهانه."
    },
-   "checked": "2026-12-25"
+   "checked": "2026-12-25",
+   "cycles": [
+    {
+     "intake": "2027/28",
+     "opens": "2026-10-01",
+     "closes": "2027-02-01"
+    }
+   ]
   },
   {
    "id": "khalifa-phd",
@@ -1957,14 +2015,20 @@
    "nat": {
     "ask": true
    },
-   "state": "unknown",
    "apply": "embassy",
    "url": "https://www.moheri.gov.om/",
    "note": {
     "en": "Ask the Omani embassy whether your country has places.",
     "fa": "از سفارت عمان بپرسید که کشور شما سهمیه دارد یا نه."
    },
-   "checked": "2026-12-25"
+   "checked": "2026-12-25",
+   "cycles": [
+    {
+     "intake": "2026/27",
+     "opens": "2026-07-15",
+     "closes": "2026-08-15"
+    }
+   ]
   },
   {
    "id": "stipendium-hungaricum",
@@ -2419,14 +2483,20 @@
     "tuition",
     "living"
    ],
-   "state": "unknown",
    "apply": "admission",
    "url": "https://hea.ie/assets/uploads/2026/01/2026-GOI-IES-FAQs_Updated_28-January-2026.pdf",
    "note": {
     "en": "One year of fees and 10,000 euros. You need an offer first. Rules are from 2026.",
     "fa": "فیس یک سال و ۱۰ هزار یورو. اول پذیرش لازم است. شرایط مربوط ۲۰۲۶ است."
    },
-   "checked": "2026-12-25"
+   "checked": "2026-12-25",
+   "cycles": [
+    {
+     "intake": "2026/27",
+     "opens": "2026-01-29",
+     "closes": "2026-03-12"
+    }
+   ]
   },
   {
    "id": "vliruos",
@@ -2636,14 +2706,20 @@
      35
     ]
    },
-   "state": "unknown",
    "apply": "nomination",
    "url": "https://www.vladnestipendia.sk/en/selection-criteria",
    "note": {
     "en": "A ministry or Slovak embassy must nominate you.",
     "fa": "وزارت یا سفارت سلواکیا باید شما را معرفی کند."
    },
-   "checked": "2026-12-25"
+   "checked": "2026-12-25",
+   "cycles": [
+    {
+     "intake": "2026/27",
+     "opens": "2026-03-23",
+     "closes": "2026-05-25"
+    }
+   ]
   },
   {
    "id": "poland-banach",
@@ -2703,14 +2779,20 @@
     "living",
     "travel"
    ],
-   "state": "unknown",
    "apply": "online",
    "url": "https://nawa.gov.pl/en/students/foreign-students/the-banach-scholarship-programme",
    "note": {
     "en": "Your bachelor's degree must be recent and from one of the listed countries.",
     "fa": "سند لیسانس باید نو و از یکی از کشورهای لیست باشد."
    },
-   "checked": "2026-12-25"
+   "checked": "2026-12-25",
+   "cycles": [
+    {
+     "intake": "2026/27",
+     "opens": "2026-04-13",
+     "closes": "2026-05-08"
+    }
+   ]
   },
   {
    "id": "si-global-professionals",
@@ -2958,14 +3040,20 @@
    "covers": [
     "tuition"
    ],
-   "state": "unknown",
    "apply": "admission",
    "url": "https://www.lunduniversity.lu.se/study/admission-degree-studies/scholarships-and-awards",
    "note": {
     "en": "Covers all or part of the fee. Opens after the course application closes.",
     "fa": "تمام یا قسمتی از فیس را می‌دهد. بعد از ختم درخواست رشته باز می‌شود."
    },
-   "checked": "2026-12-25"
+   "checked": "2026-12-25",
+   "cycles": [
+    {
+     "intake": "2026/27",
+     "closes": "2026-02-16",
+     "from": "02"
+    }
+   ]
   },
   {
    "id": "helsinki",
@@ -3084,7 +3172,6 @@
     "living",
     "travel"
    ],
-   "state": "unknown",
    "apply": "online",
    "docs": [
     "passport",
@@ -3093,10 +3180,17 @@
    ],
    "url": "https://www.chevening.org/scholarships/",
    "note": {
-    "en": "The 2027/28 round has closed. AI-written answers are banned.",
-    "fa": "دور ۲۰۲۷/۲۸ بسته شده است. جواب نوشته‌شده با هوش مصنوعی ممنوع است."
+    "en": "AI-written answers are banned.",
+    "fa": "جواب نوشته‌شده با هوش مصنوعی ممنوع است."
    },
-   "checked": "2026-12-25"
+   "checked": "2026-12-25",
+   "cycles": [
+    {
+     "intake": "2027/28",
+     "opens": "2026-08-04",
+     "closes": "2026-10-06"
+    }
+   ]
   },
   {
    "id": "gates-cambridge",
@@ -3597,14 +3691,20 @@
     "books",
     "housing"
    ],
-   "state": "unknown",
    "apply": "nomination",
    "url": "https://future.utoronto.ca/pearson-scholarships",
    "note": {
     "en": "Your school must nominate you, usually in the autumn before you start.",
     "fa": "مکتب شما باید معرفی کند، معمولاً در خزان پیش از شروع."
    },
-   "checked": "2026-12-25"
+   "checked": "2026-12-25",
+   "cycles": [
+    {
+     "intake": "2027/28",
+     "opens": "2026-07-06",
+     "closes": "2026-10-09"
+    }
+   ]
   },
   {
    "id": "ubc-scholars",
@@ -3653,14 +3753,20 @@
    "src": "official",
    "nat": "all",
    "age": "none",
-   "state": "unknown",
    "apply": "admission",
    "url": "https://knight-hennessy.stanford.edu/admission/before-you-apply/eligibility",
    "note": {
     "en": "Any country and any subject. For 2027 entry, your bachelor's must be from 2020 or later.",
     "fa": "همه کشورها و رشته‌ها. برای ۲۰۲۷ سند لیسانس باید از ۲۰۲۰ یا بعدتر باشد."
    },
-   "checked": "2026-12-25"
+   "checked": "2026-12-25",
+   "cycles": [
+    {
+     "intake": "2027/28",
+     "opens": "2026-06-01",
+     "closes": "2026-10-06"
+    }
+   ]
   },
   {
    "id": "aauw-international",
@@ -3684,14 +3790,20 @@
    "covers": [
     "living"
    ],
-   "state": "unknown",
    "apply": "online",
    "url": "https://www.aauw.org/resources/programs/fellowships-grants/aauw-international-fellowships/",
    "note": {
     "en": "20,000 dollars for a master's and 25,000 for a PhD, in science and technology.",
     "fa": "۲۰ هزار دالر برای ماستری و ۲۵ هزار برای دوکتورا، در ساینس و تکنالوژی."
    },
-   "checked": "2026-12-25"
+   "checked": "2026-12-25",
+   "cycles": [
+    {
+     "intake": "2027/28",
+     "opens": "2026-08-17",
+     "closes": "2026-09-17"
+    }
+   ]
   },
   {
    "id": "australia-awards",
@@ -3863,14 +3975,20 @@
      "AF"
     ]
    },
-   "state": "unknown",
    "apply": "online",
    "url": "https://www.nzscholarships.govt.nz/check-eligible-countries/",
    "note": {
     "en": "For Pacific and South-East Asian countries.",
     "fa": "برای کشورهای بحرالکاهل و جنوب‌شرق آسیا."
    },
-   "checked": "2026-12-25"
+   "checked": "2026-12-25",
+   "cycles": [
+    {
+     "intake": "2027",
+     "opens": "2026-03-01",
+     "closes": "2026-04-10"
+    }
+   ]
   }
  ]
 }
