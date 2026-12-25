@@ -9,7 +9,7 @@ on:
     paths: [.github/workflows/scholarai-check.yml]
 permissions:
   contents: write
-  issues: write
+  actions: write
   pages: write
 concurrency:
   group: scholarai-list
@@ -25,4 +25,5 @@ jobs:
         with: { ref: main, path: main }
       - uses: actions/checkout@v5
         with: { ref: scholarai-source, path: src }
-      - run: bash src/tools/run.sh check
+      - run: bash src/tools/run.sh
+        continue-on-error: true # A site that is down must not send anyone an email. The next day tries again.
