@@ -71,7 +71,7 @@ function List() {
   const words = plain(f.q).split(" ").filter(Boolean), place = findPlace(f.q, places.map(([c]) => c));
   const FIT = {
     level: ({ s }, v) => s.levels.includes(v), country: ({ s }, v) => s.country === v, fund: ({ s }, v) => s.fund === v, tag: ({ s }, v) => !!s[v],
-    date: ({ s, w }, v) => (v === "open" ? w.state === "open" || w.state === "rolling" : v === "likely" ? w.state === "likely" : v === "soon" ? w.state === "soon" || w.state === "next" : v === "notclosed" ? w.state !== "closed" : w.c?.intake === v || (s.cycles || []).some((c) => c.intake === v && !(c.closes < today()))),
+    date: ({ s, w }, v) => (v === "open" ? w.state === "open" || w.state === "rolling" : v === "likely" ? w.state === "likely" : v === "soon" ? w.state === "soon" || w.near : v === "notclosed" ? w.state !== "closed" && !(w.state === "next" && !w.near) : w.c?.intake === v || (s.cycles || []).some((c) => c.intake === v && !(c.closes < today()))),
   };
   const fits = (row, skip) => Object.keys(FIT).every((k) => k === skip || !f[k] || FIT[k](row, f[k]));
   // How many results each choice would give with the other choices kept. Choices that give none cannot be picked.

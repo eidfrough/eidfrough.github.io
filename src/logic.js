@@ -6,13 +6,13 @@ const pad = (n) => String(n).padStart(2, "0");
 export const today = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
 const days = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
 // Dates that nobody has confirmed are never shown as "Open".
-// open / soon / closed: from confirmed dates. likely / next: worked out from the last round, one year later. After two years without an update we stop guessing.
+// open / soon / closed: from confirmed dates. likely / next: worked out from the last round, one year later. This repeats every year with no end, so nobody has to update the list.
 const plusY = (d, n) => { const x = `${Number(d.slice(0, 4)) + n}${d.slice(4)}`; return x.endsWith("-02-29") ? x.slice(0, 8) + "28" : x; };
 const minus = (d, n) => new Date(Date.parse(d) - n * 864e5).toISOString().slice(0, 10);
 const bump = (x, n) => x.replace(/^(\d{4})(?:\/(\d{2}))?/, (_, a, b) => (b ? `${Number(a) + n}/${pad((Number(b) + n) % 100)}` : String(Number(a) + n)));
 export function guess(s, now = today()) {
   const cs = (s.cycles || []).filter((c) => c.closes); if (!cs.length || s.once) return null;
-  const last = cs[cs.length - 1]; if (days(last.closes, now) > 730) return null;
+  const last = cs[cs.length - 1];
   const all = cs.filter((c) => c.intake === last.intake).map((c) => { let n = c.expected ? 0 : 1; while (plusY(c.closes, n) < now) n++; return { intake: bump(c.intake, n), closes: plusY(c.closes, n), opens: c.opens ? plusY(c.opens, n) : c.from && `${Number(c.closes.slice(0, 4)) + n - (c.from > c.closes.slice(5, 7) ? 1 : 0)}-${c.from}-01`, expected: true }; });
   return all.sort((a, b) => a.closes.localeCompare(b.closes))[0];
 }
@@ -20,8 +20,8 @@ export function when(s, now = today()) {
   const cs = s.cycles || [], cur = cs.find((c) => !c.expected && (c.closes ? c.closes >= now : days(s.checked, now) <= 45)); // A round without a closing date counts as open for 45 days after the last check.
   if (cur) { if (cur.opens && cur.opens > now) return { state: "soon", c: cur, sort: cur.opens }; return { state: "open", c: cur, left: cur.closes ? days(now, cur.closes) : null, sort: cur.closes || "9998" }; }
   const g = guess(s, now), past = cs.filter((c) => !c.expected && c.closes).pop();
-  if (g) { const from = g.opens || minus(g.closes, 30); if (from <= now) return { state: "likely", c: g, sort: g.closes }; if (!past || days(now, from) <= 120) return { state: "next", c: g, sort: from }; return { state: "closed", c: past, next: g, sort: "z" }; }
-  if (past && days(past.closes, now) <= 730) return { state: "closed", c: past, sort: "z" };
+  if (g) { const from = g.opens || minus(g.closes, 30); if (from <= now) return { state: "likely", c: g, sort: g.closes }; if (!past || days(now, from) <= 120 || days(past.closes, now) > 330) return { state: "next", c: g, near: days(now, from) <= 120, sort: from }; return { state: "closed", c: past, next: g, sort: "z" }; }
+  if (past) return { state: "closed", c: past, sort: "z" };
   return { state: s.state || "unknown", sort: "x" };
 }
 const parts = (ymd) => new Date(ymd + "T12:00:00Z");

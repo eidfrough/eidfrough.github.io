@@ -1,6 +1,7 @@
 // Free daily check, run by GitHub Actions. No AI and no account. Reads each official page and looks for the dates of the next round.
-//   node tools/check.mjs list.json state.json report.md [folder of saved pages, for tests] [today]
-// It saves a new round only when one clear date fits the time of year the scholarship normally opens. Everything else goes in the report for a person.
+//   node tools/check.mjs list.json [folder of saved pages, for tests] [today]
+// It saves a new round only when one clear date fits the time of year the scholarship normally opens, and a later closing date when the page says it was extended.
+// Anything unclear is left alone: the app then keeps showing the usual months and the link to the official page.
 import fs from "fs";
 import { pathToFileURL } from "url";
 import { guess, when, today } from "../src/logic.js";
@@ -28,7 +29,7 @@ export function rounds(t) {
   const p = piecesOf(t), out = [];
   p.forEach((x, i) => {
     if (x.length > 600) return; const ds = datesIn(x), about = `${p[i - 1] && p[i - 1].length < 90 && !datesIn(p[i - 1]).length ? p[i - 1] + " " : ""}${x}`; if (!ds.length || !APPLY.test(about) || NOT.test(about)) return;
-    if (ds.length === 2 && ds[0].v < ds[1].v && days(ds[0].v, ds[1].v) <= 200 && ds[1].at - ds[0].end < 160 && (/open|start|from|period|activ|between|appl/i.test(about)) && END.test(x.slice(ds[0].end, ds[1].at))) out.push({ opens: ds[0].v, closes: ds[1].v, x: about });
+    if (ds.length === 2 && ds[0].v < ds[1].v && days(ds[0].v, ds[1].v) <= 200 && ds[1].at - ds[0].end < 160 && (/open|start|from|period|activ|between|appl/i.test(about)) && (END.test(x.slice(ds[0].end, ds[1].at)) || (/deadline/i.test(x.slice(0, ds[0].at)) && /from|open|active|start/i.test(x.slice(Math.max(0, ds[0].at - 40), ds[0].at))))) out.push({ opens: ds[0].v, closes: ds[1].v, x: about });
     else if (ds.length === 1) { const b = `${about.slice(0, about.length - x.length)}${x.slice(0, ds[0].at)}`; if (/deadline|clos(?:e|es|ing)|until|last date|no later than|due/i.test(b.slice(-90)) || /deadline|clos(?:es|ing)/i.test(about)) out.push({ closes: ds[0].v, x: about }); else if (/open/i.test(b.slice(-90))) out.push({ opens: ds[0].v, x: about }); }
     else out.push({ many: ds.map((d) => d.v), x: about });
   });
@@ -44,34 +45,24 @@ export function pick(s, t, now) {
   const opens = full?.opens || (o.length === 1 ? o[0] : null); const early = !opens && (g.opens ? g.opens > now : days(now, one[0]) > 60); // Only a closing date, long before the usual opening: saving it now would show "Open" too soon.
   return { early, date: one[0], cycle: { intake: g.intake, ...(opens && { opens }), closes: one[0], auto: true }, why: ends[0].x };
 }
-const clean = (x) => x.replace(/[^\p{L}\p{N} .,:;()/–-]/gu, " ").replace(/\s+/g, " ").trim().slice(0, 220);
+// A later closing date for the round that is open now, only when the page says it was extended.
+export function extended(c, t, now) { const d = [...new Set(rounds(t).filter((r) => r.closes && /exten/i.test(r.x)).map((r) => r.closes))]; return d.length === 1 && d[0] > c.closes && d[0] >= now && days(c.closes, d[0]) <= 60 ? d[0] : null; }
 async function read(url, dir, id) {
   if (dir) { const f = `${dir}/${id}.html`; if (!fs.existsSync(f)) throw new Error("no file"); return textOf(fs.readFileSync(f, "utf8")); }
   const r = await fetch(url, { signal: AbortSignal.timeout(30000), headers: { "User-Agent": "Mozilla/5.0 (compatible; ScholarAI date check; +https://eidfrough.github.io/scholarai/)", "Accept-Language": "en", Accept: "text/html" } });
   if (!r.ok) throw new Error(String(r.status)); if (!/html|text\/plain/.test(r.headers.get("content-type") || "")) throw new Error("not a web page"); return textOf((await r.text()).slice(0, 3e6));
 }
 async function main() {
-  const [listF, stateF, reportF, dir, day] = process.argv.slice(2), now = day || today(), list = JSON.parse(fs.readFileSync(listF)), state = fs.existsSync(stateF) ? JSON.parse(fs.readFileSync(stateF)) : { pages: {} };
-  const more = JSON.parse(fs.readFileSync(new URL("./pages.json", import.meta.url))), saved = [], look = [], blocked = [], first = !Object.keys(state.pages).length; let read1 = 0;
+  const [listF, dir, day] = process.argv.slice(2), now = day || today(), list = JSON.parse(fs.readFileSync(listF)), more = JSON.parse(fs.readFileSync(new URL("./pages.json", import.meta.url))), saved = [], missed = []; let read1 = 0;
   const one = async (s) => {
-    const url = more[s.id] || s.url, st = (state.pages[s.id] ||= { seen: [] }); let t;
-    try { t = await read(url, dir, s.id); if (t.length < 200) throw new Error("empty page"); read1++; } catch { blocked.push([s, url]); return; }
-    const w = when(s, now); let got = ["open", "soon"].includes(w.state) && w.c.closes ? null : pick(s, t, now);
-    const wait = got?.early ? got.date : null; if (got?.early) got = null;
-    const known = new Set([wait, ...st.seen, ...(s.cycles || []).flatMap((c) => [c.opens, c.closes])]), rs = rounds(t), fresh = [...new Set(rs.flatMap((r) => r.many || [r.opens, r.closes]).filter((d) => d && d >= now && !known.has(d)))].sort();
-    if (got) { s.cycles = [...(s.cycles || []).filter((c) => !c.expected && c.closes), got.cycle]; delete s.state; s.checked = now; saved.push([s, got, url]); }
-    else if (fresh.length && !first) look.push([s, fresh, clean(rs.find((r) => (r.many || [r.opens, r.closes]).includes(fresh[0])).x), url]);
-    st.seen = [...new Set([...st.seen.filter((d) => d >= now), ...fresh])].sort();
+    let t; try { t = await read(more[s.id] || s.url, dir, s.id); if (t.length < 200) throw 0; read1++; } catch { missed.push(s.id); return; }
+    const w = when(s, now);
+    if (["open", "soon"].includes(w.state) && w.c.closes) { const d = extended(w.c, t, now); if (d) { w.c.closes = d; w.c.auto = true; s.checked = now; saved.push(`${s.id}: extended to ${d}`); } return; }
+    const got = pick(s, t, now); if (!got || got.early) return;
+    s.cycles = [...(s.cycles || []).filter((c) => !c.expected && c.closes), got.cycle]; delete s.state; s.checked = now; saved.push(`${s.id}: ${got.cycle.opens || "?"} to ${got.cycle.closes}`);
   };
   const q = [...list.scholarships]; await Promise.all(Array.from({ length: 6 }, async () => { while (q.length) await one(q.shift()); }));
   if (saved.length) { list.updated = now; fs.writeFileSync(listF, JSON.stringify(list, null, 1) + "\n"); }
-  const month = !state.month || days(state.month, now) >= 28; if (month) state.month = now; if (month || saved.length || look.length) state.saved = now; // A small commit at least once a month keeps GitHub from switching the check off.
-  state.pages = Object.fromEntries(Object.entries(state.pages).sort()); fs.writeFileSync(stateF, JSON.stringify(state, null, 1) + "\n");
-  const R = [], by = (a, b) => a[0].id.localeCompare(b[0].id);
-  if (saved.length) R.push("### Published by itself", ...saved.sort(by).map(([s, g, u]) => `- **${s.name.en}**: ${g.cycle.opens ? `opens ${g.cycle.opens}, ` : ""}closes ${g.cycle.closes}. [Official page](${u})`), "");
-  if (look.length) R.push("### Please look", "New dates on the official page. If they are for applications, save them with the form below.", ...look.sort(by).map(([s, f, x, u]) => `- **${s.name.en}** (\`${s.id}\`): ${f.slice(0, 4).join(", ")}. “${x}” [Official page](${u})`), "");
-  if (blocked.length && month) R.push("### Check these yourself", "Once a month: these official pages could not be read automatically today.", ...blocked.sort(by).map(([s, u]) => `- ${s.name.en}: [Official page](${u})`), "");
-  if (R.length) R.push("[Save a date with the form](https://github.com/eidfrough/eidfrough.github.io/actions/workflows/scholarai-save-date.yml): press **Run workflow**."); fs.writeFileSync(reportF, R.join("\n"));
-  console.log(`Read ${read1} of ${list.scholarships.length} pages. Published ${saved.length}. To look at ${look.length}. Not readable today: ${blocked.map(([s]) => s.id).sort().join(", ") || "none"}`);
+  console.log(`Read ${read1} of ${list.scholarships.length} pages.\nPublished: ${saved.sort().join("; ") || "nothing new"}\nNot readable today: ${missed.sort().join(", ") || "none"}`);
 }
 if (import.meta.url === pathToFileURL(process.argv[1]).href) await main();
