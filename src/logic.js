@@ -5,13 +5,27 @@ export const eduKey = { H: "eduH", L: "eduL", B: "eduB", M: "eduM", P: "eduP" };
 const pad = (n) => String(n).padStart(2, "0");
 export const today = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
 const days = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
+// Dates that nobody has confirmed are never shown as "Open".
+// open / soon / closed: from confirmed dates. likely / next: worked out from the last round, one year later. After two years without an update we stop guessing.
+const plusY = (d, n) => { const x = `${Number(d.slice(0, 4)) + n}${d.slice(4)}`; return x.endsWith("-02-29") ? x.slice(0, 8) + "28" : x; };
+const minus = (d, n) => new Date(Date.parse(d) - n * 864e5).toISOString().slice(0, 10);
+const bump = (x, n) => x.replace(/^(\d{4})(?:\/(\d{2}))?/, (_, a, b) => (b ? `${Number(a) + n}/${pad((Number(b) + n) % 100)}` : String(Number(a) + n)));
+export function guess(s, now = today()) {
+  const cs = (s.cycles || []).filter((c) => c.closes); if (!cs.length || s.once) return null;
+  const last = cs[cs.length - 1]; if (days(last.closes, now) > 730) return null;
+  const all = cs.filter((c) => c.intake === last.intake).map((c) => { let n = c.expected ? 0 : 1; while (plusY(c.closes, n) < now) n++; return { intake: bump(c.intake, n), closes: plusY(c.closes, n), opens: c.opens ? plusY(c.opens, n) : c.from && `${Number(c.closes.slice(0, 4)) + n - (c.from > c.closes.slice(5, 7) ? 1 : 0)}-${c.from}-01`, expected: true }; });
+  return all.sort((a, b) => a.closes.localeCompare(b.closes))[0];
+}
 export function when(s, now = today()) {
-  const cs = s.cycles || []; const cur = cs.find((c) => !c.closes || c.closes >= now);
-  if (cur) { if (cur.opens && cur.opens > now) return { state: "soon", c: cur, sort: cur.opens }; return { state: "open", c: cur, left: cur.closes ? days(now, cur.closes) : null, sort: cur.closes || "9999" }; }
-  if (cs.length) return { state: "closed", c: cs[cs.length - 1], sort: "z" };
+  const cs = s.cycles || [], cur = cs.find((c) => !c.expected && (c.closes ? c.closes >= now : days(s.checked, now) <= 45)); // A round without a closing date counts as open for 45 days after the last check.
+  if (cur) { if (cur.opens && cur.opens > now) return { state: "soon", c: cur, sort: cur.opens }; return { state: "open", c: cur, left: cur.closes ? days(now, cur.closes) : null, sort: cur.closes || "9998" }; }
+  const g = guess(s, now), past = cs.filter((c) => !c.expected && c.closes).pop();
+  if (g) { const from = g.opens || minus(g.closes, 30); if (from <= now) return { state: "likely", c: g, sort: g.closes }; if (!past || days(now, from) <= 120) return { state: "next", c: g, sort: from }; return { state: "closed", c: past, next: g, sort: "z" }; }
+  if (past && days(past.closes, now) <= 730) return { state: "closed", c: past, sort: "z" };
   return { state: s.state || "unknown", sort: "x" };
 }
 const parts = (ymd) => new Date(ymd + "T12:00:00Z");
+export const monthOf = (d, lang) => (lang === "fa" ? `${fmt(d, FA, { month: "long" })} (${fmt(d, "fa-AF-u-ca-gregory", { month: "long" })} ${num(d.slice(0, 4), "fa")})` : fmt(d, "en-GB", { month: "long", year: "numeric" }));
 const fmt = (ymd, loc, o) => new Intl.DateTimeFormat(loc, { timeZone: "UTC", ...o }).format(parts(ymd));
 const FA = "fa-AF-u-ca-persian";
 export const dateLong = (d, lang) => (lang === "fa" ? `${fmt(d, FA, { day: "numeric" })} ${fmt(d, FA, { month: "long" })} (${fmt(d, "fa-AF-u-ca-gregory", { day: "numeric" })} ${fmt(d, "fa-AF-u-ca-gregory", { month: "long" })} ${num(d.slice(0, 4), "fa")})` : fmt(d, "en-GB", { day: "numeric", month: "long", year: "numeric" }));
@@ -46,7 +60,7 @@ export function check(s, me, data, t, lang) {
     else if (!me.born) miss("mBorn");
     else if (s.born) me.born > s.born.from || (s.born.exact && me.born === s.born.from) ? add("ok", t("rAgeOk", { x: at })) : me.born === s.born.from ? add("ask", t("rAgeEdge", { x: at })) : add("no", t("rAgeNo", { x: at }));
     else { // only the year is known, so the real age is one of two numbers
-      const w = when(s); const y = Number((w.state === "open" || w.state === "soon") && w.c.closes ? w.c.closes.slice(0, 4) : today().slice(0, 4)), hi = y - me.born, lo = hi - 1, [a, b] = s.age[lv];
+      const w = when(s); const y = Number(["open", "soon", "likely", "next"].includes(w.state) && w.c.closes ? w.c.closes.slice(0, 4) : today().slice(0, 4)), hi = y - me.born, lo = hi - 1, [a, b] = s.age[lv];
       hi < a || lo > b ? add("no", t("rAgeNo", { x: at })) : lo >= a && hi <= b ? add("ok", t("rAgeOk", { x: at })) : add("ask", t("rAgeEdge", { x: at }));
     }
   }

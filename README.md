@@ -11,6 +11,15 @@ Live at https://eidfrough.github.io/scholarai/
 3. Change `checked` for that scholarship and `updated` at the top, then commit. The site updates in a minute or two.
 4. Copy the same file to `public/data/` on the `scholarai-source` branch, or the next build will bring back the old list.
 
+## What updates by itself
+- Open, opening soon, closed and days left come from the saved dates.
+- When a round ends, the app works out the next one from the same dates a year later. It says "Usually opens", "Usually open now" or "Next: about ...", never "Open now", until the real dates are saved. It stops guessing two years after the last saved round.
+- `from: "02"` in a cycle means it usually opens in February. `once: true` on a scholarship means it does not repeat. A cycle with only `intake` means open, closing date not given; it counts as open for 45 days after `checked`.
+
+## Checking the list
+- `node tools/due.mjs` lists what to check now, most urgent first.
+- `node tools/validate.mjs old.json new.json` refuses unsafe changes (wrong dates, removed or new entries, changed visa warnings, links to another site). Run it before every commit of the list.
+
 If the site shows "The list did not load", the file has a typing mistake (often a missing comma). Undo the commit.
 
 ## What the fields mean

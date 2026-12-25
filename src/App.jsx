@@ -5,7 +5,7 @@ import { cname, countries, isSpecial } from "./countries.js";
 import { Guide } from "./Guide.jsx";
 import { findPlace, plain } from "./find.js";
 import { count } from "./count.js";
-import { ageText, check, dateBlock, dateLong, eduKey, gradeText, loadList, loadMe, saveList, saveMe, toNum, toYear, usable, when } from "./logic.js";
+import { ageText, check, dateBlock, dateLong, eduKey, gradeText, loadList, loadMe, monthOf, saveList, saveMe, toNum, today, toYear, usable, when } from "./logic.js";
 
 const Ctx = createContext(); const use = () => useContext(Ctx);
 const route = () => window.location.hash.replace(/^#\/?/, "").split("/");
@@ -54,8 +54,10 @@ const Name = ({ s }) => { const { lang } = use(); return <>{s.name[lang]}{lang =
 function DateBox({ s }) {
   const { t, lang } = use(); const w = when(s); const key = { rolling: "always", varies: "byCourse", unknown: "noDate" }[w.state];
   if (key) return <div className={`date ${w.state}`}><strong className="words">{t(key)}</strong></div>;
+  if (w.state === "likely" || (w.state === "open" && !w.c.closes)) return <div className={`date ${w.state}`}><strong className="words">{t(w.state === "open" ? "openNow" : "likely")}</strong><em className="exp">{t(w.state === "open" ? "noEnd" : "likelyTip")}</em></div>;
+  if (w.state === "next") { const [m, g] = monthOf(w.c.opens || w.c.closes, lang).split(" ("); return <div className="date next"><span>{t(w.c.opens ? "around" : "aroundEnd")}</span><strong className="words">{m}</strong>{g && <small>{g.slice(0, -1)}</small>}<em className="exp">{t("notYet")}</em></div>; }
   const d = w.state === "soon" ? w.c.opens : w.c.closes; const b = dateBlock(d, lang);
-  return <div className={`date ${w.state}${w.state === "open" && w.left <= 14 ? " near" : ""}`}><span>{t(w.state === "soon" ? "opens" : w.state === "closed" ? "closed" : "closes")}</span><strong>{b.day}</strong><span>{b.mon}</span><small>{b.sub}</small>{w.state === "open" && <em>{w.left ? t("daysLeft", { n: w.left }) : t("today")}</em>}{w.c.expected && w.state !== "closed" && <em className="exp">{t("expected")}</em>}</div>;
+  return <div className={`date ${w.state}${w.state === "open" && w.left <= 14 ? " near" : ""}`}><span>{t(w.state === "soon" ? "opens" : w.state === "closed" ? "closed" : "closes")}</span><strong>{b.day}</strong><span>{b.mon}</span><small>{b.sub}</small>{w.state === "open" && <em>{w.left ? t("daysLeft", { n: w.left }) : t("today")}</em>}{w.next && <em className="exp">{t("nextAbout", { m: monthOf(w.next.opens || w.next.closes, lang).split(" (")[0] })}</em>}</div>;
 }
 
 function List() {
@@ -64,12 +66,12 @@ function List() {
   const set = (k) => (v) => setF((x) => ({ ...x, q: "", tab: x.tab === "list" ? "" : x.tab, [k]: v })); const byName = (v) => setF(v.trim() ? { ...F0, q: v } : { ...start, q: v });
   const rows = useMemo(() => data.scholarships.map((s) => ({ s, w: when(s), res: check(s, me, data, t, lang) })), [data, me, lang]);
   const places = useMemo(() => [...new Set(data.scholarships.map((s) => s.country))].map((c) => [c, cname(c, lang)]).sort((a, b) => isSpecial(b[0]) - isSpecial(a[0]) || a[1].localeCompare(b[1], lang)), [data, lang]);
-  const intakes = [...new Set(data.scholarships.flatMap((s) => (s.cycles || []).map((c) => c.intake)))].sort().reverse();
-  const O = { open: 0, soon: 1, rolling: 0, varies: 2, unknown: 3, closed: 4 }, V = { yes: 0, check: 1, no: 2 };
+  const intakes = [...new Set(rows.flatMap(({ s, w }) => [...(w.c && w.state !== "closed" ? [w.c.intake] : []), ...(s.cycles || []).filter((c) => !(c.closes < today())).map((c) => c.intake)]))].sort().reverse();
+  const O = { open: 0, rolling: 0, likely: 1, soon: 1, next: 2, varies: 3, unknown: 4, closed: 5 }, V = { yes: 0, check: 1, no: 2 };
   const words = plain(f.q).split(" ").filter(Boolean), place = findPlace(f.q, places.map(([c]) => c));
   const FIT = {
     level: ({ s }, v) => s.levels.includes(v), country: ({ s }, v) => s.country === v, fund: ({ s }, v) => s.fund === v, tag: ({ s }, v) => !!s[v],
-    date: ({ s, w }, v) => (v === "open" ? w.state === "open" || w.state === "rolling" : v === "soon" ? w.state === "soon" : v === "notclosed" ? w.state !== "closed" : (s.cycles || []).some((c) => c.intake === v)),
+    date: ({ s, w }, v) => (v === "open" ? w.state === "open" || w.state === "rolling" : v === "likely" ? w.state === "likely" : v === "soon" ? w.state === "soon" || w.state === "next" : v === "notclosed" ? w.state !== "closed" : w.c?.intake === v || (s.cycles || []).some((c) => c.intake === v && !(c.closes < today()))),
   };
   const fits = (row, skip) => Object.keys(FIT).every((k) => k === skip || !f[k] || FIT[k](row, f[k]));
   // How many results each choice would give with the other choices kept. Choices that give none cannot be picked.
@@ -90,7 +92,7 @@ function List() {
         <Select label={t("degree")} value={f.level} onChange={set("level")}><option value="">{t("all")}</option>{["H", "B", "M", "P", "L"].map((l) => Opt({ k: "level", v: l, label: t(l) }))}</Select>
         <Select label={t("country")} value={f.country} onChange={set("country")}><option value="">{t("all")}</option>{places.map(([c, n]) => Opt({ k: "country", v: c, label: n }))}</Select>
         <Select label={t("funding")} value={f.fund} onChange={set("fund")}><option value="">{t("all")}</option>{["full", "partial", "tuition", "varies"].map((l) => Opt({ k: "fund", v: l, label: t(l) }))}</Select>
-        <Select label={t("intake")} value={f.date} onChange={set("date")}><option value="">{t("all")}</option>{[["open", t("openNow")], ["soon", t("soon")], ["notclosed", t("notClosed")], ...intakes.map((i) => [i, `${t("startYear")} ${num(i, lang)}`])].map(([v, l]) => Opt({ k: "date", v, label: l }))}</Select>
+        <Select label={t("intake")} value={f.date} onChange={set("date")}><option value="">{t("all")}</option>{[["open", t("openNow")], ["likely", t("likely")], ["soon", t("soon")], ["notclosed", t("notClosed")], ...intakes.map((i) => [i, `${t("startYear")} ${num(i, lang)}`])].map(([v, l]) => Opt({ k: "date", v, label: l }))}</Select>
         <div className="chips">{["afghan", "women"].map((k) => <button key={k} aria-pressed={f.tag === k} disabled={f.tag !== k && !rows.some((r) => fits(r, "tag") && r.s[k])} onClick={() => set("tag")(f.tag === k ? "" : k)}>{t(k)}</button>)}</div>
       </section>
     </div>
@@ -126,7 +128,7 @@ function Detail({ id }) {
   const sep = lang === "fa" ? "، " : ", ", res = check(s, me, data, t, lang), w = when(s), i = lang === "fa" ? 1 : 0, visa = !me && data.visa?.[s.country], { rows, gone } = ruleRows(s, t, lang, me?.want);
   const points = res ? res.items.filter((x) => ["no", "warn", "ask"].includes(x.state)) : [], by = (k) => (res ? res.items.filter((x) => x.k === k && !(k === "age" && x.state === "info")) : []), kept = list.includes(id), KI = kept ? BookmarkCheck : Bookmark;
   const share = async () => { const d = { title: s.name[lang], url: window.location.href }; try { if (navigator.share) await navigator.share(d); else { await navigator.clipboard.writeText(d.url); setMsg(t("copied")); } } catch {} };
-  const others = data.scholarships.filter((x) => x.id !== id).map((x) => ({ s: x, w: when(x), res: check(x, me, data, t, lang) })).filter((x) => x.w.state !== "closed" && (me ? x.res?.v === "yes" : x.s.levels.some((l) => s.levels.includes(l)) && ["open", "rolling", "soon"].includes(x.w.state)))
+  const others = data.scholarships.filter((x) => x.id !== id).map((x) => ({ s: x, w: when(x), res: check(x, me, data, t, lang) })).filter((x) => x.w.state !== "closed" && (me ? x.res?.v === "yes" : x.s.levels.some((l) => s.levels.includes(l)) && ["open", "rolling", "soon", "likely", "next"].includes(x.w.state)))
     .sort((a, b) => (b.s.country === s.country) - (a.s.country === s.country) || (b.s.fund === s.fund) - (a.s.fund === s.fund) || a.w.sort.localeCompare(b.w.sort)).slice(0, 3);
   return <article className="detail">{back}
     <h1 tabIndex="-1"><Name s={s} /></h1><p className="facts"><span>{cname(s.country, lang)}</span><span>{s.levels.map((l) => t(l)).join(sep)}</span><span className={`fund ${s.fund}`}>{t(s.fund)}</span></p>
@@ -134,7 +136,7 @@ function Detail({ id }) {
       : <section className="ask"><div><h2>{t("askMe")}</h2><p>{t("askMe2")}</p></div><a className="btn" href={`#/me/${id}`}>{t("start")}</a></section>}
     {visa && <p className="alert"><TriangleAlert size={22} aria-hidden="true" /><span>{visa.text[lang]}</span></p>}
     <div className="two">
-      <section><h2>{t("dates")}</h2>{s.cycles ? <ul className="cycles">{s.cycles.map((c) => <li key={c.closes}><b>{t("start2")} {num(c.intake, lang)}</b>{c.opens && <span>{t("opens")}: {dateLong(c.opens, lang)}</span>}<span>{t("closes")}: {dateLong(c.closes, lang)}</span></li>)}</ul> : <p>{t({ rolling: "always", varies: "byCourse" }[w.state] || "noDate")}</p>}{w.c?.expected && w.state !== "closed" && <p className="exp">{t("expectedLong")}</p>}{w.state === "closed" && <p className="closedline">{t("closed")}. {t("next")}: {t("noDate")}</p>}</section>
+      <section><h2>{t("dates")}</h2>{s.cycles ? <ul className="cycles">{s.cycles.filter((c) => !c.expected).map((c) => <li key={c.closes || c.intake}><b>{t("start2")} {num(c.intake, lang)}</b>{c.opens && <span>{t("opens")}: {dateLong(c.opens, lang)}</span>}<span>{t("closes")}: {c.closes ? dateLong(c.closes, lang) : t("noEnd")}{c.closes < today() && ` (${t("closed")})`}</span></li>)}</ul> : <p>{t({ rolling: "always", varies: "byCourse" }[w.state] || "noDate")}</p>}{w.state === "likely" && <p className="exp">{t("likelyLong")}</p>}{(w.state === "next" || w.state === "closed") && (() => { const g = w.next || (w.state === "next" && w.c); return <p className={w.state === "closed" ? "closedline" : "exp"}>{w.state === "closed" && `${t("closed")}. `}{g ? t(g.opens ? "nextLong" : "nextEndLong", { m: monthOf(g.opens || g.closes, lang) }) : `${t("next")}: ${t("noDate")}`}</p>; })()}</section>
       <section><h2>{t("covers")}</h2>{s.covers ? <ul className="ticks">{s.covers.map((c) => <li key={c}><Check size={20} aria-hidden="true" />{t("c_" + c)}</li>)}</ul> : <p>{t(s.fund + "Hint")}. {t("coversUn")}</p>}</section>
       <section className="wide"><h2>{t("important")}</h2><p>{s.note[lang]}</p></section>
     </div>
