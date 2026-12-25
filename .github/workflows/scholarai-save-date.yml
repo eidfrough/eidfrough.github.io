@@ -1,0 +1,118 @@
+# A small form for saving a scholarship date by hand. Open it under Actions and press "Run workflow".
+name: ScholarAI save a date
+on:
+  workflow_dispatch:
+    inputs:
+      scholarship:
+        description: Scholarship
+        type: choice
+        required: true
+        options:
+          - "AAUW International Fellowships (Women) [aauw-international]"
+          - "Aga Khan Foundation International Scholarship [aga-khan]"
+          - "Al-Azhar Scholarships [al-azhar]"
+          - "Allama Iqbal Scholarships for Afghan Students [allama-iqbal]"
+          - "American University of Afghanistan: Online Bachelor's [auaf-online]"
+          - "Australia Awards Scholarships [australia-awards]"
+          - "Azerbaijan Heydar Aliyev Grant [azerbaijan]"
+          - "Brunei Government Scholarship [brunei]"
+          - "Chevening Scholarships [chevening]"
+          - "Chinese Government Scholarship (Bilateral) [china-csc]"
+          - "Clarendon Fund, Oxford [clarendon]"
+          - "Commonwealth Master's Scholarships [commonwealth-masters]"
+          - "COMSTECH Empower Her Fellowship [comstech-women]"
+          - "Czech Government Scholarship [czech]"
+          - "DAAD Development-Related Courses (EPOS) [daad-epos]"
+          - "DAAD Hilde Domin Programme [daad-hilde-domin]"
+          - "Empower Future Female Afghan Leaders (EFFAL) [daad-effal]"
+          - "Erasmus Mundus Joint Masters [erasmus-mundus]"
+          - "France Excellence Eiffel [france-eiffel]"
+          - "France Excellence Scholarships for Afghan Students [france-afghan]"
+          - "Gates Cambridge Scholarship [gates-cambridge]"
+          - "Global Korea Scholarship: Bachelor's [gks-undergraduate]"
+          - "Global Korea Scholarship: Graduate [gks-graduate]"
+          - "Government of Ireland International Scholarships [ireland-goi]"
+          - "Hamad Bin Khalifa University Scholarships [hbku]"
+          - "Hong Kong PhD Fellowship [hong-kong-phd]"
+          - "India e-Scholarships for Afghans (e-VidyaBharati) [iccr-online-afghan]"
+          - "India ICCR Scholarships [iccr-india]"
+          - "Indonesia KNB Scholarship [knb-indonesia]"
+          - "IsDB-ISFD Scholarship for Least Developed Members [isdb-least-developed]"
+          - "Islamic Development Bank PhD Scholarship [isdb-phd]"
+          - "Japan MEXT Scholarship: Research Students [mext-research]"
+          - "Joint Japan/World Bank Scholarship [world-bank-jj]"
+          - "Kazakhstan Government Scholarship [kazakhstan]"
+          - "KFUPM Bachelor's Scholarship [kfupm]"
+          - "Khalifa University PhD Scholarship [khalifa-phd]"
+          - "Knight-Hennessy Scholars, Stanford [knight-hennessy]"
+          - "Lazzati Niada Scholarship for Afghan Women [geneva-afghan-women]"
+          - "Lester B. Pearson Scholarship, Toronto [pearson-toronto]"
+          - "Lund University Global Scholarship [lund]"
+          - "Malaysia International Scholarship (MIS) [mis-malaysia]"
+          - "Manaaki New Zealand Scholarships [new-zealand]"
+          - "Marie Skłodowska-Curie PhD Positions [msca-doctoral]"
+          - "Mastercard Foundation Scholarships, Oxford [oxford-mastercard]"
+          - "MBZUAI Scholarship (Artificial Intelligence) [mbzuai]"
+          - "National Cheng Kung University Scholarships [ncku-taiwan]"
+          - "NL Scholarship [nl-scholarship]"
+          - "Oman Scholarships for Friendly Countries [oman]"
+          - "Optiver Foundation Scholarships, Oxford (Women) [oxford-optiver]"
+          - "OSCE Academy in Bishkek: Master's Programmes [osce-academy]"
+          - "Oxford Centre for Islamic Studies Scholarships [oxford-ocis]"
+          - "Oxford Refugee Academic Futures [oxford-refugee]"
+          - "Oxford Scholarship for Afghan Women [oxford-afghan-women]"
+          - "Poland Banach NAWA Scholarship [poland-banach]"
+          - "Qatar University Graduate Scholarships [qatar-university]"
+          - "Reach Oxford Scholarship [reach-oxford]"
+          - "Romanian Government Scholarship [romania]"
+          - "Royal Thai Government Scholarships at AIT [thai-ait]"
+          - "Saudi Public University Scholarships [saudi-universities]"
+          - "Slovak Government Scholarship [slovakia]"
+          - "Stipendium Hungaricum [stipendium-hungaricum]"
+          - "Sweden SI Scholarship for Global Professionals [si-global-professionals]"
+          - "Sweden: Pioneering Women in STEM [si-women-stem]"
+          - "Swiss Government Excellence Scholarships [swiss-excellence]"
+          - "Taiwan Huayu Scholarship (Chinese Language) [taiwan-huayu]"
+          - "TaiwanICDF Scholarship [taiwan-icdf]"
+          - "Türkiye Scholarships [turkiye-burslari]"
+          - "UBC International Scholars [ubc-scholars]"
+          - "UNHCR DAFI Scholarships for Refugees [dafi-refugees]"
+          - "United World Colleges (UWC) Afghanistan [uwc-afghanistan]"
+          - "University of Bologna Fee Reductions and Grants [bologna]"
+          - "University of Helsinki Fee Waivers [helsinki]"
+          - "University of Melbourne Research Scholarships (Health) [melbourne-research]"
+          - "University of the People: Afghan Women's Scholarship Fund [uopeople-afghan-women]"
+          - "Uppsala University Global Scholarship [uppsala]"
+          - "VLIR-UOS ICP Connect [vliruos]"
+          - "Weidenfeld-Hoffmann Scholarships, Oxford [weidenfeld-hoffmann]"
+      intake:
+        description: Study year, like 2027/28 or 2027
+        required: true
+      opens:
+        description: Opens, like 2027-03-04 (leave empty if not known)
+        required: false
+      closes:
+        description: Closes, like 2027-04-03 (leave empty if open with no closing date)
+        required: false
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: scholarai-list
+jobs:
+  save:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      NAME: ${{ inputs.scholarship }}
+      INTAKE: ${{ inputs.intake }}
+      OPENS: ${{ inputs.opens }}
+      CLOSES: ${{ inputs.closes }}
+    steps:
+      - uses: actions/checkout@v5
+        with: { ref: main, path: main }
+      - uses: actions/checkout@v5
+        with: { ref: scholarai-source, path: src }
+      - run: bash src/tools/run.sh save

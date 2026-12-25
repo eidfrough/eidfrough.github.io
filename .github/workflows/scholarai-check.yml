@@ -1,0 +1,28 @@
+# Free daily check of the official scholarship pages. No AI, no cost. The scripts are on the branch scholarai-source, in tools/.
+name: ScholarAI daily date check
+on:
+  schedule:
+    - cron: "43 21 * * *" # 5:43 in the morning in Malaysia
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/scholarai-check.yml]
+permissions:
+  contents: write
+  issues: write
+  pages: write
+concurrency:
+  group: scholarai-list
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v5
+        with: { ref: main, path: main }
+      - uses: actions/checkout@v5
+        with: { ref: scholarai-source, path: src }
+      - run: bash src/tools/run.sh check
