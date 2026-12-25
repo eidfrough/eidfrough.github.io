@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, Ban, Bookmark, BookmarkCheck, Check, CircleHelp, ExternalLink, GraduationCap, Info, Languages, Search, Share2, ShieldCheck, TriangleAlert, UserRound, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Ban, Bookmark, BookmarkCheck, ChartColumn, Check, CircleHelp, ExternalLink, GraduationCap, Info, Languages, Search, Share2, ShieldCheck, TriangleAlert, UserRound, X } from "lucide-react";
 import { DICT, makeT, num } from "./i18n.js";
 import { cname, countries, isSpecial } from "./countries.js";
 import { Guide } from "./Guide.jsx";
@@ -11,6 +11,8 @@ const Ctx = createContext(); const use = () => useContext(Ctx);
 const route = () => window.location.hash.replace(/^#\/?/, "").split("/");
 const go = (p) => { window.location.hash = p; };
 const firstLang = () => { try { const l = localStorage.getItem("scholarai:lang"); if (l === "en" || l === "fa") return l; } catch {} return /^(fa|ps|prs)/i.test(navigator.language || "") ? "fa" : "en"; };
+// True only in a browser where the owner has connected the dashboard (stats/index.html).
+const isOwner = () => { try { return !!localStorage.getItem("scholarai:stats"); } catch { return false; } };
 const F0 = { q: "", level: "", country: "", fund: "", date: "", tag: "", tab: "" };
 
 export default function App() {
@@ -32,6 +34,7 @@ export default function App() {
   return <Ctx.Provider value={{ lang, t, me, setMe, data, f, setF, saveBad, list, keep }}>
     <a className="skip" href="#content" onClick={(e) => { e.preventDefault(); document.getElementById("content").focus(); }}>{t("skip")}</a>
     <header className="top"><div className="wrap"><a className="brand" href="#/"><span className="logo"><GraduationCap size={24} aria-hidden="true" /></span><bdi>ScholarAI</bdi></a><Nav cls="tabs" /><button className="lang" onClick={() => setLang(lang === "fa" ? "en" : "fa")} lang={lang === "fa" ? "en" : "fa"}><Languages size={20} aria-hidden="true" />{t("other")}</button></div></header>
+    {isOwner() && <div className="wrap owner"><a href="./stats/"><ChartColumn size={20} aria-hidden="true" />{t("dash")}</a></div>}
     <main id="content" tabIndex="-1" className="wrap">
       {err ? <div className="empty" role="alert"><p>{t("loadErr")}</p><button className="btn" onClick={load}>{t("retry")}</button></div> : !data ? <p className="empty" role="status">{t("loading")}</p>
         : r[0] === "s" ? <Detail key={r[1]} id={r[1]} />   : tab === 1 ? <Me key={r[1] || "me"} from={r[1]} /> : <List />}

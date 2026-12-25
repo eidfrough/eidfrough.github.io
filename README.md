@@ -37,4 +37,4 @@ A student's answers stay in their own browser. There is no account or advertisin
 
 ## Usage numbers
 
-`src/count.js` sends one anonymous request a day from each device to GoatCounter (site `scholarai-af`): `new`, `back` or `details`. Answers, searches and scholarship names are never sent. The owner's dashboard is `public/stats/index.html`, a separate page that students never download. It reads the numbers with a GoatCounter API key that stays in the owner's browser.
+`src/count.js` sends one anonymous request a day from each device to GoatCounter (site `scholarai-af`): `new`, `back` or `details`. Answers, searches and scholarship names are never sent. The owner's dashboard is `public/stats/index.html`, a separate page that students never download. It reads the numbers with a GoatCounter API key that stays in the owner's browser. In that browser only, the app shows an "Open my dashboard" link under the header.
