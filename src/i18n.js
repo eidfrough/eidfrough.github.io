@@ -1,7 +1,7 @@
 const T = {
   tab1: ["Scholarships", "بورسیه‌ها"], tab3: ["My details", "معلومات من"], skip: ["Skip to content", "رفتن به متن"], other: ["دری", "English"],
   h1: ["Find a scholarship you can get", "بورسیه مناسب خود را پیدا کنید"], sub1: ["Answer a few questions and see where you are eligible.", "به چند سوال جواب بدهید و ببینید برای کدام بورسیه واجد شرایط هستید."],
-  start: ["Check my eligibility", "شرایط مرا ببین"], forYou: ["Showing results for your details", "نتیجه نظر به معلومات شما"], change: ["Change", "تغییر"],
+  start: ["Check my eligibility", "شرایط من را ببین"], forYou: ["Showing results for your details", "نتیجه نظر به معلومات شما"], change: ["Change", "تغییر"],
   search: ["Know the scholarship? Type its name", "نام بورسیه را می‌دانید؟ بنویسید"], searchPh: ["Example: Chevening or MIS", "مثال: چیوننگ یا MIS"], or: ["or", "یا"], choices: ["Not sure? Choose what you want", "نمی‌دانید؟ از اینجا انتخاب کنید"], noName: ["No scholarship has this name. Check the spelling, or use the choices above.", "بورسیه‌ای با این نام نیست. املا را ببینید یا از انتخاب‌های بالا استفاده کنید."], seePlace: ["Looking for a country? See all in {c} ({n})", "کشور را می‌خواهید؟ همه بورسیه‌های {c} را ببینید ({n})"], degree: ["Degree", "سطح تحصیل"], country: ["Country of study", "کشور تحصیل"], funding: ["Funding", "نوع بورسیه"], intake: ["Dates and intake", "زمان و دوره"], all: ["All", "همه"],
   openNow: ["Open now", "فعلاً باز"], soon: ["Opening soon", "به‌زودی باز می‌شود"], notClosed: ["Not closed", "بسته نشده"], startYear: ["Start in", "شروع"],
   afghan: ["For Afghans", "مخصوص افغان‌ها"], women: ["For women", "مخصوص زنان"], online: ["Study online", "تحصیل آنلاین"],
