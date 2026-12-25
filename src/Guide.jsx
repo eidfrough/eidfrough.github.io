@@ -17,11 +17,11 @@ const PLAN = [
 const PRESS = [[2], [2, 4], [], [2], [2], [1, 4]];
 const calm = () => window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
-export function Guide({ t, lang, small }) {
+export function Guide({ t, lang }) {
   const box = useRef(), [open, setOpen] = useState(false);
   useEffect(() => { if (open) box.current?.showModal(); }, [open]);
   const shut = () => { box.current?.close(); };
-  return <><button className={small ? "link gopen" : "btn quiet big gopen"} onClick={() => setOpen(true)}><Play size={20} fill="currentColor" aria-hidden="true" />{t("guide")}</button>
+  return <><button className="btn quiet gopen" onClick={() => setOpen(true)}><Play size={16} fill="currentColor" aria-hidden="true" />{t("guide")}</button>
     {open && <dialog ref={box} className="guide" aria-labelledby="gt" onClose={() => setOpen(false)} onClick={(e) => { if (e.target === box.current) shut(); }}><Player t={t} lang={lang} shut={shut} /></dialog>}</>;
 }
 

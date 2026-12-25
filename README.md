@@ -30,7 +30,7 @@ Add only what the official page says. Leave a rule out if you cannot confirm it.
 
 ## Change the design
 Node.js 20 or newer: `npm install`, `npm run dev`, then `npm run build`. Replace the `scholarai/` folder on `main` with the contents of `dist/`.
-All text is in `src/i18n.js`. The "See how it works" animation is `src/Guide.jsx`, and its captions are `g1` to `g6`. The eligibility logic is in `src/logic.js`.
+All text is in `src/i18n.js`. The "How to use this interface" animation is `src/Guide.jsx`, and its captions are `g1` to `g6`. The eligibility logic is in `src/logic.js`.
 
 ## Privacy
 A student's answers stay in their own browser. There is no account or advertising.

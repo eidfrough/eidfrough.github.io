@@ -33,17 +33,19 @@ export default function App() {
   const Nav = ({ cls }) => <nav className={cls} aria-label={t("main")}>{nav.map(([p, k, I], i) => <a key={k} href={`#/${p}`} aria-current={tab === i ? "page" : undefined}><I size={22} aria-hidden="true" /><span>{t(k)}</span></a>)}</nav>;
   return <Ctx.Provider value={{ lang, t, me, setMe, data, f, setF, saveBad, list, keep }}>
     <a className="skip" href="#content" onClick={(e) => { e.preventDefault(); document.getElementById("content").focus(); }}>{t("skip")}</a>
+    <div className="flag" aria-hidden="true"><i /><i /><i /></div>
     <header className="top"><div className="wrap"><a className="brand" href="#/"><span className="logo"><GraduationCap size={24} aria-hidden="true" /></span><bdi>ScholarAI</bdi></a><Nav cls="tabs" /><button className="lang" onClick={() => setLang(lang === "fa" ? "en" : "fa")} lang={lang === "fa" ? "en" : "fa"}><Languages size={20} aria-hidden="true" />{t("other")}</button></div></header>
     {isOwner() && <div className="wrap owner"><a href="./stats/"><ChartColumn size={20} aria-hidden="true" />{t("dash")}</a></div>}
     <main id="content" tabIndex="-1" className="wrap">
       {err ? <div className="empty" role="alert"><p>{t("loadErr")}</p><button className="btn" onClick={load}>{t("retry")}</button></div> : !data ? <p className="empty" role="status">{t("loading")}</p>
-        : r[0] === "s" ? <Detail key={r[1]} id={r[1]} />   : tab === 1 ? <Me key={r[1] || "me"} from={r[1]} /> : <List />}
+        : r[0] === "s" ? <Detail key={r[1]} id={r[1]} />   : tab === 1 ? <div className="narrow"><Me key={r[1] || "me"} from={r[1]} /></div> : <List />}
     </main>
     <footer className="wrap foot"><p>{t("foot")}</p><p>{t("counted")}</p>{data && <p>{t("updated")}: {dateLong(data.updated, lang)}</p>}<p><a className="staff" href="./stats/">{t("staff")}</a></p></footer>
     <Nav cls="bottom" />
   </Ctx.Provider>;
 }
 
+const PageHead = ({ title }) => { const { t, lang } = use(); return <div className="phead"><h1 tabIndex="-1">{title}</h1><Guide t={t} lang={lang} /></div>; };
 const ICON = { yes: Check, no: X, check: CircleHelp };
 const Verdict = ({ v }) => { const { t } = use(); const I = ICON[v]; return <span className={`verdict ${v}`}><I size={20} strokeWidth={3} aria-hidden="true" />{t(v)}</span>; };
 const Select = ({ label, value, onChange, children }) => <label className="field"><span>{label}</span><select value={value} onChange={(e) => onChange(e.target.value)}>{children}</select></label>;
@@ -80,7 +82,7 @@ function List() {
   const shown = f.tab === "list" ? mine : f.tab && me ? base.filter((r) => r.res?.v === f.tab) : base;
   const tabs = [["", "tabAll"], ...(me ? [["yes", "yes"], ["check", "check"], ["no", "no"]] : []), ...(mine.length || f.tab === "list" ? [["list", "myList"]] : [])];
   return <>
-    <div className="hero"><h1 tabIndex="-1">{t("h1")}</h1>{me ? <p className="mine">{t("forYou")}: <b>{cname(me.nat, lang)}{lang === "fa" ? "، " : ", "}{t(me.want)}</b> <a href="#/me">{t("change")}</a> <Guide t={t} lang={lang} small /></p> : <div className="ask"><div><h2>{t("askMe")}</h2><p>{t("askMe2")}</p></div><div className="askb"><a className="btn big" href="#/me">{t("start")}</a><Guide t={t} lang={lang} /></div></div>}</div>
+    <PageHead title={t("h1")} />{me && <p className="mine">{t("forYou")}: <b>{cname(me.nat, lang)}{lang === "fa" ? "، " : ", "}{t(me.want)}</b> <a href="#/me">{t("change")}</a></p>}
     <div className="finder">
       <section className="byname"><label className="field"><span>{t("search")}</span><input type="search" value={f.q} onChange={(e) => byName(e.target.value)} placeholder={t("searchPh")} /></label></section>
       <p className="or"><span>{t("or")}</span></p>
@@ -161,9 +163,9 @@ function Me({ from }) {
   const land = (key, quick) => { const other = m[key] && !quick.includes(m[key]); return <>{pick(key, quick.map((c) => [c, cname(c, lang)]))}<Select label={t("another")} value={other ? m[key] : ""} onChange={(v) => v && next({ [key]: v })}><option value="">{t("choose")}</option>{countries(lang).filter(([c]) => !quick.includes(c)).map(([c, n]) => <option key={c} value={c}>{n}</option>)}</Select></>; };
   const wantOpts = ["B", "M", "P", "H", "L"].map((x) => [x, t(x)]);
   const clear = { live: { live: undefined }, sex: { sex: undefined }, born: { born: undefined }, grade: { mark: undefined, scale: undefined }, eng: { eng: undefined, ielts: undefined }, work: { work: undefined } };
-  return <><h1 tabIndex="-1">{t("h3")}</h1><p className="private"><ShieldCheck size={24} aria-hidden="true" /><span>{t("sub3")}</span></p><Guide t={t} lang={lang} small />
-    <section className="wizard">{!one && <><p className="stepno">{t("step", { a: i + 1, b: Q.length })}</p><progress max={Q.length} value={i + 1} aria-hidden="true" /></>}
-      <h2 tabIndex="-1" ref={h}>{t(QT[k])}</h2>{HINT[k] && <p className="hint" id="hint">{t(HINT[k])}</p>}
+  return <><PageHead title={t("h3")} /><p className="private"><ShieldCheck size={20} aria-hidden="true" /><span>{t("sub3")}</span></p>
+    <section className="wizard"><header className="whead"><h2>{t("start")}</h2><p>{t("askMe2")}</p></header>{!one && <><p className="stepno">{t("step", { a: i + 1, b: Q.length })}</p><progress max={Q.length} value={i + 1} aria-hidden="true" /></>}
+      <h3 tabIndex="-1" ref={h}>{t(QT[k])}</h3>{HINT[k] && <p className="hint" id="hint">{t(HINT[k])}</p>}
       {k === "nat" && land("nat", ["AF"])}{k === "live" && land("live", ["AF", "PK", "IR", "TR", "TJ", "UZ"])}{k === "sex" && pick("sex", [["f", t("woman")], ["m", t("man")]])}
       {k === "born" && <NumForm label={t(QT.born)} init={m.born || ""} parse={toYear} bad={t("badYear")} show={(y) => t("bornIs", { y })} e={e} setE={setE} ok={(y) => next({ born: y })} max="4" />}
       {k === "edu" && pick("edu", ["N", "S", "B", "M", "P"].map((x) => [x, t(x)]))}{k === "want" && pick("want", wantOpts)}
@@ -175,13 +177,13 @@ function Me({ from }) {
 }
 function NumForm({ label, init, parse, bad, show, e, setE, ok, max }) {
   const { t } = use(); const [v, setV] = useState(String(init)); const n = parse(v);
-  return <form className="numform" noValidate onSubmit={(x) => { x.preventDefault(); Number.isNaN(n) ? setE(bad) : ok(n); }}><label><span className="sr">{label}</span><input inputMode="decimal" dir="ltr" autoComplete="off" maxLength={max} value={v} aria-invalid={!!e} aria-describedby="numerr" onChange={(x) => { setV(x.target.value); setE(""); }} /></label><button className="btn big">{t("nextBtn")}</button><p id="numerr" role="alert" className={e ? "err" : "hint"}>{e || (show && !Number.isNaN(n) ? show(n) : "")}</p></form>;
+  return <form className="numform" noValidate onSubmit={(x) => { x.preventDefault(); Number.isNaN(n) ? setE(bad) : ok(n); }}><label><span className="sr">{label}</span><input inputMode="decimal" dir="ltr" autoComplete="off" maxLength={max} value={v} aria-invalid={!!e} aria-describedby="numerr" onChange={(x) => { setV(x.target.value); setE(""); }} /></label><button className="btn">{t("nextBtn")}</button><p id="numerr" role="alert" className={e ? "err" : "hint"}>{e || (show && !Number.isNaN(n) ? show(n) : "")}</p></form>;
 }
 function Summary({ onEdit, onClear }) {
   const { t, lang, me, saveBad, data, setF } = use(); const c = { yes: 0, check: 0 }; data.scholarships.forEach((s) => { const x = check(s, me, data, t, lang); if (x && x.v !== "no") c[x.v]++; }); const pc = lang === "fa" ? "٪" : "%";
   const val = { nat: cname(me.nat, lang), live: me.live && cname(me.live, lang), sex: me.sex && t(me.sex === "f" ? "woman" : "man"), born: me.born && num(me.born, lang), edu: t(me.edu), want: t(me.want), grade: me.mark && (me.scale === "gpa" ? t("cgpa", { n: me.mark }) : num(me.mark, lang) + pc), eng: me.eng && (me.eng === "ielts" ? `IELTS ${me.ielts ? num(me.ielts, lang) : ""}` : t(me.eng === "none" ? "engNo" : "engOther")), work: me.work !== undefined && t("w" + me.work) };
-  return <><h1 tabIndex="-1">{t("h3")}</h1><p className="private"><ShieldCheck size={24} aria-hidden="true" /><span>{t("sub3")}</span></p><Guide t={t} lang={lang} small />{saveBad ? <p className="alert" role="alert">{t("notSaved")}</p> : <p className="okline" role="status"><Check size={22} strokeWidth={3} aria-hidden="true" />{t("saved")}</p>}
-    <div className="found"><p>{t("found", { x: t(me.want) })}</p><ul><li><Verdict v="yes" /> <b>{num(c.yes, lang)}</b></li><li><Verdict v="check" /> <b>{num(c.check, lang)}</b></li></ul><a className="btn big" href="#/" onClick={() => setF({ ...F0, level: me.want })}>{t("seeResults")}</a></div>
+  return <><PageHead title={t("h3")} /><p className="private"><ShieldCheck size={20} aria-hidden="true" /><span>{t("sub3")}</span></p>{saveBad ? <p className="alert" role="alert">{t("notSaved")}</p> : <p className="okline" role="status"><Check size={22} strokeWidth={3} aria-hidden="true" />{t("saved")}</p>}
+    <div className="found"><h2>{t("start")}</h2><p>{t("found", { x: t(me.want) })}</p><ul><li><Verdict v="yes" /> <b>{num(c.yes, lang)}</b></li><li><Verdict v="check" /> <b>{num(c.check, lang)}</b></li></ul><a className="btn" href="#/" onClick={() => setF({ ...F0, level: me.want })}>{t("seeResults")}</a></div>
     <dl className="sum">{Q.map((k, i) => <div key={k}><dt>{t(QT[k])}</dt><dd>{val[k] || <span className="nf">{t("noAnswer")}</span>}</dd><button className="link" onClick={() => onEdit(i)}>{t("change")}<span className="sr"> {t(QT[k])}</span></button></div>)}</dl>
     <button className="link danger" onClick={() => { if (confirm(t("delAsk"))) onClear(); }}>{t("del")}</button></>;
 }
