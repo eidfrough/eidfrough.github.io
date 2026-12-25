@@ -2,6 +2,7 @@ import React, { createContext, useContext, useEffect, useMemo, useRef, useState 
 import { ArrowLeft, ArrowRight, Ban, Bookmark, BookmarkCheck, Check, CircleHelp, ExternalLink, GraduationCap, Info, Languages, Search, Share2, ShieldCheck, TriangleAlert, UserRound, X } from "lucide-react";
 import { DICT, makeT, num } from "./i18n.js";
 import { cname, countries, isSpecial } from "./countries.js";
+import { Guide } from "./Guide.jsx";
 import { findPlace, plain } from "./find.js";
 import { ageText, check, dateBlock, dateLong, eduKey, gradeText, loadList, loadMe, saveList, saveMe, toNum, toYear, usable, when } from "./logic.js";
 
@@ -74,7 +75,7 @@ function List() {
   const shown = f.tab === "list" ? mine : f.tab && me ? base.filter((r) => r.res?.v === f.tab) : base;
   const tabs = [["", "tabAll"], ...(me ? [["yes", "yes"], ["check", "check"], ["no", "no"]] : []), ...(mine.length || f.tab === "list" ? [["list", "myList"]] : [])];
   return <>
-    <div className="hero"><h1 tabIndex="-1">{t("h1")}</h1>{me ? <p className="mine">{t("forYou")}: <b>{cname(me.nat, lang)}{lang === "fa" ? "، " : ", "}{t(me.want)}</b> <a href="#/me">{t("change")}</a></p> : <div className="ask"><div><h2>{t("askMe")}</h2><p>{t("askMe2")}</p></div><a className="btn big" href="#/me">{t("start")}</a></div>}</div>
+    <div className="hero"><h1 tabIndex="-1">{t("h1")}</h1>{me ? <p className="mine">{t("forYou")}: <b>{cname(me.nat, lang)}{lang === "fa" ? "، " : ", "}{t(me.want)}</b> <a href="#/me">{t("change")}</a> <Guide t={t} lang={lang} small /></p> : <div className="ask"><div><h2>{t("askMe")}</h2><p>{t("askMe2")}</p></div><div className="askb"><a className="btn big" href="#/me">{t("start")}</a><Guide t={t} lang={lang} /></div></div>}</div>
     <div className="finder">
       <section className="byname"><label className="field"><span>{t("search")}</span><input type="search" value={f.q} onChange={(e) => byName(e.target.value)} placeholder={t("searchPh")} /></label></section>
       <p className="or"><span>{t("or")}</span></p>
@@ -155,7 +156,7 @@ function Me({ from }) {
   const land = (key, quick) => { const other = m[key] && !quick.includes(m[key]); return <>{pick(key, quick.map((c) => [c, cname(c, lang)]))}<Select label={t("another")} value={other ? m[key] : ""} onChange={(v) => v && next({ [key]: v })}><option value="">{t("choose")}</option>{countries(lang).filter(([c]) => !quick.includes(c)).map(([c, n]) => <option key={c} value={c}>{n}</option>)}</Select></>; };
   const wantOpts = ["B", "M", "P", "H", "L"].map((x) => [x, t(x)]);
   const clear = { live: { live: undefined }, sex: { sex: undefined }, born: { born: undefined }, grade: { mark: undefined, scale: undefined }, eng: { eng: undefined, ielts: undefined }, work: { work: undefined } };
-  return <><h1 tabIndex="-1">{t("h3")}</h1><p className="private"><ShieldCheck size={24} aria-hidden="true" /><span>{t("sub3")}</span></p>
+  return <><h1 tabIndex="-1">{t("h3")}</h1><p className="private"><ShieldCheck size={24} aria-hidden="true" /><span>{t("sub3")}</span></p><Guide t={t} lang={lang} small />
     <section className="wizard">{!one && <><p className="stepno">{t("step", { a: i + 1, b: Q.length })}</p><progress max={Q.length} value={i + 1} aria-hidden="true" /></>}
       <h2 tabIndex="-1" ref={h}>{t(QT[k])}</h2>{HINT[k] && <p className="hint" id="hint">{t(HINT[k])}</p>}
       {k === "nat" && land("nat", ["AF"])}{k === "live" && land("live", ["AF", "PK", "IR", "TR", "TJ", "UZ"])}{k === "sex" && pick("sex", [["f", t("woman")], ["m", t("man")]])}
@@ -174,7 +175,7 @@ function NumForm({ label, init, parse, bad, show, e, setE, ok, max }) {
 function Summary({ onEdit, onClear }) {
   const { t, lang, me, saveBad, data, setF } = use(); const c = { yes: 0, check: 0 }; data.scholarships.forEach((s) => { const x = check(s, me, data, t, lang); if (x && x.v !== "no") c[x.v]++; }); const pc = lang === "fa" ? "٪" : "%";
   const val = { nat: cname(me.nat, lang), live: me.live && cname(me.live, lang), sex: me.sex && t(me.sex === "f" ? "woman" : "man"), born: me.born && num(me.born, lang), edu: t(me.edu), want: t(me.want), grade: me.mark && (me.scale === "gpa" ? t("cgpa", { n: me.mark }) : num(me.mark, lang) + pc), eng: me.eng && (me.eng === "ielts" ? `IELTS ${me.ielts ? num(me.ielts, lang) : ""}` : t(me.eng === "none" ? "engNo" : "engOther")), work: me.work !== undefined && t("w" + me.work) };
-  return <><h1 tabIndex="-1">{t("h3")}</h1><p className="private"><ShieldCheck size={24} aria-hidden="true" /><span>{t("sub3")}</span></p>{saveBad ? <p className="alert" role="alert">{t("notSaved")}</p> : <p className="okline" role="status"><Check size={22} strokeWidth={3} aria-hidden="true" />{t("saved")}</p>}
+  return <><h1 tabIndex="-1">{t("h3")}</h1><p className="private"><ShieldCheck size={24} aria-hidden="true" /><span>{t("sub3")}</span></p><Guide t={t} lang={lang} small />{saveBad ? <p className="alert" role="alert">{t("notSaved")}</p> : <p className="okline" role="status"><Check size={22} strokeWidth={3} aria-hidden="true" />{t("saved")}</p>}
     <div className="found"><p>{t("found", { x: t(me.want) })}</p><ul><li><Verdict v="yes" /> <b>{num(c.yes, lang)}</b></li><li><Verdict v="check" /> <b>{num(c.check, lang)}</b></li></ul><a className="btn big" href="#/" onClick={() => setF({ ...F0, level: me.want })}>{t("seeResults")}</a></div>
     <dl className="sum">{Q.map((k, i) => <div key={k}><dt>{t(QT[k])}</dt><dd>{val[k] || <span className="nf">{t("noAnswer")}</span>}</dd><button className="link" onClick={() => onEdit(i)}>{t("change")}<span className="sr"> {t(QT[k])}</span></button></div>)}</dl>
     <button className="link danger" onClick={() => { if (confirm(t("delAsk"))) onClear(); }}>{t("del")}</button></>;
