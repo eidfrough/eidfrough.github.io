@@ -16,6 +16,8 @@ If the site shows "The list did not load", the file has a typing mistake (often 
 ## What the fields mean
 - `levels`: H high school, B bachelor's, M master's, P PhD, L language course
 - `fund`: full, partial, tuition, varies
+- `expected: true` inside a cycle: these are the usual dates, not announced yet. Remove it when the official dates are out
+- `natOk`: countries we have confirmed even when the full list is not known. `liveHome`: the student must live in one of the listed countries
 - `state` (only when there are no `cycles`): rolling, varies, unknown
 - `nat`: "all", or `only` / `not` with country codes. `othersAsk` or `ask` shows "Check first" when the list is not fully confirmed
 - `age`: lowest and highest age for each level. `grade`: `pct` (out of 100) or `gpa` (out of 4). `work`: years

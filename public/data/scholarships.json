@@ -137,31 +137,96 @@
     "M"
    ],
    "fund": "full",
-   "src": "reported",
+   "src": "official",
    "nat": {
-    "ask": true
+    "only": [
+     "AF",
+     "AL",
+     "AD",
+     "AM",
+     "AT",
+     "AZ",
+     "BY",
+     "BE",
+     "BA",
+     "BG",
+     "CA",
+     "HR",
+     "CY",
+     "CZ",
+     "DK",
+     "EE",
+     "FI",
+     "FR",
+     "GE",
+     "DE",
+     "GR",
+     "HU",
+     "IS",
+     "IE",
+     "IT",
+     "KZ",
+     "KG",
+     "LV",
+     "LI",
+     "LT",
+     "LU",
+     "MT",
+     "MD",
+     "MC",
+     "MN",
+     "ME",
+     "NL",
+     "MK",
+     "NO",
+     "PL",
+     "PT",
+     "RO",
+     "RU",
+     "SM",
+     "RS",
+     "SK",
+     "SI",
+     "ES",
+     "SE",
+     "CH",
+     "TJ",
+     "TR",
+     "TM",
+     "UA",
+     "GB",
+     "US",
+     "UZ"
+    ]
    },
-   "natOk": [
-    "AF"
-   ],
    "covers": [
     "tuition",
     "living",
+    "travel",
     "health"
    ],
    "cycles": [
     {
      "intake": "2027/28",
+     "opens": "2026-10-01",
      "closes": "2027-01-31"
     }
    ],
    "apply": "online",
-   "url": "https://osce-academy.net/admission-2/",
+   "url": "https://osce-academy.net/admission-2/admission-timeline/",
    "note": {
-    "en": "Afghan citizens can apply. Shortlisted applicants take an English test and a written test at their own cost.",
-    "fa": "اتباع افغانستان می‌توانند درخواست بدهند. نامزدان انتخاب‌شده امتحان انگلیسی و تحریری را به مصرف خود می‌دهند."
+    "en": "Politics and security, economics, or human rights. You live in Bishkek for 18 months. IELTS 6.5 is stated for the human rights course; shortlisted students also take the Academy's own English test.",
+    "fa": "سیاست و امنیت، اقتصاد یا حقوق بشر. ۱۸ ماه در بیشکک زندگی می‌کنید. IELTS 6.5 برای رشته حقوق بشر ذکر شده؛ نامزدان انتخاب‌شده امتحان انگلیسی اکادمی را هم می‌دهند."
    },
-   "checked": "2026-12-25"
+   "checked": "2026-12-25",
+   "ielts": 6.5,
+   "docs": [
+    "form",
+    "statement",
+    "references",
+    "transcripts",
+    "certificates"
+   ]
   },
   {
    "id": "iccr-online-afghan",
@@ -620,7 +685,6 @@
     "health",
     "travel"
    ],
-   "state": "unknown",
    "apply": "online",
    "docs": [
     "passport",
@@ -630,10 +694,18 @@
    ],
    "url": "https://turkiyeburslari.gov.tr/",
    "note": {
-    "en": "Usually open from about 10 January to 20 February. Medicine needs 90%. A Turkish language year is included.",
-    "fa": "معمولاً از حدود ۱۰ جنوری تا ۲۰ فبروری باز است. برای طب ۹۰ فیصد لازم است. یک سال زبان ترکی شامل است."
+    "en": "The application is free. Medicine needs 90%. A Turkish language year is included. Study in Türkiye at the same level already? Then you cannot apply.",
+    "fa": "درخواست رایگان است. برای طب ۹۰ فیصد لازم است. یک سال زبان ترکی شامل است. اگر فعلاً در همین سطح در ترکیه درس می‌خوانید، نمی‌توانید درخواست بدهید."
    },
-   "checked": "2026-12-25"
+   "checked": "2026-12-25",
+   "cycles": [
+    {
+     "intake": "2027/28",
+     "opens": "2027-01-10",
+     "closes": "2027-02-20",
+     "expected": true
+    }
+   ]
   },
   {
    "id": "gks-graduate",
@@ -1021,6 +1093,14 @@
     "B": [
      0,
      21
+    ],
+    "M": [
+     0,
+     35
+    ],
+    "P": [
+     0,
+     40
     ]
    },
    "grade": {
@@ -1035,20 +1115,32 @@
     }
    },
    "noHigher": true,
-   "state": "unknown",
    "apply": "online",
    "docs": [
+    "passport",
     "cv",
     "certificates",
     "transcripts",
-    "english"
+    "english",
+    "references"
    ],
    "url": "https://knb.kemdiktisaintek.go.id/",
    "note": {
-    "en": "For developing countries. Check that your country is invited this year.",
-    "fa": "برای کشورهای رو به انکشاف. ببینید که کشور شما امسال دعوت شده یا نه."
+    "en": "You need a recommendation letter from an Indonesian embassy. One year of Indonesian language comes first.",
+    "fa": "سفارش‌نامه سفارت اندونیزیا لازم است. اول کورس زبان اندونیزیایی است."
    },
-   "checked": "2026-12-25"
+   "checked": "2026-12-25",
+   "natOk": [
+    "AF"
+   ],
+   "ielts": 6,
+   "cycles": [
+    {
+     "intake": "2026/27",
+     "opens": "2026-02-02",
+     "closes": "2026-03-31"
+    }
+   ]
   },
   {
    "id": "brunei",
@@ -1064,7 +1156,9 @@
    "fund": "full",
    "src": "official",
    "nat": {
-    "ask": true
+    "not": [
+     "BN"
+    ]
    },
    "age": {
     "B": [
@@ -1092,8 +1186,8 @@
    "apply": "online",
    "url": "https://www.mfa.gov.bn/scholarships/government",
    "note": {
-    "en": "Check the list of invited countries on the official page.",
-    "fa": "لیست کشورهای دعوت‌شده را در صفحه رسمی ببینید."
+    "en": "For students who have never studied in Brunei before. Apply on the Ministry of Foreign Affairs site.",
+    "fa": "برای کسانی که قبلاً در برونی تحصیل نکرده‌اند. در سایت وزارت خارجه برونی درخواست بدهید."
    },
    "checked": "2026-12-25"
   },
@@ -1113,6 +1207,40 @@
    "src": "official",
    "nat": {
     "only": [
+     "BZ",
+     "GT",
+     "MX",
+     "HT",
+     "KN",
+     "LC",
+     "VC",
+     "AR",
+     "BO",
+     "BR",
+     "CO",
+     "EC",
+     "PY",
+     "PE",
+     "UY",
+     "AL",
+     "BA",
+     "HU",
+     "XK",
+     "LV",
+     "ME",
+     "MK",
+     "PL",
+     "RS",
+     "CI",
+     "DJ",
+     "SZ",
+     "ET",
+     "KE",
+     "SN",
+     "ZA",
+     "TZ",
+     "UG",
+     "FJ",
      "IN",
      "ID",
      "LA",
@@ -1126,13 +1254,11 @@
      "TL",
      "TV",
      "VN",
-     "FJ",
      "JO",
      "MN",
      "RU",
      "TR"
-    ],
-    "othersAsk": true
+    ]
    },
    "age": "none",
    "cycles": [
@@ -1145,10 +1271,25 @@
    "apply": "online",
    "url": "https://www.icdf.org.tw/",
    "note": {
-    "en": "Bachelor's places are only for countries with diplomatic ties to Taiwan.",
-    "fa": "لیسانس تنها برای کشورهایی است که با تایوان روابط دیپلوماتیک دارند."
+    "en": "You also apply to the university, and its date can be earlier. Bachelor's places are only for countries with diplomatic ties to Taiwan.",
+    "fa": "به پوهنتون هم باید درخواست بدهید و شاید مهلت آن زودتر باشد. لیسانس تنها برای کشورهایی است که با تایوان روابط دیپلوماتیک دارند."
    },
-   "checked": "2026-12-25"
+   "checked": "2026-12-25",
+   "covers": [
+    "tuition",
+    "living",
+    "housing",
+    "health",
+    "travel"
+   ],
+   "docs": [
+    "passport",
+    "transcripts",
+    "certificates",
+    "studyplan",
+    "references",
+    "english"
+   ]
   },
   {
    "id": "taiwan-huayu",
@@ -2139,8 +2280,7 @@
     "living",
     "health"
    ],
-   "state": "varies",
-   "apply": "embassy",
+   "apply": "online",
    "docs": [
     "studyplan",
     "cv",
@@ -2150,10 +2290,20 @@
    ],
    "url": "https://www.sbfi.admin.ch/en/swiss-government-excellence-scholarships",
    "note": {
-    "en": "Open to 183 countries. You need a master's degree and a professor who agrees to supervise you.",
-    "fa": "برای ۱۸۳ کشور باز است. سند ماستری و موافقت یک استاد لازم است."
+    "en": "The dates shown are for Afghanistan; other countries differ. You need a master's degree and a professor who agrees to supervise you.",
+    "fa": "تاریخ نشان‌داده‌شده برای افغانستان است؛ کشورهای دیگر فرق دارند. سند ماستری و موافقت یک استاد لازم است."
    },
-   "checked": "2026-12-25"
+   "checked": "2026-12-25",
+   "natOk": [
+    "AF"
+   ],
+   "cycles": [
+    {
+     "intake": "2027/28",
+     "opens": "2026-08-20",
+     "closes": "2026-10-31"
+    }
+   ]
   },
   {
    "id": "nl-scholarship",
@@ -2291,7 +2441,33 @@
    "fund": "full",
    "src": "official",
    "nat": {
-    "ask": true
+    "only": [
+     "BJ",
+     "BF",
+     "BI",
+     "CM",
+     "CD",
+     "ET",
+     "GN",
+     "KE",
+     "MG",
+     "MZ",
+     "NE",
+     "SN",
+     "ZA",
+     "TZ",
+     "UG",
+     "ZW",
+     "MA",
+     "PS",
+     "BO",
+     "CU",
+     "EC",
+     "PE",
+     "ID",
+     "PH",
+     "VN"
+    ]
    },
    "age": {
     "M": [
@@ -2308,10 +2484,18 @@
    "apply": "admission",
    "url": "https://www.vliruos.be/get-funded/calls/icp-connect-2027-2028",
    "note": {
-    "en": "For 25 countries in Africa, Asia and Latin America. You must live in one of them. Advanced master's: up to 45.",
-    "fa": "برای ۲۵ کشور افریقا، آسیا و امریکای لاتین. باید در یکی از آنها زندگی کنید. ماستری پیشرفته: تا ۴۵ سال."
+    "en": "You must also live in one of the listed countries. Advanced master's: up to 45 years.",
+    "fa": "باید در یکی از کشورهای لیست زندگی هم کنید. ماستری پیشرفته: تا ۴۵ سال."
    },
-   "checked": "2026-12-25"
+   "checked": "2026-12-25",
+   "liveHome": true,
+   "covers": [
+    "tuition",
+    "living",
+    "housing",
+    "travel",
+    "health"
+   ]
   },
   {
    "id": "czech",
@@ -2541,10 +2725,44 @@
    "fund": "full",
    "src": "official",
    "nat": {
-    "ask": true
+    "only": [
+     "AM",
+     "AZ",
+     "BD",
+     "BY",
+     "BO",
+     "BR",
+     "CO",
+     "EC",
+     "EG",
+     "ET",
+     "GE",
+     "GT",
+     "ID",
+     "IQ",
+     "JO",
+     "KE",
+     "LR",
+     "MY",
+     "MX",
+     "MD",
+     "MA",
+     "NG",
+     "PE",
+     "PH",
+     "RW",
+     "SN",
+     "ZA",
+     "TZ",
+     "TH",
+     "UG",
+     "UA",
+     "UZ",
+     "VN",
+     "ZM"
+    ]
    },
    "work": 2,
-   "state": "unknown",
    "covers": [
     "tuition",
     "living"
@@ -2558,10 +2776,17 @@
    ],
    "url": "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/",
    "note": {
-    "en": "Needs about 3,000 hours of work and leadership experience. Apply for the master's first; the round is close to February.",
-    "fa": "حدود ۳۰۰۰ ساعت کار و تجربه رهبری لازم است. اول برای ماستری درخواست بدهید؛ زمان آن نزدیک فبروری است."
+    "en": "Most countries need 3,000 hours of work before 8 February 2027, and leadership experience. Apply for the master's at University Admissions first.",
+    "fa": "برای اکثر کشورها ۳۰۰۰ ساعت کار پیش از ۸ فبروری ۲۰۲۷ و تجربه رهبری لازم است. اول برای ماستری در University Admissions درخواست بدهید."
    },
-   "checked": "2026-12-25"
+   "checked": "2026-12-25",
+   "cycles": [
+    {
+     "intake": "2027/28",
+     "opens": "2027-02-08",
+     "closes": "2027-02-24"
+    }
+   ]
   },
   {
    "id": "si-women-stem",
@@ -2576,11 +2801,21 @@
    "fund": "full",
    "src": "official",
    "nat": {
-    "ask": true
+    "only": [
+     "BD",
+     "ID",
+     "KE",
+     "MY",
+     "NG",
+     "PH",
+     "RW",
+     "ZA",
+     "TH",
+     "VN"
+    ]
    },
    "women": true,
    "work": 2,
-   "state": "unknown",
    "apply": "admission",
    "docs": [
     "passport",
@@ -2590,10 +2825,22 @@
    ],
    "url": "https://si.se/en/apply/scholarships/pioneeringwomeninstem/",
    "note": {
-    "en": "Science and technology. Needs about 3,000 hours of work.",
-    "fa": "ساینس و تکنالوژی. حدود ۳۰۰۰ ساعت کار لازم است."
+    "en": "Science and technology. Needs 3,000 hours of work and leadership experience.",
+    "fa": "ساینس و تکنالوژی. ۳۰۰۰ ساعت کار و تجربه رهبری لازم است."
    },
-   "checked": "2026-12-25"
+   "checked": "2026-12-25",
+   "covers": [
+    "tuition",
+    "living",
+    "travel"
+   ],
+   "cycles": [
+    {
+     "intake": "2027/28",
+     "opens": "2027-02-08",
+     "closes": "2027-02-24"
+    }
+   ]
   },
   {
    "id": "uppsala",
