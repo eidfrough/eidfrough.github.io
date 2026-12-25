@@ -1,25 +1,34 @@
 # ScholarAI
 
-Check scholarship rules, organise evidence and write applications in your own words.
+Helps students, especially from Afghanistan, find scholarships and see whether they are eligible. English and Dari.
 Live at https://eidfrough.github.io/scholarai/
 
-## Run it
-Needs Node.js 20 or newer.
+## Update the scholarships each cycle (no coding needed)
+1. On GitHub, open `scholarai/data/scholarships.json` on the `main` branch and press the pencil.
+2. Find the scholarship by name. Change `cycles`, for example:
+   `"cycles": [{ "intake": "2028/29", "opens": "2028-01-10", "closes": "2028-02-20" }]`
+   Dates are always year-month-day. "Open", "Opening soon", "Closed" and the days left are worked out from these dates.
+3. Change `checked` for that scholarship and `updated` at the top, then commit. The site updates in a minute or two.
+4. Copy the same file to `public/data/` on the `scholarai-source` branch, or the next build will bring back the old list.
 
-    npm install
-    npm run dev
+If the site shows "The list did not load", the file has a typing mistake (often a missing comma). Undo the commit.
 
-## Publish a change
-1. Edit the source on this branch (`scholarai-source`).
-2. Run `npm run build`.
-3. Replace the contents of the `scholarai/` folder on the `main` branch with the contents of `dist/`.
+## What the fields mean
+- `levels`: H high school, B bachelor's, M master's, P PhD, L language course
+- `fund`: full, partial, tuition, varies
+- `state` (only when there are no `cycles`): rolling, varies, unknown
+- `nat`: "all", or `only` / `not` with country codes. `othersAsk` or `ask` shows "Check first" when the list is not fully confirmed
+- `age`: lowest and highest age for each level. `grade`: `pct` (out of 100) or `gpa` (out of 4). `work`: years
+- `live`: countries the student must live in. `women`, `refugee`, `afghan`: true when it applies
+- `apply`: online, embassy, admission, nomination
+- `src`: "official" if read on the funder's site, "reported" if it came from another site
+- `visa` at the top: warnings by host country and nationality. Review these often
 
-## Add or update a scholarship
-Edit `src/data/scholarships.js`. Read the funder's own page first, record only what it says, list anything you could not confirm under `unconfirmed`, and update `checked`. "No AI rule found" never means that AI is allowed.
+Add only what the official page says. Leave a rule out if you cannot confirm it.
 
-## How it works
-- React and Vite, built to static files. There is no server, account, database, analytics or AI service.
-- Work is saved in the visitor's browser (`localStorage`), with a backup file they can download and restore.
-- The writing checks in `src/lib/logic.js` are simple rules.
+## Change the design
+Node.js 20 or newer: `npm install`, `npm run dev`, then `npm run build`. Replace the `scholarai/` folder on `main` with the contents of `dist/`.
+All text is in `src/i18n.js`. The eligibility logic is in `src/logic.js`.
 
-Accounts, syncing between devices and AI coaching would need a backend. Never put an API key in this code, because everything here is public.
+## Privacy
+A student's answers stay in their own browser. There is no account, server, tracking or advertising.
