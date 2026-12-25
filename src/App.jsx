@@ -2,6 +2,7 @@ import React, { createContext, useContext, useEffect, useMemo, useRef, useState 
 import { ArrowLeft, ArrowRight, Ban, Check, CircleHelp, ExternalLink, GraduationCap, Info, Languages, ListChecks, Search, Share2, ShieldCheck, TriangleAlert, UserRound, X } from "lucide-react";
 import { DICT, makeT, num } from "./i18n.js";
 import { cname, countries, isSpecial } from "./countries.js";
+import { findPlace, plain } from "./find.js";
 import { ageText, check, dateBlock, dateLong, eduKey, gradeText, loadMe, natState, saveMe, toNum, toYear, usable, visaFor, when } from "./logic.js";
 
 const Ctx = createContext(); const use = () => useContext(Ctx);
@@ -48,34 +49,46 @@ function DateBox({ s }) {
 }
 
 function List() {
-  const { t, lang, data, me, f, setF } = use(); const set = (k) => (v) => setF((x) => ({ ...x, [k]: v }));
+  const { t, lang, data, me, f, setF } = use(); const start = { ...F0, level: me?.want || "" };
+  // Name search and the choices are two separate ways to look. Using one clears the other, so they can never disagree.
+  const set = (k) => (v) => setF((x) => ({ ...x, q: "", [k]: v })); const byName = (v) => setF(v.trim() ? { ...F0, q: v } : { ...start, q: v });
   const rows = useMemo(() => data.scholarships.map((s) => ({ s, w: when(s), res: check(s, me, data, t, lang) })), [data, me, lang]);
   const places = useMemo(() => [...new Set(data.scholarships.map((s) => s.country))].map((c) => [c, cname(c, lang)]).sort((a, b) => isSpecial(b[0]) - isSpecial(a[0]) || a[1].localeCompare(b[1], lang)), [data, lang]);
   const intakes = [...new Set(data.scholarships.flatMap((s) => (s.cycles || []).map((c) => c.intake)))].sort().reverse();
   const O = { open: 0, soon: 1, rolling: 0, varies: 2, unknown: 3, closed: 4 }, V = { yes: 0, check: 1, no: 2 };
-  const words = f.q.toLowerCase().split(/\s+/).filter(Boolean);
-  const shown = rows.filter(({ s, w, res }) => {
-    if (words.length) { const h = [s.name.en, s.name.fa, cname(s.country, "en"), cname(s.country, "fa"), s.note?.en, s.note?.fa].join(" ").toLowerCase(); if (!words.every((x) => h.includes(x))) return false; }
-    return (!f.level || s.levels.includes(f.level)) && (!f.country || s.country === f.country) && (!f.fund || s.fund === f.fund) && (!f.tag || (f.tag === "online" ? s.country === "ONLINE" : s[f.tag])) && (!f.mine || !res || res.v !== "no")
-      && (!f.date || (f.date === "open" ? w.state === "open" || w.state === "rolling" : f.date === "soon" ? w.state === "soon" : f.date === "notclosed" ? w.state !== "closed" : (s.cycles || []).some((c) => c.intake === f.date)));
+  const words = plain(f.q).split(" ").filter(Boolean), place = findPlace(f.q, places.map(([c]) => c));
+  const FIT = {
+    level: ({ s }, v) => s.levels.includes(v), country: ({ s }, v) => s.country === v, fund: ({ s }, v) => s.fund === v, tag: ({ s }, v) => !!s[v], mine: ({ res }) => !res || res.v !== "no",
+    date: ({ s, w }, v) => (v === "open" ? w.state === "open" || w.state === "rolling" : v === "soon" ? w.state === "soon" : v === "notclosed" ? w.state !== "closed" : (s.cycles || []).some((c) => c.intake === v)),
+  };
+  const fits = (row, skip) => Object.keys(FIT).every((k) => k === skip || !f[k] || FIT[k](row, f[k]));
+  // How many results each choice would give with the other choices kept. Choices that give none cannot be picked.
+  const Opt = ({ k, v, label }) => { const n = rows.filter((r) => fits(r, k) && FIT[k](r, v)).length; return <option key={v} value={v} disabled={!n && f[k] !== v}>{label} ({num(n, lang)})</option>; };
+  const shown = rows.filter((r) => {
+    if (words.length) { const h = plain(`${r.s.name.en} ${r.s.name.fa} ${r.s.id}`).split(" "); return words.every((x) => h.some((y) => y.startsWith(x))); }
+    return fits(r);
   }).sort((a, b) => (a.res?.v === "no") - (b.res?.v === "no") || O[a.w.state] - O[b.w.state] || a.w.sort.localeCompare(b.w.sort) || (a.res ? V[a.res.v] - V[b.res.v] : 0));
   const count = { yes: 0, check: 0 }; shown.forEach((x) => { if (x.res && x.res.v !== "no") count[x.res.v]++; });
   return <>
     <div className="hero"><h1 tabIndex="-1">{t("h1")}</h1>{me ? <div className="mine"><p>{t("forYou")}: <b>{cname(me.nat, lang)}{lang === "fa" ? "، " : ", "}{t(me.want)}</b> <a href="#/me">{t("change")}</a></p><ul><li><Verdict v="yes" /> <b>{num(count.yes, lang)}</b></li><li><Verdict v="check" /> <b>{num(count.check, lang)}</b></li></ul></div> : <><p>{t("sub1")}</p><a className="btn big" href="#/me">{t("start")}</a></>}</div>
-    <section className="filters" aria-label={t("search")}>
-      <label className="field find"><span>{t("search")}</span><input type="search" value={f.q} onChange={(e) => set("q")(e.target.value)} placeholder={t("searchPh")} /></label>
-      <Select label={t("degree")} value={f.level} onChange={set("level")}><option value="">{t("all")}</option>{["H", "B", "M", "P", "L"].map((l) => <option key={l} value={l}>{t(l)}</option>)}</Select>
-      <Select label={t("country")} value={f.country} onChange={set("country")}><option value="">{t("all")}</option>{places.map(([c, n]) => <option key={c} value={c}>{n}</option>)}</Select>
-      <Select label={t("funding")} value={f.fund} onChange={set("fund")}><option value="">{t("all")}</option>{["full", "partial", "tuition", "varies"].map((l) => <option key={l} value={l}>{t(l)}</option>)}</Select>
-      <Select label={t("intake")} value={f.date} onChange={set("date")}><option value="">{t("all")}</option><option value="open">{t("openNow")}</option><option value="soon">{t("soon")}</option><option value="notclosed">{t("notClosed")}</option>{intakes.map((i) => <option key={i} value={i}>{t("startYear")} {num(i, lang)}</option>)}</Select>
-      <div className="chips">{[["afghan", "afghan"], ["women", "women"], ["online", "online"]].map(([k, l]) => <button key={k} aria-pressed={f.tag === k} onClick={() => set("tag")(f.tag === k ? "" : k)}>{t(l)}</button>)}{me && <button aria-pressed={f.mine} onClick={() => set("mine")(!f.mine)}>{t("onlyMine")}</button>}</div>
-    </section>
+    <div className="finder">
+      <section className="byname"><label className="field"><span>{t("search")}</span><input type="search" value={f.q} onChange={(e) => byName(e.target.value)} placeholder={t("searchPh")} /></label></section>
+      <p className="or"><span>{t("or")}</span></p>
+      <section className="filters" aria-label={t("choices")}><h2>{t("choices")}</h2>
+        <Select label={t("degree")} value={f.level} onChange={set("level")}><option value="">{t("all")}</option>{["H", "B", "M", "P", "L"].map((l) => Opt({ k: "level", v: l, label: t(l) }))}</Select>
+        <Select label={t("country")} value={f.country} onChange={set("country")}><option value="">{t("all")}</option>{places.map(([c, n]) => Opt({ k: "country", v: c, label: n }))}</Select>
+        <Select label={t("funding")} value={f.fund} onChange={set("fund")}><option value="">{t("all")}</option>{["full", "partial", "tuition", "varies"].map((l) => Opt({ k: "fund", v: l, label: t(l) }))}</Select>
+        <Select label={t("intake")} value={f.date} onChange={set("date")}><option value="">{t("all")}</option>{[["open", t("openNow")], ["soon", t("soon")], ["notclosed", t("notClosed")], ...intakes.map((i) => [i, `${t("startYear")} ${num(i, lang)}`])].map(([v, l]) => Opt({ k: "date", v, label: l }))}</Select>
+        <div className="chips">{["afghan", "women"].map((k) => <button key={k} aria-pressed={f.tag === k} disabled={f.tag !== k && !rows.some((r) => fits(r, "tag") && r.s[k])} onClick={() => set("tag")(f.tag === k ? "" : k)}>{t(k)}</button>)}{me && <button aria-pressed={f.mine} disabled={!f.mine && !rows.some((r) => fits(r, "mine") && FIT.mine(r))} onClick={() => set("mine")(!f.mine)}>{t("onlyMine")}</button>}</div>
+      </section>
+    </div>
+    {place && <button className="btn quiet place" onClick={() => setF({ ...start, level: "", country: place })}>{t("seePlace", { c: cname(place, lang), n: rows.filter((r) => r.s.country === place).length })}</button>}
     <p className="count" role="status">{t("shown", { n: shown.length })}</p>
     {shown.length ? <ul className="rows">{shown.map(({ s, w, res }) => <li key={s.id} className={res ? res.v : "plain"}><a href={`#/s/${s.id}`}>
       <DateBox s={s} />
       <div className="body"><h2><Name s={s} /></h2><p className="facts"><span>{cname(s.country, lang)}</span><span>{s.levels.map((l) => t(l)).join(lang === "fa" ? "، " : ", ")}</span><span className={`fund ${s.fund}`}>{t(s.fund)}</span>{w.c && <span>{t("start2")} {num(w.c.intake, lang)}</span>}</p>{res?.why && <p className="why">{res.why}</p>}</div>
       <div className="end">{res && <Verdict v={res.v} />}<span className="see">{t("see")}</span></div>
-    </a></li>)}</ul> : <div className="empty"><h2>{t("none")}</h2><p>{t("noneTip")}</p><button className="btn" onClick={() => setF(F0)}>{t("clear")}</button></div>}
+    </a></li>)}</ul> : <div className="empty"><h2>{t("none")}</h2><p>{t(f.q ? "noName" : "noneTip")}</p><button className="btn" onClick={() => setF(F0)}>{t("clear")}</button></div>}
   </>;
 }
 
