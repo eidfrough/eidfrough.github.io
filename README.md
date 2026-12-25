@@ -16,6 +16,12 @@ Live at https://eidfrough.github.io/scholarai/
 - When a round ends, the app works out the next one from the same dates a year later. It says "Usually opens", "Usually open now" or "Next: about ...", never "Open now", until the real dates are saved. It stops guessing two years after the last saved round.
 - `from: "02"` in a cycle means it usually opens in February. `once: true` on a scholarship means it does not repeat. A cycle with only `intake` means open, closing date not given; it counts as open for 45 days after `checked`.
 
+## Free daily check (GitHub Actions, no AI, no cost)
+- `.github/workflows/scholarai-check.yml` on `main` runs `tools/check.mjs` every day. It reads each official page and saves a new round only when one clear date fits the usual time of year. Such rounds have `auto: true`, and the app tells students to confirm them.
+- Unclear dates go into a GitHub issue labelled `scholarai`, which GitHub emails to the owner. Once a month it also lists the pages it cannot read.
+- `.github/workflows/scholarai-save-date.yml` is a form for saving a date by hand: Actions, "ScholarAI save a date", "Run workflow".
+- `tools/pages.json` gives a better page to read when the main link does not show dates.
+
 ## Checking the list
 - `node tools/due.mjs` lists what to check now, most urgent first.
 - `node tools/validate.mjs old.json new.json` refuses unsafe changes (wrong dates, removed or new entries, changed visa warnings, links to another site). Run it before every commit of the list.
