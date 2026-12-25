@@ -60,8 +60,11 @@ function DateBox({ s }) {
   return <div className={`date ${w.state}${w.state === "open" && w.left <= 14 ? " near" : ""}`}><span>{t(w.state === "soon" ? "opens" : w.state === "closed" ? "closed" : "closes")}</span><strong>{b.day}</strong><span>{b.mon}</span><small>{b.sub}</small>{w.state === "open" && <em>{w.left ? t("daysLeft", { n: w.left }) : t("today")}</em>}{w.next && <em className="exp">{t("nextAbout", { m: monthOf(w.next.opens || w.next.closes, lang).split(" (")[0] })}</em>}</div>;
 }
 
+// Phones get a lighter page: the choices first, and a slim name search beside the number of results.
+const PHONE = "(max-width:760px)";
+function usePhone() { const [on, set] = useState(() => matchMedia(PHONE).matches); useEffect(() => { const m = matchMedia(PHONE), f = () => set(m.matches); m.addEventListener("change", f); return () => m.removeEventListener("change", f); }, []); return on; }
 function List() {
-  const { t, lang, data, me, f, setF, list } = use(); const start = { ...F0, level: me?.want || "" };
+  const phone = usePhone(), { t, lang, data, me, f, setF, list } = use(); const start = { ...F0, level: me?.want || "" };
   // Name search and the choices are two separate ways to look. Using one clears the other, so they can never disagree.
   const set = (k) => (v) => setF((x) => ({ ...x, q: "", tab: x.tab === "list" ? "" : x.tab, [k]: v })); const byName = (v) => setF(v.trim() ? { ...F0, q: v } : { ...start, q: v });
   const rows = useMemo(() => data.scholarships.map((s) => ({ s, w: when(s), res: check(s, me, data, t, lang) })), [data, me, lang]);
@@ -86,9 +89,9 @@ function List() {
   return <>
     <PageHead title={t("h1")} />{me && <p className="mine">{t("forYou")}: <b>{cname(me.nat, lang)}{lang === "fa" ? "، " : ", "}{t(me.want)}</b> <a href="#/me">{t("change")}</a></p>}
     <div className="finder">
-      <section className="byname"><label className="field"><span>{t("search")}</span><input type="search" value={f.q} onChange={(e) => byName(e.target.value)} placeholder={t("searchPh")} /></label></section>
-      <p className="or"><span>{t("or")}</span></p>
-      <section className="filters" aria-label={t("choices")}><h2>{t("choices")}</h2>
+      {!phone && <><section className="byname"><label className="field"><span>{t("search")}</span><input type="search" value={f.q} onChange={(e) => byName(e.target.value)} placeholder={t("searchPh")} /></label></section>
+      <p className="or"><span>{t("or")}</span></p></>}
+      <section className="filters" aria-label={t("choices")}><h2>{t(phone ? "choicesPhone" : "choices")}</h2>
         <Select label={t("degree")} value={f.level} onChange={set("level")}><option value="">{t("all")}</option>{["H", "B", "M", "P", "L"].map((l) => Opt({ k: "level", v: l, label: t(l) }))}</Select>
         <Select label={t("country")} value={f.country} onChange={set("country")}><option value="">{t("all")}</option>{places.map(([c, n]) => Opt({ k: "country", v: c, label: n }))}</Select>
         <Select label={t("funding")} value={f.fund} onChange={set("fund")}><option value="">{t("all")}</option>{["full", "partial", "tuition", "varies"].map((l) => Opt({ k: "fund", v: l, label: t(l) }))}</Select>
@@ -96,9 +99,10 @@ function List() {
         <div className="chips">{["afghan", "women"].map((k) => <button key={k} aria-pressed={f.tag === k} disabled={f.tag !== k && !rows.some((r) => fits(r, "tag") && r.s[k])} onClick={() => set("tag")(f.tag === k ? "" : k)}>{t(k)}</button>)}</div>
       </section>
     </div>
+    {phone && <div className="bar">{tabs.length > 1 ? null : <p className="count" role="status">{t("shown", { n: shown.length })}</p>}<label className="slim"><Search size={18} aria-hidden="true" /><input type="search" value={f.q} onChange={(e) => byName(e.target.value)} placeholder={t("searchSlim")} aria-label={t("search")} enterKeyHint="search" /></label></div>}
     {place && <button className="btn quiet place" onClick={() => setF({ ...start, level: "", country: place })}>{t("seePlace", { c: cname(place, lang), n: rows.filter((r) => r.s.country === place).length })}</button>}
     {tabs.length > 1 && <div className="tabsr" role="group" aria-label={t("result")}>{tabs.map(([k, l]) => { const I = ICON[k]; return <button key={k} className={k} aria-pressed={f.tab === k} onClick={() => setF((x) => ({ ...x, tab: k }))}>{I ? <I size={20} strokeWidth={3} aria-hidden="true" /> : k === "list" ? <Bookmark size={20} aria-hidden="true" /> : null}{t(l)} <b>{num(n[k], lang)}</b></button>; })}</div>}
-    <p className={tabs.length > 1 ? "sr" : "count"} role="status">{t("shown", { n: shown.length })}</p>
+    {(!phone || tabs.length > 1) && <p className={tabs.length > 1 ? "sr" : "count"} role="status">{t("shown", { n: shown.length })}</p>}
     {shown.length ? <ul className="rows">{shown.map(({ s, w, res }) => <li key={s.id} className={res ? res.v : "plain"}><a href={`#/s/${s.id}`}>
       <DateBox s={s} />
       <div className="body"><h2><Name s={s} /></h2><p className="facts"><span>{cname(s.country, lang)}</span><span>{s.levels.map((l) => t(l)).join(lang === "fa" ? "، " : ", ")}</span><span className={`fund ${s.fund}`}>{t(s.fund)}</span>{w.c && <span>{t("start2")} {num(w.c.intake, lang)}</span>}</p>{res?.why && <p className="why">{res.why}</p>}</div>
