@@ -1,0 +1,3629 @@
+{
+ "updated": "2026-12-25",
+ "visa": {
+  "GB": {
+   "nat": [
+    "AF"
+   ],
+   "level": "stop",
+   "text": {
+    "en": "The UK is not giving new student visas to Afghans who live outside the UK. Check gov.uk before you spend time or money.",
+    "fa": "بریتانیا فعلاً به افغان‌های بیرون از بریتانیا ویزای نو تحصیلی نمی‌دهد. پیش از مصرف وقت و پول gov.uk را ببینید."
+   }
+  },
+  "US": {
+   "nat": [
+    "AF"
+   ],
+   "level": "stop",
+   "text": {
+    "en": "The US has stopped new visas for Afghan passports. Check travel.state.gov first.",
+    "fa": "امریکا ویزای نو برای پاسپورت افغانی را متوقف کرده است. اول travel.state.gov را ببینید."
+   }
+  },
+  "HK": {
+   "nat": [
+    "AF"
+   ],
+   "level": "stop",
+   "text": {
+    "en": "Hong Kong usually does not give student visas to Afghan passports.",
+    "fa": "هانگ کانگ معمولاً به پاسپورت افغانی ویزای تحصیلی نمی‌دهد."
+   }
+  }
+ },
+ "scholarships": [
+  {
+   "id": "france-afghan",
+   "name": {
+    "en": "France Excellence Scholarships for Afghan Students",
+    "fa": "بورسیه فرانسه برای محصلان افغان"
+   },
+   "country": "FR",
+   "levels": [
+    "B",
+    "M",
+    "P"
+   ],
+   "fund": "full",
+   "src": "official",
+   "nat": {
+    "only": [
+     "AF"
+    ]
+   },
+   "afghan": true,
+   "live": [
+    "AF",
+    "IN",
+    "IR",
+    "KZ",
+    "KG",
+    "PK",
+    "TJ",
+    "TR",
+    "UZ"
+   ],
+   "covers": [
+    "tuition",
+    "living",
+    "health",
+    "travel"
+   ],
+   "cycles": [
+    {
+     "intake": "2027/28",
+     "closes": "2027-05-31"
+    }
+   ],
+   "apply": "admission",
+   "docs": [
+    "form",
+    "admission",
+    "certificates",
+    "transcripts",
+    "passport",
+    "cv"
+   ],
+   "url": "https://www.inde.campusfrance.org/france-excellence-scholarships-2027-for-afghan-students",
+   "note": {
+    "en": "Get admission to a French public university first. Afghan women have priority. For courses in French you need DELF B2.",
+    "fa": "اول باید پذیرش یک پوهنتون دولتی فرانسه را بگیرید. زنان افغان اولویت دارند. برای درس به زبان فرانسوی DELF B2 لازم است."
+   },
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "uopeople-afghan-women",
+   "name": {
+    "en": "University of the People: Afghan Women's Scholarship Fund",
+    "fa": "پوهنتون مردم: بورسیه زنان افغان"
+   },
+   "country": "ONLINE",
+   "levels": [
+    "B"
+   ],
+   "fund": "tuition",
+   "src": "official",
+   "nat": {
+    "only": [
+     "AF"
+    ]
+   },
+   "afghan": true,
+   "women": true,
+   "live": [
+    "AF"
+   ],
+   "covers": [
+    "tuition"
+   ],
+   "state": "rolling",
+   "apply": "online",
+   "url": "https://www.uopeople.edu/tuition-free/scholarships/afghan-womens-scholarship-fund/",
+   "note": {
+    "en": "A free bachelor's degree from home. Apply to the university, then ask admissions about the fund.",
+    "fa": "لیسانس رایگان از خانه. اول به پوهنتون درخواست بدهید، بعد از بخش پذیرش درباره این بورسیه بپرسید."
+   },
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "osce-academy",
+   "name": {
+    "en": "OSCE Academy in Bishkek: Master's Programmes",
+    "fa": "اکادمی OSCE در بیشکک: ماستری"
+   },
+   "country": "KG",
+   "levels": [
+    "M"
+   ],
+   "fund": "full",
+   "src": "reported",
+   "nat": {
+    "ask": true
+   },
+   "natOk": [
+    "AF"
+   ],
+   "covers": [
+    "tuition",
+    "living",
+    "health"
+   ],
+   "cycles": [
+    {
+     "intake": "2027/28",
+     "closes": "2027-01-31"
+    }
+   ],
+   "apply": "online",
+   "url": "https://osce-academy.net/admission-2/",
+   "note": {
+    "en": "Afghan citizens can apply. Shortlisted applicants take an English test and a written test at their own cost.",
+    "fa": "اتباع افغانستان می‌توانند درخواست بدهند. نامزدان انتخاب‌شده امتحان انگلیسی و تحریری را به مصرف خود می‌دهند."
+   },
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "iccr-online-afghan",
+   "name": {
+    "en": "India e-Scholarships for Afghans (e-VidyaBharati)",
+    "fa": "بورسیه آنلاین هند برای افغان‌ها"
+   },
+   "country": "ONLINE",
+   "levels": [
+    "B",
+    "M"
+   ],
+   "fund": "tuition",
+   "src": "official",
+   "nat": {
+    "only": [
+     "AF"
+    ]
+   },
+   "afghan": true,
+   "age": {
+    "B": [
+     18,
+     35
+    ],
+    "M": [
+     18,
+     35
+    ]
+   },
+   "covers": [
+    "tuition"
+   ],
+   "cycles": [
+    {
+     "intake": "2026/27",
+     "opens": "2026-07-15",
+     "closes": "2026-07-27"
+    }
+   ],
+   "apply": "online",
+   "url": "https://iccr.gov.in/scholarships-afghan-nationals",
+   "note": {
+    "en": "1,000 online places at Indian universities. No living money is paid.",
+    "fa": "۱۰۰۰ جای آنلاین در پوهنتون‌های هند. مصرف زندگی پرداخت نمی‌شود."
+   },
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "comstech-women",
+   "name": {
+    "en": "COMSTECH Empower Her Fellowship",
+    "fa": "فلوشیپ COMSTECH برای زنان افغان"
+   },
+   "country": "PK",
+   "levels": [
+    "M",
+    "P"
+   ],
+   "fund": "partial",
+   "src": "reported",
+   "nat": {
+    "only": [
+     "AF"
+    ]
+   },
+   "afghan": true,
+   "women": true,
+   "state": "rolling",
+   "apply": "online",
+   "url": "https://comstech.org/empower-her-postgraduate-fellowship-for-afghan-women/",
+   "note": {
+    "en": "Supervision and research support. Only some fellows get housing and living costs. Check the Pakistan visa first.",
+    "fa": "رهنمایی و حمایت تحقیق. فقط بعضی‌ها مصرف خانه و زندگی می‌گیرند. اول وضعیت ویزای پاکستان را ببینید."
+   },
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "auaf-online",
+   "name": {
+    "en": "American University of Afghanistan: Online Bachelor's",
+    "fa": "پوهنتون امریکایی افغانستان: لیسانس آنلاین"
+   },
+   "country": "ONLINE",
+   "levels": [
+    "B"
+   ],
+   "fund": "varies",
+   "src": "reported",
+   "nat": {
+    "ask": true
+   },
+   "natOk": [
+    "AF"
+   ],
+   "state": "unknown",
+   "apply": "online",
+   "url": "https://www.auaf.edu.af/admissions",
+   "note": {
+    "en": "Every applicant is considered for a full or partial scholarship. It is not guaranteed.",
+    "fa": "هر درخواست‌دهنده برای بورسیه کامل یا قسمی بررسی می‌شود، اما تضمین نیست."
+   },
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "daad-hilde-domin",
+   "name": {
+    "en": "DAAD Hilde Domin Programme",
+    "fa": "برنامه هیلده دومین (DAAD)"
+   },
+   "country": "DE",
+   "levels": [
+    "M",
+    "P"
+   ],
+   "fund": "varies",
+   "src": "reported",
+   "nat": "all",
+   "cycles": [
+    {
+     "intake": "2027/28",
+     "closes": "2027-03-15"
+    }
+   ],
+   "apply": "nomination",
+   "url": "https://www.daad.de/en/studying-in-germany/scholarships/daad-funding-programmes/hilde-domin-programme/",
+   "note": {
+    "en": "For students at risk who live outside Germany and the EU. A German institution must nominate you; you cannot apply alone.",
+    "fa": "برای محصلان در معرض خطر که بیرون از آلمان و اتحادیه اروپا هستند. یک نهاد آلمانی باید شما را معرفی کند."
+   },
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "daad-effal",
+   "name": {
+    "en": "Empower Future Female Afghan Leaders (EFFAL)",
+    "fa": "برنامه رهبران زن آینده افغان (EFFAL)"
+   },
+   "country": "MULTI",
+   "levels": [
+    "B",
+    "M"
+   ],
+   "fund": "full",
+   "src": "reported",
+   "nat": {
+    "only": [
+     "AF"
+    ]
+   },
+   "afghan": true,
+   "women": true,
+   "live": [
+    "BD",
+    "KG",
+    "PK"
+   ],
+   "state": "varies",
+   "apply": "admission",
+   "url": "https://www.bmz.de/en/issues/higher-education-and-science/empower-future-female-afghan-leaders-200476",
+   "note": {
+    "en": "For Afghan women living in Bangladesh, Kyrgyzstan or Pakistan. It runs until 2027 and places are limited.",
+    "fa": "برای زنان افغان ساکن بنگلادیش، قرغزستان یا پاکستان. تا سال ۲۰۲۷ ادامه دارد و جاها محدود است."
+   },
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "allama-iqbal",
+   "name": {
+    "en": "Allama Iqbal Scholarships for Afghan Students",
+    "fa": "بورسیه علامه اقبال برای محصلان افغان"
+   },
+   "country": "PK",
+   "levels": [
+    "B",
+    "M",
+    "P"
+   ],
+   "fund": "full",
+   "src": "official",
+   "nat": {
+    "only": [
+     "AF"
+    ]
+   },
+   "afghan": true,
+   "age": {
+    "B": [
+     17,
+     23
+    ],
+    "M": [
+     0,
+     35
+    ],
+    "P": [
+     0,
+     35
+    ]
+   },
+   "grade": {
+    "B": {
+     "pct": 60
+    },
+    "M": {
+     "gpa": 2.5
+    }
+   },
+   "state": "unknown",
+   "apply": "online",
+   "url": "https://www.hec.gov.pk/english/scholarshipsgrants/amisp/Pages/Eligibility-Criteria.aspx",
+   "note": {
+    "en": "No new call has been found since September 2025. Medical and engineering need 65%.",
+    "fa": "از سپتمبر ۲۰۲۵ به بعد اعلان نو پیدا نشد. برای طب و انجنیری ۶۵ فیصد لازم است."
+   },
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "geneva-afghan-women",
+   "name": {
+    "en": "Lazzati Niada Scholarship for Afghan Women",
+    "fa": "بورسیه لاتزاتی نیادا برای زنان افغان"
+   },
+   "country": "CH",
+   "levels": [
+    "M"
+   ],
+   "fund": "partial",
+   "src": "reported",
+   "nat": {
+    "only": [
+     "AF"
+    ]
+   },
+   "afghan": true,
+   "women": true,
+   "covers": [
+    "living"
+   ],
+   "cycles": [
+    {
+     "intake": "2027/28",
+     "closes": "2026-10-26"
+    }
+   ],
+   "apply": "online",
+   "url": "https://www.graduateinstitute.ch/",
+   "note": {
+    "en": "25,000 Swiss francs a year for a two-year master's in Geneva.",
+    "fa": "سالانه ۲۵ هزار فرانک سویس برای ماستری دوساله در ژنیو."
+   },
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "oxford-afghan-women",
+   "name": {
+    "en": "Oxford Scholarship for Afghan Women",
+    "fa": "بورسیه آکسفورد برای زنان افغان"
+   },
+   "country": "GB",
+   "levels": [
+    "M"
+   ],
+   "fund": "full",
+   "src": "reported",
+   "nat": {
+    "ask": true
+   },
+   "women": true,
+   "afghan": true,
+   "natOk": [
+    "AF"
+   ],
+   "covers": [
+    "tuition",
+    "living"
+   ],
+   "state": "varies",
+   "apply": "admission",
+   "url": "https://www.ox.ac.uk/news/2026-10-12-new-scholarship-to-support-afghan-women-to-study-at-oxford",
+   "note": {
+    "en": "One award a year for women of Afghan descent. You need an offer from Oxford.",
+    "fa": "هر سال یک جای برای زنان افغان‌تبار. پذیرش آکسفورد لازم است."
+   },
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "uwc-afghanistan",
+   "name": {
+    "en": "United World Colleges (UWC) Afghanistan",
+    "fa": "مکاتب جهانی متحد (UWC) افغانستان"
+   },
+   "country": "MULTI",
+   "levels": [
+    "H"
+   ],
+   "fund": "varies",
+   "src": "reported",
+   "nat": {
+    "only": [
+     "AF"
+    ]
+   },
+   "afghan": true,
+   "live": [
+    "AF",
+    "PK",
+    "IR",
+    "IN",
+    "TJ",
+    "UZ",
+    "TM"
+   ],
+   "age": {
+    "H": [
+     15,
+     17
+    ]
+   },
+   "cycles": [
+    {
+     "intake": "2027/28",
+     "opens": "2026-09-15",
+     "closes": "2026-10-31"
+    }
+   ],
+   "apply": "online",
+   "url": "https://af.uwc.org/how-to-apply/",
+   "note": {
+    "en": "The last two years of school abroad. Full or partial funding depends on family need.",
+    "fa": "دو سال آخر مکتب در خارج. حمایت کامل یا قسمی نظر به وضعیت مالی فامیل است."
+   },
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "dafi-refugees",
+   "name": {
+    "en": "UNHCR DAFI Scholarships for Refugees",
+    "fa": "بورسیه DAFI برای پناهندگان (UNHCR)"
+   },
+   "country": "MULTI",
+   "levels": [
+    "B"
+   ],
+   "fund": "full",
+   "src": "reported",
+   "nat": "all",
+   "refugee": true,
+   "covers": [
+    "tuition",
+    "living"
+   ],
+   "state": "varies",
+   "apply": "online",
+   "url": "https://www.unhcr.org/pk/dafi-scholarships",
+   "note": {
+    "en": "For recognised refugees, in the country where they live. Each country opens at a different time.",
+    "fa": "برای پناهندگان رسمی، در همان کشوری که زندگی می‌کنند. هر کشور زمان جدا دارد."
+   },
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "aga-khan",
+   "name": {
+    "en": "Aga Khan Foundation International Scholarship",
+    "fa": "بورسیه بین‌المللی بنیاد آغاخان"
+   },
+   "country": "ANY",
+   "levels": [
+    "M",
+    "P"
+   ],
+   "fund": "partial",
+   "src": "official",
+   "nat": {
+    "only": [
+     "AF",
+     "AU",
+     "BD",
+     "EG",
+     "IN",
+     "KE",
+     "KG",
+     "MG",
+     "MZ",
+     "NZ",
+     "PK",
+     "SY",
+     "TJ",
+     "TZ",
+     "UG"
+    ],
+    "othersAsk": true
+   },
+   "state": "unknown",
+   "covers": [
+    "tuition",
+    "living"
+   ],
+   "apply": "online",
+   "url": "https://the.akdn/en/what-we-do/developing-human-capacity/education/international-scholarships",
+   "note": {
+    "en": "Half is a gift and half is a loan you must pay back. The next round is expected in early 2027.",
+    "fa": "نصف آن بخشش و نصف دیگر قرضه است که باید پس بدهید. دور بعدی در آغاز ۲۰۲۷ انتظار می‌رود."
+   },
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "turkiye-burslari",
+   "name": {
+    "en": "Türkiye Scholarships",
+    "fa": "بورسیه ترکیه"
+   },
+   "country": "TR",
+   "levels": [
+    "B",
+    "M",
+    "P"
+   ],
+   "fund": "full",
+   "src": "official",
+   "nat": {
+    "not": [
+     "TR"
+    ]
+   },
+   "age": {
+    "B": [
+     0,
+     20
+    ],
+    "M": [
+     0,
+     29
+    ],
+    "P": [
+     0,
+     34
+    ]
+   },
+   "grade": {
+    "B": {
+     "pct": 70
+    },
+    "M": {
+     "pct": 75
+    },
+    "P": {
+     "pct": 75
+    }
+   },
+   "covers": [
+    "tuition",
+    "living",
+    "housing",
+    "health",
+    "travel"
+   ],
+   "state": "unknown",
+   "apply": "online",
+   "docs": [
+    "passport",
+    "photo",
+    "transcripts",
+    "certificates"
+   ],
+   "url": "https://turkiyeburslari.gov.tr/",
+   "note": {
+    "en": "Usually open from about 10 January to 20 February. Medicine needs 90%. A Turkish language year is included.",
+    "fa": "معمولاً از حدود ۱۰ جنوری تا ۲۰ فبروری باز است. برای طب ۹۰ فیصد لازم است. یک سال زبان ترکی شامل است."
+   },
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "gks-graduate",
+   "name": {
+    "en": "Global Korea Scholarship: Graduate",
+    "fa": "بورسیه کوریا: ماستری و دوکتورا"
+   },
+   "country": "KR",
+   "levels": [
+    "M",
+    "P"
+   ],
+   "fund": "full",
+   "src": "official",
+   "nat": {
+    "not": [
+     "KR"
+    ]
+   },
+   "age": {
+    "M": [
+     0,
+     39
+    ],
+    "P": [
+     0,
+     39
+    ]
+   },
+   "grade": {
+    "M": {
+     "pct": 80
+    },
+    "P": {
+     "pct": 80
+    }
+   },
+   "covers": [
+    "tuition",
+    "living",
+    "travel"
+   ],
+   "cycles": [
+    {
+     "intake": "2026/27",
+     "opens": "2026-02-12",
+     "closes": "2026-02-25"
+    }
+   ],
+   "apply": "embassy",
+   "docs": [
+    "form",
+    "statement",
+    "studyplan",
+    "references",
+    "medical",
+    "passport",
+    "transcripts",
+    "certificates"
+   ],
+   "url": "https://www.studyinkorea.go.kr/ko/plan/scholarship.do",
+   "note": {
+    "en": "Your country needs a place in that year's quota. One year of Korean language comes first.",
+    "fa": "کشور شما باید در سهمیه همان سال باشد. اول یک سال زبان کوریایی است."
+   },
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "gks-undergraduate",
+   "name": {
+    "en": "Global Korea Scholarship: Bachelor's",
+    "fa": "بورسیه کوریا: لیسانس"
+   },
+   "country": "KR",
+   "levels": [
+    "B"
+   ],
+   "fund": "full",
+   "src": "official",
+   "nat": {
+    "not": [
+     "KR"
+    ]
+   },
+   "age": {
+    "B": [
+     0,
+     24
+    ]
+   },
+   "grade": {
+    "B": {
+     "pct": 80
+    }
+   },
+   "noHigher": true,
+   "state": "unknown",
+   "apply": "embassy",
+   "docs": [
+    "form",
+    "statement",
+    "studyplan",
+    "references",
+    "passport",
+    "transcripts",
+    "certificates"
+   ],
+   "url": "https://www.studyinkorea.go.kr/ko/plan/scholarship.do",
+   "note": {
+    "en": "You cannot apply if you already have a bachelor's degree.",
+    "fa": "اگر لیسانس دارید نمی‌توانید درخواست بدهید."
+   },
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "mext-research",
+   "name": {
+    "en": "Japan MEXT Scholarship: Research Students",
+    "fa": "بورسیه جاپان MEXT: ماستری و دوکتورا"
+   },
+   "country": "JP",
+   "levels": [
+    "M",
+    "P"
+   ],
+   "fund": "full",
+   "src": "official",
+   "nat": {
+    "not": [
+     "JP"
+    ]
+   },
+   "natOk": [
+    "AF"
+   ],
+   "born": {
+    "from": 1992
+   },
+   "covers": [
+    "tuition",
+    "living",
+    "travel"
+   ],
+   "cycles": [
+    {
+     "intake": "2027/28",
+     "closes": "2026-05-25",
+     "afghanistan": true
+    }
+   ],
+   "apply": "embassy",
+   "docs": [
+    "form",
+    "studyplan",
+    "transcripts",
+    "certificates",
+    "references",
+    "medical",
+    "photo"
+   ],
+   "url": "https://www.studyinjapan.go.jp/en/_mt/2026/04/01-2027_Research_Guidelines_E.pdf",
+   "note": {
+    "en": "The date shown is for Afghanistan. Other embassies set their own. Study must follow your earlier subject.",
+    "fa": "تاریخ نشان‌داده‌شده برای افغانستان است. رشته باید با رشته قبلی شما مرتبط باشد."
+   },
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "china-csc",
+   "name": {
+    "en": "Chinese Government Scholarship (Bilateral)",
+    "fa": "بورسیه دولت چین"
+   },
+   "country": "CN",
+   "levels": [
+    "B",
+    "M",
+    "P"
+   ],
+   "fund": "varies",
+   "src": "official",
+   "nat": {
+    "not": [
+     "CN"
+    ]
+   },
+   "age": {
+    "B": [
+     0,
+     24
+    ],
+    "M": [
+     0,
+     34
+    ]
+   },
+   "state": "varies",
+   "apply": "embassy",
+   "docs": [
+    "form",
+    "passport",
+    "transcripts",
+    "certificates",
+    "english"
+   ],
+   "url": "https://www.campuschina.org/content/details3_74775.html",
+   "note": {
+    "en": "Full or partial. For courses in Chinese you need HSK 3 (bachelor's) or HSK 4 (master's and PhD). For English courses, IELTS or TOEFL.",
+    "fa": "کامل یا قسمی. برای درس به زبان چینایی HSK 3 (لیسانس) یا HSK 4 (ماستری و دوکتورا) لازم است. برای انگلیسی IELTS یا TOEFL."
+   },
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "mis-malaysia",
+   "name": {
+    "en": "Malaysia International Scholarship (MIS)",
+    "fa": "بورسیه بین‌المللی مالیزیا"
+   },
+   "country": "MY",
+   "levels": [
+    "M",
+    "P"
+   ],
+   "fund": "full",
+   "src": "official",
+   "nat": {
+    "only": [
+     "AG",
+     "AU",
+     "BS",
+     "BD",
+     "BB",
+     "BZ",
+     "BW",
+     "BN",
+     "CM",
+     "CA",
+     "CY",
+     "DM",
+     "SZ",
+     "FJ",
+     "GA",
+     "GM",
+     "GH",
+     "GD",
+     "GY",
+     "IN",
+     "JM",
+     "KE",
+     "KI",
+     "LS",
+     "MW",
+     "MV",
+     "MT",
+     "MU",
+     "MZ",
+     "NA",
+     "NR",
+     "NZ",
+     "NG",
+     "PK",
+     "PG",
+     "RW",
+     "KN",
+     "LC",
+     "VC",
+     "WS",
+     "SC",
+     "SL",
+     "SG",
+     "SB",
+     "ZA",
+     "LK",
+     "TZ",
+     "TG",
+     "TO",
+     "TT",
+     "TV",
+     "UG",
+     "GB",
+     "VU",
+     "ZM",
+     "KH",
+     "ID",
+     "LA",
+     "MM",
+     "PH",
+     "TH",
+     "VN",
+     "AF",
+     "AL",
+     "DZ",
+     "AZ",
+     "BH",
+     "BR",
+     "CL",
+     "CN",
+     "EG",
+     "GE",
+     "HK",
+     "HU",
+     "IR",
+     "IQ",
+     "JP",
+     "JO",
+     "KZ",
+     "XK",
+     "KW",
+     "KG",
+     "LY",
+     "MA",
+     "PS",
+     "QA",
+     "RU",
+     "SA",
+     "SN",
+     "RS",
+     "KR",
+     "SD",
+     "SY",
+     "TJ",
+     "TL",
+     "TN",
+     "TR",
+     "TM",
+     "AE",
+     "UZ",
+     "YE"
+    ]
+   },
+   "age": {
+    "M": [
+     0,
+     40
+    ],
+    "P": [
+     0,
+     45
+    ]
+   },
+   "grade": {
+    "M": {
+     "gpa": 3
+    },
+    "P": {
+     "gpa": 3
+    }
+   },
+   "ielts": 6,
+   "state": "unknown",
+   "apply": "online",
+   "docs": [
+    "passport",
+    "transcripts",
+    "english",
+    "references",
+    "cv",
+    "studyplan"
+   ],
+   "url": "https://biasiswa.mohe.gov.my/INTER/index.php",
+   "note": {
+    "en": "Rules are from 2026. An earlier degree taught in English can replace the English test.",
+    "fa": "شرایط مربوط سال ۲۰۲۶ است. اگر تحصیل قبلی شما به انگلیسی بوده، امتحان انگلیسی لازم نیست."
+   },
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "knb-indonesia",
+   "name": {
+    "en": "Indonesia KNB Scholarship",
+    "fa": "بورسیه اندونیزیا KNB"
+   },
+   "country": "ID",
+   "levels": [
+    "B",
+    "M",
+    "P"
+   ],
+   "fund": "full",
+   "src": "official",
+   "nat": {
+    "ask": true
+   },
+   "age": {
+    "B": [
+     0,
+     21
+    ]
+   },
+   "grade": {
+    "B": {
+     "gpa": 2.75
+    },
+    "M": {
+     "gpa": 3
+    },
+    "P": {
+     "gpa": 3
+    }
+   },
+   "noHigher": true,
+   "state": "unknown",
+   "apply": "online",
+   "docs": [
+    "cv",
+    "certificates",
+    "transcripts",
+    "english"
+   ],
+   "url": "https://knb.kemdiktisaintek.go.id/",
+   "note": {
+    "en": "For developing countries. Check that your country is invited this year.",
+    "fa": "برای کشورهای رو به انکشاف. ببینید که کشور شما امسال دعوت شده یا نه."
+   },
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "brunei",
+   "name": {
+    "en": "Brunei Government Scholarship",
+    "fa": "بورسیه دولت برونی"
+   },
+   "country": "BN",
+   "levels": [
+    "B",
+    "M"
+   ],
+   "fund": "full",
+   "src": "official",
+   "nat": {
+    "ask": true
+   },
+   "age": {
+    "B": [
+     0,
+     25
+    ],
+    "M": [
+     0,
+     35
+    ]
+   },
+   "covers": [
+    "tuition",
+    "living",
+    "housing",
+    "health",
+    "travel"
+   ],
+   "cycles": [
+    {
+     "intake": "2027/28",
+     "closes": "2027-02-15"
+    }
+   ],
+   "apply": "online",
+   "url": "https://www.mfa.gov.bn/scholarships/government",
+   "note": {
+    "en": "Check the list of invited countries on the official page.",
+    "fa": "لیست کشورهای دعوت‌شده را در صفحه رسمی ببینید."
+   },
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "taiwan-icdf",
+   "name": {
+    "en": "TaiwanICDF Scholarship",
+    "fa": "بورسیه تایوان ICDF"
+   },
+   "country": "TW",
+   "levels": [
+    "B",
+    "M",
+    "P"
+   ],
+   "fund": "full",
+   "src": "official",
+   "nat": {
+    "only": [
+     "IN",
+     "ID",
+     "LA",
+     "MY",
+     "MH",
+     "MM",
+     "PW",
+     "PH",
+     "LK",
+     "TH",
+     "TL",
+     "TV",
+     "VN",
+     "FJ",
+     "JO",
+     "MN",
+     "RU",
+     "TR"
+    ],
+    "othersAsk": true
+   },
+   "age": "none",
+   "cycles": [
+    {
+     "intake": "2027/28",
+     "opens": "2026-12-01",
+     "closes": "2027-03-15"
+    }
+   ],
+   "apply": "online",
+   "url": "https://www.icdf.org.tw/",
+   "note": {
+    "en": "Bachelor's places are only for countries with diplomatic ties to Taiwan.",
+    "fa": "لیسانس تنها برای کشورهایی است که با تایوان روابط دیپلوماتیک دارند."
+   },
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "taiwan-huayu",
+   "name": {
+    "en": "Taiwan Huayu Scholarship (Chinese Language)",
+    "fa": "بورسیه زبان چینایی تایوان"
+   },
+   "country": "TW",
+   "levels": [
+    "L"
+   ],
+   "fund": "partial",
+   "src": "official",
+   "nat": {
+    "not": [
+     "CN",
+     "HK",
+     "MO"
+    ]
+   },
+   "age": {
+    "L": [
+     18,
+     99
+    ]
+   },
+   "covers": [
+    "living"
+   ],
+   "state": "varies",
+   "apply": "embassy",
+   "url": "https://taiwanscholarship.moe.gov.tw/",
+   "note": {
+    "en": "Money for a Chinese language course, not a degree.",
+    "fa": "کمک برای کورس زبان چینایی است، نه برای سند تحصیلی."
+   },
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "ncku-taiwan",
+   "name": {
+    "en": "National Cheng Kung University Scholarships",
+    "fa": "بورسیه پوهنتون چنگ کونگ تایوان"
+   },
+   "country": "TW",
+   "levels": [
+    "B",
+    "M",
+    "P"
+   ],
+   "fund": "varies",
+   "src": "reported",
+   "nat": {
+    "not": [
+     "TW"
+    ]
+   },
+   "state": "unknown",
+   "apply": "online",
+   "url": "https://oia.ncku.edu.tw/p/403-1032-3416.php?Lang=en",
+   "note": {
+    "en": "Full and partial awards. The autumn 2027 deadline is expected in mid-March.",
+    "fa": "کامل و قسمی. مهلت خزان ۲۰۲۷ در نیمه مارچ انتظار می‌رود."
+   },
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "hong-kong-phd",
+   "name": {
+    "en": "Hong Kong PhD Fellowship",
+    "fa": "فلوشیپ دوکتورای هانگ کانگ"
+   },
+   "country": "HK",
+   "levels": [
+    "P"
+   ],
+   "fund": "full",
+   "src": "official",
+   "nat": "all",
+   "covers": [
+    "living",
+    "travel"
+   ],
+   "cycles": [
+    {
+     "intake": "2027/28",
+     "opens": "2026-09-01",
+     "closes": "2026-12-01"
+    }
+   ],
+   "apply": "online",
+   "url": "https://www.ugc.edu.hk/eng/rgc/funding_opport/hkpfs/",
+   "note": {
+    "en": "About 44,150 US dollars a year for three years.",
+    "fa": "سالانه حدود ۴۴٬۱۵۰ دالر برای سه سال."
+   },
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "iccr-india",
+   "name": {
+    "en": "India ICCR Scholarships",
+    "fa": "بورسیه ICCR هند"
+   },
+   "country": "IN",
+   "levels": [
+    "B",
+    "M",
+    "P"
+   ],
+   "fund": "full",
+   "src": "official",
+   "nat": {
+    "ask": true
+   },
+   "age": {
+    "B": [
+     18,
+     35
+    ],
+    "M": [
+     18,
+     35
+    ],
+    "P": [
+     18,
+     40
+    ]
+   },
+   "state": "unknown",
+   "apply": "embassy",
+   "docs": [
+    "passport",
+    "transcripts",
+    "certificates",
+    "english"
+   ],
+   "url": "https://a2ascholarships.iccr.gov.in/",
+   "note": {
+    "en": "Rules are from 2026/27. Afghans outside India should look at the online scholarship first.",
+    "fa": "شرایط مربوط ۲۰۲۶/۲۷ است. افغان‌های بیرون از هند اول بورسیه آنلاین را ببینند."
+   },
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "thai-ait",
+   "name": {
+    "en": "Royal Thai Government Scholarships at AIT",
+    "fa": "بورسیه دولت تایلند در AIT"
+   },
+   "country": "TH",
+   "levels": [
+    "M",
+    "P"
+   ],
+   "fund": "varies",
+   "src": "official",
+   "nat": {
+    "ask": true
+   },
+   "grade": {
+    "M": {
+     "gpa": 3.5
+    },
+    "P": {
+     "gpa": 3.5
+    }
+   },
+   "state": "varies",
+   "apply": "admission",
+   "url": "https://ait.ac.th/financial/royal-thai-government-scholarships/",
+   "note": {
+    "en": "For students from Asian countries at the Asian Institute of Technology.",
+    "fa": "برای محصلان کشورهای آسیایی در انستیتیوت تکنالوژی آسیا."
+   },
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "azerbaijan",
+   "name": {
+    "en": "Azerbaijan Heydar Aliyev Grant",
+    "fa": "بورسیه حیدر علییف آذربایجان"
+   },
+   "country": "AZ",
+   "levels": [
+    "B",
+    "M",
+    "P"
+   ],
+   "fund": "full",
+   "src": "official",
+   "nat": {
+    "only": [
+     "AF",
+     "AL",
+     "DZ",
+     "BH",
+     "BD",
+     "BJ",
+     "BN",
+     "BF",
+     "CM",
+     "TD",
+     "KM",
+     "CI",
+     "DJ",
+     "EG",
+     "GA",
+     "GM",
+     "GN",
+     "GW",
+     "GY",
+     "ID",
+     "IR",
+     "IQ",
+     "JO",
+     "KZ",
+     "KW",
+     "KG",
+     "LB",
+     "LY",
+     "MY",
+     "MV",
+     "ML",
+     "MR",
+     "MA",
+     "MZ",
+     "NE",
+     "NG",
+     "OM",
+     "PK",
+     "PS",
+     "QA",
+     "SA",
+     "SN",
+     "SL",
+     "SO",
+     "SD",
+     "SR",
+     "SY",
+     "TJ",
+     "TG",
+     "TN",
+     "TR",
+     "TM",
+     "UG",
+     "AE",
+     "UZ",
+     "YE"
+    ],
+    "othersAsk": true
+   },
+   "age": {
+    "B": [
+     0,
+     34
+    ],
+    "P": [
+     0,
+     44
+    ]
+   },
+   "state": "unknown",
+   "apply": "nomination",
+   "url": "https://studyinazerbaijan.edu.az/",
+   "note": {
+    "en": "For Islamic Cooperation and Non-Aligned countries. Your government nominates you. Rules are from 2026/27.",
+    "fa": "برای کشورهای همکاری اسلامی و غیرمنسلک. دولت شما باید معرفی کند. شرایط مربوط ۲۰۲۶/۲۷ است."
+   },
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "kazakhstan",
+   "name": {
+    "en": "Kazakhstan Government Scholarship",
+    "fa": "بورسیه دولت قزاقستان"
+   },
+   "country": "KZ",
+   "levels": [
+    "B",
+    "M",
+    "P"
+   ],
+   "fund": "full",
+   "src": "official",
+   "nat": {
+    "not": [
+     "KZ"
+    ]
+   },
+   "cycles": [
+    {
+     "intake": "2026/27",
+     "opens": "2026-03-30",
+     "closes": "2026-05-31"
+    }
+   ],
+   "apply": "online",
+   "url": "https://www.bolashak.gov.kz/en/scholarship-program",
+   "note": {
+    "en": "550 places: 490 bachelor's, 50 master's and 10 PhD.",
+    "fa": "۵۵۰ جای: ۴۹۰ لیسانس، ۵۰ ماستری و ۱۰ دوکتورا."
+   },
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "saudi-universities",
+   "name": {
+    "en": "Saudi Public University Scholarships",
+    "fa": "بورسیه پوهنتون‌های دولتی عربستان"
+   },
+   "country": "SA",
+   "levels": [
+    "B",
+    "M",
+    "P"
+   ],
+   "fund": "varies",
+   "src": "official",
+   "nat": {
+    "not": [
+     "SA"
+    ]
+   },
+   "age": {
+    "B": [
+     17,
+     25
+    ],
+    "M": [
+     0,
+     30
+    ],
+    "P": [
+     0,
+     35
+    ]
+   },
+   "covers": [
+    "tuition"
+   ],
+   "state": "varies",
+   "apply": "admission",
+   "url": "https://www.moe.gov.sa/en/education/admission-and-registration/publicuniversitiesscholarships",
+   "note": {
+    "en": "Full or partial. Each university has its own dates.",
+    "fa": "کامل یا قسمی. هر پوهنتون تاریخ جدا دارد."
+   },
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "kfupm",
+   "name": {
+    "en": "KFUPM Bachelor's Scholarship",
+    "fa": "بورسیه لیسانس KFUPM عربستان"
+   },
+   "country": "SA",
+   "levels": [
+    "B"
+   ],
+   "fund": "varies",
+   "src": "official",
+   "nat": {
+    "not": [
+     "SA"
+    ]
+   },
+   "cycles": [
+    {
+     "intake": "2027/28",
+     "closes": "2027-06-30"
+    }
+   ],
+   "apply": "admission",
+   "url": "https://ses.kfupm.edu.sa/scholarships",
+   "note": {
+    "en": "You must be admitted first. It is for strong students who need financial help.",
+    "fa": "اول باید پذیرش بگیرید. برای محصلان لایق که به کمک مالی نیاز دارند."
+   },
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "al-azhar",
+   "name": {
+    "en": "Al-Azhar Scholarships",
+    "fa": "بورسیه الازهر"
+   },
+   "country": "EG",
+   "levels": [
+    "B",
+    "M",
+    "P"
+   ],
+   "fund": "varies",
+   "src": "official",
+   "nat": {
+    "ask": true
+   },
+   "covers": [
+    "tuition"
+   ],
+   "state": "varies",
+   "apply": "embassy",
+   "url": "https://azhar.eg/",
+   "note": {
+    "en": "For Muslim students from more than 100 countries.",
+    "fa": "برای محصلان مسلمان از بیش از ۱۰۰ کشور."
+   },
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "isdb-phd",
+   "name": {
+    "en": "Islamic Development Bank PhD Scholarship",
+    "fa": "بورسیه دوکتورای بانک انکشاف اسلامی"
+   },
+   "country": "ANY",
+   "levels": [
+    "P"
+   ],
+   "fund": "full",
+   "src": "official",
+   "nat": {
+    "only": [
+     "AF",
+     "AL",
+     "DZ",
+     "AZ",
+     "BH",
+     "BD",
+     "BJ",
+     "BN",
+     "BF",
+     "CM",
+     "TD",
+     "KM",
+     "CI",
+     "DJ",
+     "EG",
+     "GA",
+     "GM",
+     "GN",
+     "GW",
+     "GY",
+     "ID",
+     "IR",
+     "IQ",
+     "JO",
+     "KZ",
+     "KW",
+     "KG",
+     "LB",
+     "LY",
+     "MY",
+     "MV",
+     "ML",
+     "MR",
+     "MA",
+     "MZ",
+     "NE",
+     "NG",
+     "OM",
+     "PK",
+     "PS",
+     "QA",
+     "SA",
+     "SN",
+     "SL",
+     "SO",
+     "SD",
+     "SR",
+     "SY",
+     "TJ",
+     "TG",
+     "TN",
+     "TR",
+     "TM",
+     "UG",
+     "AE",
+     "UZ",
+     "YE"
+    ],
+    "othersAsk": true
+   },
+   "age": {
+    "P": [
+     0,
+     35
+    ]
+   },
+   "state": "unknown",
+   "apply": "online",
+   "url": "https://www.isdb.org/scholarships",
+   "note": {
+    "en": "Science and technology in a member country. You need university admission first.",
+    "fa": "ساینس و تکنالوژی در یک کشور عضو. اول پذیرش پوهنتون لازم است."
+   },
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "isdb-least-developed",
+   "name": {
+    "en": "IsDB-ISFD Scholarship for Least Developed Members",
+    "fa": "بورسیه IsDB برای کشورهای کم‌انکشاف"
+   },
+   "country": "ANY",
+   "levels": [
+    "B"
+   ],
+   "fund": "full",
+   "src": "official",
+   "nat": {
+    "ask": true
+   },
+   "age": {
+    "B": [
+     0,
+     24
+    ]
+   },
+   "state": "unknown",
+   "apply": "online",
+   "url": "https://www.isdb.org/scholarships",
+   "note": {
+    "en": "For students in financial need, usually at a public university in their own country.",
+    "fa": "برای محصلان نیازمند، معمولاً در پوهنتون دولتی کشور خودشان."
+   },
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "qatar-university",
+   "name": {
+    "en": "Qatar University Graduate Scholarships",
+    "fa": "بورسیه پوهنتون قطر"
+   },
+   "country": "QA",
+   "levels": [
+    "M",
+    "P"
+   ],
+   "fund": "varies",
+   "src": "official",
+   "nat": "all",
+   "covers": [
+    "tuition"
+   ],
+   "cycles": [
+    {
+     "intake": "2027/28",
+     "closes": "2027-02-28"
+    }
+   ],
+   "apply": "admission",
+   "url": "https://www.qu.edu.qa/en-us/newsroom/newsdetails/33938",
+   "note": {
+    "en": "International students can get the full package. The partial waiver is for people living in Qatar.",
+    "fa": "محصلان خارجی می‌توانند بسته کامل بگیرند. معافیت قسمی برای ساکنان قطر است."
+   },
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "hbku",
+   "name": {
+    "en": "Hamad Bin Khalifa University Scholarships",
+    "fa": "بورسیه پوهنتون حمد بن خلیفه"
+   },
+   "country": "QA",
+   "levels": [
+    "M",
+    "P"
+   ],
+   "fund": "varies",
+   "src": "official",
+   "nat": "all",
+   "covers": [
+    "tuition",
+    "living",
+    "travel"
+   ],
+   "state": "unknown",
+   "apply": "admission",
+   "url": "https://www.hbku.edu.qa/en/scholarship",
+   "note": {
+    "en": "Fee reduction and, on some courses, monthly money.",
+    "fa": "تخفیف فیس و در بعضی رشته‌ها معاش ماهانه."
+   },
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "khalifa-phd",
+   "name": {
+    "en": "Khalifa University PhD Scholarship",
+    "fa": "بورسیه دوکتورای پوهنتون خلیفه"
+   },
+   "country": "AE",
+   "levels": [
+    "P"
+   ],
+   "fund": "full",
+   "src": "official",
+   "nat": "all",
+   "covers": [
+    "tuition",
+    "living",
+    "health",
+    "travel",
+    "books"
+   ],
+   "state": "unknown",
+   "apply": "admission",
+   "url": "https://www.ku.ac.ae/scholarship/graduate-research-teaching-scholarship-for-international-students",
+   "note": {
+    "en": "Full-time study. Pays 20,000 dirhams a month.",
+    "fa": "تمام‌وقت. ماهانه ۲۰ هزار درهم می‌پردازد."
+   },
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "mbzuai",
+   "name": {
+    "en": "MBZUAI Scholarship (Artificial Intelligence)",
+    "fa": "بورسیه MBZUAI (هوش مصنوعی)"
+   },
+   "country": "AE",
+   "levels": [
+    "M",
+    "P"
+   ],
+   "fund": "full",
+   "src": "official",
+   "nat": "all",
+   "covers": [
+    "tuition",
+    "living",
+    "health",
+    "travel"
+   ],
+   "cycles": [
+    {
+     "intake": "2027/28",
+     "opens": "2026-09-07",
+     "closes": "2026-12-15"
+    }
+   ],
+   "apply": "admission",
+   "url": "https://mbzuai.ac.ae/admissions/graduate-masters-admissions",
+   "note": {
+    "en": "Computational Biology stays open until 22 January 2027. The Applied AI master's is not funded.",
+    "fa": "رشته بیولوژی محاسباتی تا ۲۲ جنوری ۲۰۲۷ باز است. ماستری Applied AI رایگان نیست."
+   },
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "oman",
+   "name": {
+    "en": "Oman Scholarships for Friendly Countries",
+    "fa": "بورسیه عمان برای کشورهای دوست"
+   },
+   "country": "OM",
+   "levels": [
+    "B"
+   ],
+   "fund": "varies",
+   "src": "official",
+   "nat": {
+    "ask": true
+   },
+   "state": "unknown",
+   "apply": "embassy",
+   "url": "https://www.moheri.gov.om/",
+   "note": {
+    "en": "Ask the Omani embassy whether your country has places.",
+    "fa": "از سفارت عمان بپرسید که کشور شما سهمیه دارد یا نه."
+   },
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "stipendium-hungaricum",
+   "name": {
+    "en": "Stipendium Hungaricum",
+    "fa": "بورسیه هنگری"
+   },
+   "country": "HU",
+   "levels": [
+    "B",
+    "M",
+    "P"
+   ],
+   "fund": "full",
+   "src": "official",
+   "nat": {
+    "only": [
+     "EG",
+     "AR",
+     "BZ",
+     "VE",
+     "BA",
+     "BN",
+     "BF",
+     "CD",
+     "LK",
+     "DO",
+     "ET",
+     "NG",
+     "GE",
+     "BO",
+     "BR",
+     "CL",
+     "CO",
+     "CR",
+     "CU",
+     "SV",
+     "HN",
+     "MX",
+     "PA",
+     "PY",
+     "PE",
+     "UY",
+     "IR",
+     "PK",
+     "JP",
+     "BH",
+     "KH",
+     "MA",
+     "TH",
+     "IQ",
+     "KG",
+     "LA",
+     "LB",
+     "MY",
+     "MN",
+     "ME",
+     "PS",
+     "DZ",
+     "BD",
+     "BI",
+     "CN",
+     "AL",
+     "AO",
+     "AM",
+     "AZ",
+     "BY",
+     "BW",
+     "CV",
+     "TD",
+     "EC",
+     "GQ",
+     "GM",
+     "GW",
+     "IN",
+     "ID",
+     "KZ",
+     "KE",
+     "KR",
+     "XK",
+     "LR",
+     "MG",
+     "MV",
+     "MU",
+     "MD",
+     "MZ",
+     "MK",
+     "RW",
+     "RS",
+     "SC",
+     "SL",
+     "SG",
+     "MH",
+     "PH",
+     "SD",
+     "TJ",
+     "TR",
+     "UG",
+     "UZ",
+     "YE",
+     "RU",
+     "LC",
+     "VN",
+     "ER",
+     "IL",
+     "LY",
+     "OM",
+     "SY",
+     "TW",
+     "JO",
+     "TM",
+     "UA",
+     "AE",
+     "TZ"
+    ],
+    "levels": [
+     "B",
+     "M"
+    ]
+   },
+   "covers": [
+    "tuition",
+    "living",
+    "housing",
+    "health"
+   ],
+   "cycles": [
+    {
+     "intake": "2027/28",
+     "closes": "2027-01-15"
+    }
+   ],
+   "apply": "nomination",
+   "docs": [
+    "passport",
+    "photo",
+    "transcripts",
+    "certificates",
+    "english",
+    "statement"
+   ],
+   "url": "https://stipendiumhungaricum.hu/apply/",
+   "note": {
+    "en": "Your country's authority must nominate you. PhD applicants have a separate country list.",
+    "fa": "مرجع رسمی کشور شما باید معرفی کند. برای دوکتورا لیست کشورها جدا است."
+   },
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "erasmus-mundus",
+   "name": {
+    "en": "Erasmus Mundus Joint Masters",
+    "fa": "ایراسموس موندوس (ماستری مشترک)"
+   },
+   "country": "EU",
+   "levels": [
+    "M"
+   ],
+   "fund": "full",
+   "src": "official",
+   "nat": "all",
+   "age": "none",
+   "covers": [
+    "tuition",
+    "living"
+   ],
+   "state": "varies",
+   "apply": "admission",
+   "docs": [
+    "passport",
+    "transcripts",
+    "certificates",
+    "cv",
+    "english",
+    "references",
+    "statement"
+   ],
+   "url": "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en",
+   "note": {
+    "en": "Study in at least two European countries. Most courses close between October and January.",
+    "fa": "تحصیل در کم از کم دو کشور اروپایی. اکثر برنامه‌ها از اکتوبر تا جنوری بسته می‌شوند."
+   },
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "msca-doctoral",
+   "name": {
+    "en": "Marie Skłodowska-Curie PhD Positions",
+    "fa": "دوکتورای ماری کوری اروپا"
+   },
+   "country": "EU",
+   "levels": [
+    "P"
+   ],
+   "fund": "full",
+   "src": "official",
+   "nat": "all",
+   "covers": [
+    "living"
+   ],
+   "state": "rolling",
+   "apply": "online",
+   "url": "https://euraxess.ec.europa.eu/",
+   "note": {
+    "en": "A paid job for about three years. You must not have lived in the host country for more than 12 of the last 36 months.",
+    "fa": "یک وظیفه با معاش برای حدود سه سال. نباید در ۳۶ ماه گذشته بیش از ۱۲ ماه در آن کشور زندگی کرده باشید."
+   },
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "daad-epos",
+   "name": {
+    "en": "DAAD Development-Related Courses (EPOS)",
+    "fa": "بورسیه DAAD برای رشته‌های انکشافی (EPOS)"
+   },
+   "country": "DE",
+   "levels": [
+    "M"
+   ],
+   "fund": "full",
+   "src": "official",
+   "nat": {
+    "ask": true
+   },
+   "natOk": [
+    "AF"
+   ],
+   "work": 2,
+   "covers": [
+    "living",
+    "health",
+    "travel"
+   ],
+   "state": "varies",
+   "apply": "admission",
+   "docs": [
+    "cv",
+    "transcripts",
+    "certificates",
+    "references",
+    "english",
+    "statement"
+   ],
+   "url": "https://www.daad.de/en/studying-in-germany/scholarships/information-for-scholarship-applicants/",
+   "note": {
+    "en": "Each course has its own date. DAAD allows AI help only if you say so in your documents.",
+    "fa": "هر رشته تاریخ جدا دارد. اگر از هوش مصنوعی کمک می‌گیرید باید در اسناد بنویسید."
+   },
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "france-eiffel",
+   "name": {
+    "en": "France Excellence Eiffel",
+    "fa": "بورسیه ایفل فرانسه"
+   },
+   "country": "FR",
+   "levels": [
+    "M",
+    "P"
+   ],
+   "fund": "full",
+   "src": "official",
+   "nat": {
+    "not": [
+     "FR"
+    ]
+   },
+   "age": {
+    "M": [
+     0,
+     29
+    ],
+    "P": [
+     0,
+     35
+    ]
+   },
+   "cycles": [
+    {
+     "intake": "2027/28",
+     "closes": "2027-01-06"
+    }
+   ],
+   "apply": "nomination",
+   "url": "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program",
+   "note": {
+    "en": "Only a French university can send your application. Contact it several weeks earlier.",
+    "fa": "تنها پوهنتون فرانسوی می‌تواند درخواست شما را بفرستد. چند هفته پیش با آن تماس بگیرید."
+   },
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "swiss-excellence",
+   "name": {
+    "en": "Swiss Government Excellence Scholarships",
+    "fa": "بورسیه دولت سویس"
+   },
+   "country": "CH",
+   "levels": [
+    "P"
+   ],
+   "fund": "full",
+   "src": "official",
+   "nat": {
+    "ask": true
+   },
+   "born": {
+    "from": 1992,
+    "exact": true
+   },
+   "covers": [
+    "living",
+    "health"
+   ],
+   "state": "varies",
+   "apply": "embassy",
+   "docs": [
+    "studyplan",
+    "cv",
+    "certificates",
+    "transcripts",
+    "references"
+   ],
+   "url": "https://www.sbfi.admin.ch/en/swiss-government-excellence-scholarships",
+   "note": {
+    "en": "Open to 183 countries. You need a master's degree and a professor who agrees to supervise you.",
+    "fa": "برای ۱۸۳ کشور باز است. سند ماستری و موافقت یک استاد لازم است."
+   },
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "nl-scholarship",
+   "name": {
+    "en": "NL Scholarship",
+    "fa": "بورسیه هالند"
+   },
+   "country": "NL",
+   "levels": [
+    "B",
+    "M"
+   ],
+   "fund": "partial",
+   "src": "official",
+   "nat": {
+    "not": [
+     "AT",
+     "BE",
+     "BG",
+     "HR",
+     "CY",
+     "CZ",
+     "DK",
+     "EE",
+     "FI",
+     "FR",
+     "DE",
+     "GR",
+     "HU",
+     "IE",
+     "IT",
+     "LV",
+     "LT",
+     "LU",
+     "MT",
+     "NL",
+     "PL",
+     "PT",
+     "RO",
+     "SK",
+     "SI",
+     "ES",
+     "SE",
+     "IS",
+     "LI",
+     "NO"
+    ]
+   },
+   "covers": [
+    "living"
+   ],
+   "state": "varies",
+   "apply": "admission",
+   "url": "https://www.studyinnl.org/finances/nl-scholarship",
+   "note": {
+    "en": "5,000 euros, paid once. The 2027/28 round is open and each university sets its date.",
+    "fa": "۵۰۰۰ یورو، یک بار. دور ۲۰۲۷/۲۸ باز است و هر پوهنتون تاریخ خود را دارد."
+   },
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "ireland-goi",
+   "name": {
+    "en": "Government of Ireland International Scholarships",
+    "fa": "بورسیه دولت ایرلند"
+   },
+   "country": "IE",
+   "levels": [
+    "M",
+    "P"
+   ],
+   "fund": "full",
+   "src": "official",
+   "nat": {
+    "not": [
+     "AT",
+     "BE",
+     "BG",
+     "HR",
+     "CY",
+     "CZ",
+     "DK",
+     "EE",
+     "FI",
+     "FR",
+     "DE",
+     "GR",
+     "HU",
+     "IE",
+     "IT",
+     "LV",
+     "LT",
+     "LU",
+     "MT",
+     "NL",
+     "PL",
+     "PT",
+     "RO",
+     "SK",
+     "SI",
+     "ES",
+     "SE",
+     "IS",
+     "LI",
+     "NO",
+     "CH",
+     "GB",
+     "RU",
+     "BY"
+    ]
+   },
+   "covers": [
+    "tuition",
+    "living"
+   ],
+   "state": "unknown",
+   "apply": "admission",
+   "url": "https://hea.ie/assets/uploads/2026/01/2026-GOI-IES-FAQs_Updated_28-January-2026.pdf",
+   "note": {
+    "en": "One year of fees and 10,000 euros. You need an offer first. Rules are from 2026.",
+    "fa": "فیس یک سال و ۱۰ هزار یورو. اول پذیرش لازم است. شرایط مربوط ۲۰۲۶ است."
+   },
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "vliruos",
+   "name": {
+    "en": "VLIR-UOS ICP Connect",
+    "fa": "بورسیه بلجیم VLIR-UOS"
+   },
+   "country": "BE",
+   "levels": [
+    "M"
+   ],
+   "fund": "full",
+   "src": "official",
+   "nat": {
+    "ask": true
+   },
+   "age": {
+    "M": [
+     0,
+     35
+    ]
+   },
+   "cycles": [
+    {
+     "intake": "2027/28",
+     "closes": "2027-02-28"
+    }
+   ],
+   "apply": "admission",
+   "url": "https://www.vliruos.be/get-funded/calls/icp-connect-2027-2028",
+   "note": {
+    "en": "For 25 countries in Africa, Asia and Latin America. You must live in one of them. Advanced master's: up to 45.",
+    "fa": "برای ۲۵ کشور افریقا، آسیا و امریکای لاتین. باید در یکی از آنها زندگی کنید. ماستری پیشرفته: تا ۴۵ سال."
+   },
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "czech",
+   "name": {
+    "en": "Czech Government Scholarship",
+    "fa": "بورسیه دولت چک"
+   },
+   "country": "CZ",
+   "levels": [
+    "M",
+    "P"
+   ],
+   "fund": "full",
+   "src": "official",
+   "nat": {
+    "only": [
+     "BD",
+     "BY",
+     "BA",
+     "KH",
+     "ET",
+     "GA",
+     "GE",
+     "GT",
+     "HN",
+     "MR",
+     "PS",
+     "UA",
+     "ZM"
+    ]
+   },
+   "cycles": [
+    {
+     "intake": "2027/28",
+     "opens": "2026-08-21",
+     "closes": "2026-09-30"
+    }
+   ],
+   "apply": "online",
+   "url": "https://msmt.gov.cz/en/scholarships/government-scholarships-developing-countries",
+   "note": {
+    "en": "Only for 13 countries this year.",
+    "fa": "امسال تنها برای ۱۳ کشور است."
+   },
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "romania",
+   "name": {
+    "en": "Romanian Government Scholarship",
+    "fa": "بورسیه دولت رومانیا"
+   },
+   "country": "RO",
+   "levels": [
+    "B",
+    "M",
+    "P"
+   ],
+   "fund": "full",
+   "src": "official",
+   "nat": {
+    "not": [
+     "AT",
+     "BE",
+     "BG",
+     "HR",
+     "CY",
+     "CZ",
+     "DK",
+     "EE",
+     "FI",
+     "FR",
+     "DE",
+     "GR",
+     "HU",
+     "IE",
+     "IT",
+     "LV",
+     "LT",
+     "LU",
+     "MT",
+     "NL",
+     "PL",
+     "PT",
+     "RO",
+     "SK",
+     "SI",
+     "ES",
+     "SE",
+     "IS",
+     "LI",
+     "NO"
+    ]
+   },
+   "cycles": [
+    {
+     "intake": "2026/27",
+     "opens": "2026-02-16",
+     "closes": "2026-03-31"
+    }
+   ],
+   "apply": "online",
+   "url": "https://scholarships.studyinromania.gov.ro/",
+   "note": {
+    "en": "Needs good marks (7 out of 10 in Romania's system). Most bachelor's and master's courses are in Romanian.",
+    "fa": "نمره خوب لازم است (۷ از ۱۰ در سیستم رومانیا). اکثر لیسانس و ماستری به زبان رومانیایی است."
+   },
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "slovakia",
+   "name": {
+    "en": "Slovak Government Scholarship",
+    "fa": "بورسیه دولت سلواکیا"
+   },
+   "country": "SK",
+   "levels": [
+    "B",
+    "M",
+    "P"
+   ],
+   "fund": "full",
+   "src": "official",
+   "nat": {
+    "ask": true
+   },
+   "age": {
+    "B": [
+     18,
+     26
+    ],
+    "M": [
+     18,
+     26
+    ],
+    "P": [
+     23,
+     35
+    ]
+   },
+   "state": "unknown",
+   "apply": "nomination",
+   "url": "https://www.vladnestipendia.sk/en/selection-criteria",
+   "note": {
+    "en": "A ministry or Slovak embassy must nominate you.",
+    "fa": "وزارت یا سفارت سلواکیا باید شما را معرفی کند."
+   },
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "poland-banach",
+   "name": {
+    "en": "Poland Banach NAWA Scholarship",
+    "fa": "بورسیه پولند Banach"
+   },
+   "country": "PL",
+   "levels": [
+    "M"
+   ],
+   "fund": "full",
+   "src": "official",
+   "nat": {
+    "only": [
+     "AL",
+     "AO",
+     "AR",
+     "AM",
+     "AZ",
+     "BY",
+     "BA",
+     "BR",
+     "GE",
+     "IN",
+     "ID",
+     "IQ",
+     "IR",
+     "JO",
+     "KZ",
+     "KE",
+     "XK",
+     "LB",
+     "MX",
+     "MD",
+     "MN",
+     "ME",
+     "NG",
+     "MK",
+     "PS",
+     "PG",
+     "PE",
+     "PH",
+     "RW",
+     "SN",
+     "RS",
+     "TZ",
+     "TN",
+     "UA",
+     "UZ",
+     "VN"
+    ]
+   },
+   "noHigher": true,
+   "covers": [
+    "tuition",
+    "living",
+    "travel"
+   ],
+   "state": "unknown",
+   "apply": "online",
+   "url": "https://nawa.gov.pl/en/students/foreign-students/the-banach-scholarship-programme",
+   "note": {
+    "en": "Your bachelor's degree must be recent and from one of the listed countries.",
+    "fa": "سند لیسانس باید نو و از یکی از کشورهای لیست باشد."
+   },
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "si-global-professionals",
+   "name": {
+    "en": "Sweden SI Scholarship for Global Professionals",
+    "fa": "بورسیه سویدن SI"
+   },
+   "country": "SE",
+   "levels": [
+    "M"
+   ],
+   "fund": "full",
+   "src": "official",
+   "nat": {
+    "ask": true
+   },
+   "work": 2,
+   "state": "unknown",
+   "covers": [
+    "tuition",
+    "living"
+   ],
+   "apply": "admission",
+   "docs": [
+    "passport",
+    "cv",
+    "work",
+    "references"
+   ],
+   "url": "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/",
+   "note": {
+    "en": "Needs about 3,000 hours of work and leadership experience. Apply for the master's first; the round is close to February.",
+    "fa": "حدود ۳۰۰۰ ساعت کار و تجربه رهبری لازم است. اول برای ماستری درخواست بدهید؛ زمان آن نزدیک فبروری است."
+   },
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "si-women-stem",
+   "name": {
+    "en": "Sweden: Pioneering Women in STEM",
+    "fa": "سویدن: زنان پیشگام در ساینس"
+   },
+   "country": "SE",
+   "levels": [
+    "M"
+   ],
+   "fund": "full",
+   "src": "official",
+   "nat": {
+    "ask": true
+   },
+   "women": true,
+   "work": 2,
+   "state": "unknown",
+   "apply": "admission",
+   "docs": [
+    "passport",
+    "cv",
+    "work",
+    "references"
+   ],
+   "url": "https://si.se/en/apply/scholarships/pioneeringwomeninstem/",
+   "note": {
+    "en": "Science and technology. Needs about 3,000 hours of work.",
+    "fa": "ساینس و تکنالوژی. حدود ۳۰۰۰ ساعت کار لازم است."
+   },
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "uppsala",
+   "name": {
+    "en": "Uppsala University Global Scholarship",
+    "fa": "بورسیه پوهنتون اوپسالا"
+   },
+   "country": "SE",
+   "levels": [
+    "M"
+   ],
+   "fund": "tuition",
+   "src": "official",
+   "nat": {
+    "not": [
+     "AT",
+     "BE",
+     "BG",
+     "HR",
+     "CY",
+     "CZ",
+     "DK",
+     "EE",
+     "FI",
+     "FR",
+     "DE",
+     "GR",
+     "HU",
+     "IE",
+     "IT",
+     "LV",
+     "LT",
+     "LU",
+     "MT",
+     "NL",
+     "PL",
+     "PT",
+     "RO",
+     "SK",
+     "SI",
+     "ES",
+     "SE",
+     "IS",
+     "LI",
+     "NO",
+     "CH"
+    ]
+   },
+   "covers": [
+    "tuition"
+   ],
+   "cycles": [
+    {
+     "intake": "2027/28",
+     "opens": "2027-01-16",
+     "closes": "2027-02-01"
+    }
+   ],
+   "apply": "admission",
+   "url": "https://www.uu.se/en/study/masters-studies/scholarships/uppsala-university-scholarships",
+   "note": {
+    "en": "Pays the fee, not living costs. Apply for the master's course first.",
+    "fa": "تنها فیس را می‌دهد، نه مصرف زندگی. اول برای ماستری درخواست بدهید."
+   },
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "lund",
+   "name": {
+    "en": "Lund University Global Scholarship",
+    "fa": "بورسیه پوهنتون لوند"
+   },
+   "country": "SE",
+   "levels": [
+    "B",
+    "M"
+   ],
+   "fund": "tuition",
+   "src": "official",
+   "nat": {
+    "not": [
+     "AT",
+     "BE",
+     "BG",
+     "HR",
+     "CY",
+     "CZ",
+     "DK",
+     "EE",
+     "FI",
+     "FR",
+     "DE",
+     "GR",
+     "HU",
+     "IE",
+     "IT",
+     "LV",
+     "LT",
+     "LU",
+     "MT",
+     "NL",
+     "PL",
+     "PT",
+     "RO",
+     "SK",
+     "SI",
+     "ES",
+     "SE",
+     "IS",
+     "LI",
+     "NO",
+     "CH"
+    ]
+   },
+   "covers": [
+    "tuition"
+   ],
+   "state": "unknown",
+   "apply": "admission",
+   "url": "https://www.lunduniversity.lu.se/study/admission-degree-studies/scholarships-and-awards",
+   "note": {
+    "en": "Covers all or part of the fee. Opens after the course application closes.",
+    "fa": "تمام یا قسمتی از فیس را می‌دهد. بعد از ختم درخواست رشته باز می‌شود."
+   },
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "helsinki",
+   "name": {
+    "en": "University of Helsinki Fee Waivers",
+    "fa": "معافیت فیس پوهنتون هلسنکی"
+   },
+   "country": "FI",
+   "levels": [
+    "M"
+   ],
+   "fund": "tuition",
+   "src": "official",
+   "nat": {
+    "not": [
+     "AT",
+     "BE",
+     "BG",
+     "HR",
+     "CY",
+     "CZ",
+     "DK",
+     "EE",
+     "FI",
+     "FR",
+     "DE",
+     "GR",
+     "HU",
+     "IE",
+     "IT",
+     "LV",
+     "LT",
+     "LU",
+     "MT",
+     "NL",
+     "PL",
+     "PT",
+     "RO",
+     "SK",
+     "SI",
+     "ES",
+     "SE",
+     "IS",
+     "LI",
+     "NO",
+     "CH"
+    ]
+   },
+   "covers": [
+    "tuition"
+   ],
+   "cycles": [
+    {
+     "intake": "2027/28",
+     "opens": "2027-01-05",
+     "closes": "2027-01-19"
+    }
+   ],
+   "apply": "admission",
+   "url": "https://www.helsinki.fi/en/admissions-and-education/apply-bachelors-and-masters-programmes/tuition-fees-and-scholarship-programme",
+   "note": {
+    "en": "50% or 100% of the fee, mostly 50%. There is a 100 euro application fee. Check your course's own dates.",
+    "fa": "۵۰ یا ۱۰۰ فیصد فیس، بیشتر ۵۰ فیصد. فیس درخواست ۱۰۰ یورو است. تاریخ رشته خود را ببینید."
+   },
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "bologna",
+   "name": {
+    "en": "University of Bologna Fee Reductions and Grants",
+    "fa": "تخفیف و بورسیه پوهنتون بولونیا"
+   },
+   "country": "IT",
+   "levels": [
+    "B",
+    "M"
+   ],
+   "fund": "varies",
+   "src": "official",
+   "nat": {
+    "ask": true
+   },
+   "covers": [
+    "tuition"
+   ],
+   "state": "varies",
+   "apply": "admission",
+   "url": "https://www.unibo.it/en/study/study-grants-and-subsidies",
+   "note": {
+    "en": "Lower fees for citizens of poorer countries and low-income families.",
+    "fa": "فیس کمتر برای اتباع کشورهای فقیر و فامیل‌های کم‌درآمد."
+   },
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "chevening",
+   "name": {
+    "en": "Chevening Scholarships",
+    "fa": "بورسیه چیوننگ"
+   },
+   "country": "GB",
+   "levels": [
+    "M"
+   ],
+   "fund": "full",
+   "src": "official",
+   "nat": {
+    "ask": true,
+    "not": [
+     "GB"
+    ]
+   },
+   "work": 2,
+   "covers": [
+    "tuition",
+    "living",
+    "travel"
+   ],
+   "state": "unknown",
+   "apply": "online",
+   "docs": [
+    "passport",
+    "certificates",
+    "references"
+   ],
+   "url": "https://www.chevening.org/scholarships/",
+   "note": {
+    "en": "The 2027/28 round has closed. AI-written answers are banned.",
+    "fa": "دور ۲۰۲۷/۲۸ بسته شده است. جواب نوشته‌شده با هوش مصنوعی ممنوع است."
+   },
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "gates-cambridge",
+   "name": {
+    "en": "Gates Cambridge Scholarship",
+    "fa": "بورسیه گیتس کمبریج"
+   },
+   "country": "GB",
+   "levels": [
+    "M",
+    "P"
+   ],
+   "fund": "full",
+   "src": "official",
+   "nat": {
+    "not": [
+     "GB"
+    ]
+   },
+   "cycles": [
+    {
+     "intake": "2027/28",
+     "closes": "2027-01-06"
+    }
+   ],
+   "apply": "admission",
+   "docs": [
+    "transcripts",
+    "cv",
+    "english",
+    "references",
+    "studyplan"
+   ],
+   "url": "https://www.gatescambridge.org/apply/timeline/",
+   "note": {
+    "en": "Some courses closed on 8 December 2026. Check yours.",
+    "fa": "بعضی رشته‌ها در ۸ دسمبر ۲۰۲۶ بسته شدند. رشته خود را ببینید."
+   },
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "commonwealth-masters",
+   "name": {
+    "en": "Commonwealth Master's Scholarships",
+    "fa": "بورسیه ماستری کامنولث"
+   },
+   "country": "GB",
+   "levels": [
+    "M"
+   ],
+   "fund": "full",
+   "src": "official",
+   "nat": {
+    "only": [
+     "BD",
+     "BZ",
+     "BW",
+     "DM",
+     "SZ",
+     "FJ",
+     "GA",
+     "GM",
+     "GH",
+     "GD",
+     "GY",
+     "IN",
+     "JM",
+     "KE",
+     "KI",
+     "LS",
+     "MW",
+     "MY",
+     "MV",
+     "MU",
+     "MS",
+     "MZ",
+     "NA",
+     "NR",
+     "NG",
+     "PK",
+     "PG",
+     "RW",
+     "SH",
+     "LC",
+     "VC",
+     "WS",
+     "SL",
+     "SB",
+     "ZA",
+     "LK",
+     "TZ",
+     "TG",
+     "TO",
+     "TV",
+     "UG",
+     "VU",
+     "ZM"
+    ]
+   },
+   "cycles": [
+    {
+     "intake": "2027/28",
+     "closes": "2026-10-20"
+    }
+   ],
+   "apply": "online",
+   "url": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-masters-scholarships/",
+   "note": {
+    "en": "People with refugee status from an eligible country can also apply.",
+    "fa": "کسانی که از یک کشور شامل، پناهندگی گرفته‌اند هم می‌توانند."
+   },
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "clarendon",
+   "name": {
+    "en": "Clarendon Fund, Oxford",
+    "fa": "بورسیه کلارندون آکسفورد"
+   },
+   "country": "GB",
+   "levels": [
+    "M",
+    "P"
+   ],
+   "fund": "full",
+   "src": "reported",
+   "nat": "all",
+   "age": "none",
+   "covers": [
+    "tuition",
+    "living"
+   ],
+   "state": "varies",
+   "apply": "admission",
+   "url": "https://www.ox.ac.uk/clarendon",
+   "note": {
+    "en": "No separate form. Apply to Oxford by the December or January course deadline.",
+    "fa": "فورم جدا ندارد. تا مهلت دسمبر یا جنوری به آکسفورد درخواست بدهید."
+   },
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "oxford-ocis",
+   "name": {
+    "en": "Oxford Centre for Islamic Studies Scholarships",
+    "fa": "بورسیه مرکز مطالعات اسلامی آکسفورد"
+   },
+   "country": "GB",
+   "levels": [
+    "M",
+    "P"
+   ],
+   "fund": "full",
+   "src": "official",
+   "nat": {
+    "only": [
+     "AF",
+     "AL",
+     "DZ",
+     "AZ",
+     "BH",
+     "BD",
+     "BJ",
+     "BN",
+     "BF",
+     "CM",
+     "TD",
+     "KM",
+     "CI",
+     "DJ",
+     "EG",
+     "GA",
+     "GM",
+     "GN",
+     "GY",
+     "IN",
+     "ID",
+     "IR",
+     "IQ",
+     "JO",
+     "KZ",
+     "KW",
+     "KG"
+    ],
+    "othersAsk": true
+   },
+   "liveHome": true,
+   "covers": [
+    "tuition",
+    "living"
+   ],
+   "state": "varies",
+   "apply": "admission",
+   "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/oxford-centre-islamic-studies-ocis-scholarships",
+   "note": {
+    "en": "You must be a citizen of a listed country and live in one. Any subject.",
+    "fa": "باید تابع یکی از کشورهای لیست باشید و در یکی از آنها زندگی کنید. همه رشته‌ها."
+   },
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "weidenfeld-hoffmann",
+   "name": {
+    "en": "Weidenfeld-Hoffmann Scholarships, Oxford",
+    "fa": "بورسیه وایدنفلد هوفمان آکسفورد"
+   },
+   "country": "GB",
+   "levels": [
+    "M"
+   ],
+   "fund": "full",
+   "src": "official",
+   "nat": {
+    "only": [
+     "AF",
+     "AL",
+     "DZ",
+     "AO",
+     "AR",
+     "AM",
+     "AZ",
+     "BD",
+     "BY",
+     "BJ",
+     "BT",
+     "BO",
+     "BA",
+     "BW",
+     "BR",
+     "BF",
+     "BI",
+     "KH",
+     "CM"
+    ],
+    "othersAsk": true
+   },
+   "state": "varies",
+   "apply": "admission",
+   "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/weidenfeld-hoffmann-scholarships-and-leadership-programme",
+   "note": {
+    "en": "Selected Oxford courses, with a leadership programme.",
+    "fa": "رشته‌های مشخص آکسفورد همراه با برنامه رهبری."
+   },
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "reach-oxford",
+   "name": {
+    "en": "Reach Oxford Scholarship",
+    "fa": "بورسیه ریچ آکسفورد"
+   },
+   "country": "GB",
+   "levels": [
+    "B"
+   ],
+   "fund": "full",
+   "src": "official",
+   "nat": {
+    "only": [
+     "AF",
+     "AL",
+     "DZ",
+     "AO",
+     "AR",
+     "AM",
+     "AZ",
+     "BD",
+     "BY",
+     "BZ",
+     "BJ",
+     "BT",
+     "BO",
+     "BA",
+     "BW",
+     "BR",
+     "BF",
+     "BI",
+     "KH",
+     "CM",
+     "CV"
+    ],
+    "othersAsk": true
+   },
+   "state": "varies",
+   "apply": "admission",
+   "url": "https://www.ox.ac.uk/admissions/undergraduate/fees-and-funding/oxford-bursaries-and-scholarships/reach-oxford",
+   "note": {
+    "en": "For students who cannot study at home for political or financial reasons. You need an Oxford offer.",
+    "fa": "برای کسانی که به دلیل سیاسی یا مالی در کشور خود تحصیل نمی‌توانند. پذیرش آکسفورد لازم است."
+   },
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "oxford-refugee",
+   "name": {
+    "en": "Oxford Refugee Academic Futures",
+    "fa": "بورسیه پناهندگان آکسفورد"
+   },
+   "country": "GB",
+   "levels": [
+    "M",
+    "P"
+   ],
+   "fund": "varies",
+   "src": "reported",
+   "nat": "all",
+   "refugee": true,
+   "state": "varies",
+   "apply": "admission",
+   "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
+   "note": {
+    "en": "For people displaced by conflict or persecution.",
+    "fa": "برای کسانی که از جنگ یا آزار بی‌جا شده‌اند."
+   },
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "oxford-mastercard",
+   "name": {
+    "en": "Mastercard Foundation Scholarships, Oxford",
+    "fa": "بورسیه مسترکارد آکسفورد"
+   },
+   "country": "GB",
+   "levels": [
+    "M"
+   ],
+   "fund": "full",
+   "src": "official",
+   "nat": {
+    "only": [
+     "DZ",
+     "AO",
+     "BJ",
+     "BW",
+     "BF",
+     "BI",
+     "CV",
+     "CM",
+     "CF",
+     "TD",
+     "KM",
+     "CG",
+     "CD",
+     "CI",
+     "DJ",
+     "EG",
+     "GQ",
+     "ER",
+     "SZ",
+     "ET",
+     "GA",
+     "GM",
+     "GH",
+     "GN",
+     "GW",
+     "KE",
+     "LS",
+     "LR",
+     "LY",
+     "MG",
+     "MW",
+     "ML",
+     "MR",
+     "MU",
+     "MA",
+     "MZ",
+     "NA",
+     "NE",
+     "NG",
+     "RW",
+     "ST",
+     "SN",
+     "SC",
+     "SL",
+     "SO",
+     "ZA",
+     "SS",
+     "SD",
+     "TZ",
+     "TG",
+     "TN",
+     "UG",
+     "ZM",
+     "ZW"
+    ]
+   },
+   "covers": [
+    "tuition",
+    "living"
+   ],
+   "state": "varies",
+   "apply": "admission",
+   "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
+   "note": {
+    "en": "For African applicants with an Oxford offer.",
+    "fa": "برای درخواست‌دهندگان افریقایی با پذیرش آکسفورد."
+   },
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "oxford-optiver",
+   "name": {
+    "en": "Optiver Foundation Scholarships, Oxford (Women)",
+    "fa": "بورسیه اوپتیور آکسفورد (زنان)"
+   },
+   "country": "GB",
+   "levels": [
+    "M"
+   ],
+   "fund": "full",
+   "src": "official",
+   "nat": {
+    "ask": true
+   },
+   "women": true,
+   "covers": [
+    "tuition",
+    "living"
+   ],
+   "state": "varies",
+   "apply": "admission",
+   "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/optiver-foundation-scholarships",
+   "note": {
+    "en": "Maths, statistics, computing, physics, chemistry and engineering. It depends on the country you live in.",
+    "fa": "ریاضی، احصائیه، کمپیوتر، فزیک، کیمیا و انجنیری. به کشوری که در آن زندگی می‌کنید بستگی دارد."
+   },
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "world-bank-jj",
+   "name": {
+    "en": "Joint Japan/World Bank Scholarship",
+    "fa": "بورسیه مشترک جاپان و بانک جهانی"
+   },
+   "country": "ANY",
+   "levels": [
+    "M"
+   ],
+   "fund": "full",
+   "src": "official",
+   "nat": {
+    "only": [
+     "AF",
+     "AO",
+     "BD",
+     "BZ",
+     "BJ"
+    ],
+    "othersAsk": true
+   },
+   "work": 3,
+   "covers": [
+    "tuition",
+    "living",
+    "travel",
+    "health"
+   ],
+   "cycles": [
+    {
+     "intake": "2027/28",
+     "opens": "2027-01-18",
+     "closes": "2027-02-26"
+    },
+    {
+     "intake": "2027/28",
+     "opens": "2027-03-29",
+     "closes": "2027-05-21"
+    }
+   ],
+   "apply": "online",
+   "url": "https://www.worldbank.org/en/programs/scholarships/jj-wbgsp",
+   "note": {
+    "en": "Three years of paid development work after your first degree. You usually need to have a job now. Rules differ for conflict countries.",
+    "fa": "سه سال کار با معاش در بخش انکشاف بعد از لیسانس. معمولاً باید فعلاً وظیفه داشته باشید. برای کشورهای جنگ‌زده شرایط فرق می‌کند."
+   },
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "pearson-toronto",
+   "name": {
+    "en": "Lester B. Pearson Scholarship, Toronto",
+    "fa": "بورسیه پیرسن پوهنتون تورنتو"
+   },
+   "country": "CA",
+   "levels": [
+    "B"
+   ],
+   "fund": "full",
+   "src": "official",
+   "nat": {
+    "not": [
+     "CA"
+    ]
+   },
+   "noHigher": true,
+   "covers": [
+    "tuition",
+    "books",
+    "housing"
+   ],
+   "state": "unknown",
+   "apply": "nomination",
+   "url": "https://future.utoronto.ca/pearson-scholarships",
+   "note": {
+    "en": "Your school must nominate you, usually in the autumn before you start.",
+    "fa": "مکتب شما باید معرفی کند، معمولاً در خزان پیش از شروع."
+   },
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "ubc-scholars",
+   "name": {
+    "en": "UBC International Scholars",
+    "fa": "بورسیه پوهنتون بریتیش کلمبیا"
+   },
+   "country": "CA",
+   "levels": [
+    "B"
+   ],
+   "fund": "varies",
+   "src": "official",
+   "nat": {
+    "not": [
+     "CA"
+    ]
+   },
+   "noHigher": true,
+   "cycles": [
+    {
+     "intake": "2027/28",
+     "closes": "2026-11-15"
+    }
+   ],
+   "apply": "nomination",
+   "url": "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/",
+   "note": {
+    "en": "For students coming straight from school with top marks and financial need.",
+    "fa": "برای فارغان نو مکتب با نمره‌های عالی و نیاز مالی."
+   },
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "knight-hennessy",
+   "name": {
+    "en": "Knight-Hennessy Scholars, Stanford",
+    "fa": "بورسیه نایت هنسی ستنفورد"
+   },
+   "country": "US",
+   "levels": [
+    "M",
+    "P"
+   ],
+   "fund": "full",
+   "src": "official",
+   "nat": "all",
+   "age": "none",
+   "state": "unknown",
+   "apply": "admission",
+   "url": "https://knight-hennessy.stanford.edu/admission/before-you-apply/eligibility",
+   "note": {
+    "en": "Any country and any subject. For 2027 entry, your bachelor's must be from 2020 or later.",
+    "fa": "همه کشورها و رشته‌ها. برای ۲۰۲۷ سند لیسانس باید از ۲۰۲۰ یا بعدتر باشد."
+   },
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "aauw-international",
+   "name": {
+    "en": "AAUW International Fellowships (Women)",
+    "fa": "فلوشیپ AAUW برای زنان"
+   },
+   "country": "US",
+   "levels": [
+    "M",
+    "P"
+   ],
+   "fund": "partial",
+   "src": "official",
+   "nat": {
+    "not": [
+     "US"
+    ]
+   },
+   "women": true,
+   "covers": [
+    "living"
+   ],
+   "state": "unknown",
+   "apply": "online",
+   "url": "https://www.aauw.org/resources/programs/fellowships-grants/aauw-international-fellowships/",
+   "note": {
+    "en": "20,000 dollars for a master's and 25,000 for a PhD, in science and technology.",
+    "fa": "۲۰ هزار دالر برای ماستری و ۲۵ هزار برای دوکتورا، در ساینس و تکنالوژی."
+   },
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "australia-awards",
+   "name": {
+    "en": "Australia Awards Scholarships",
+    "fa": "بورسیه دولت آسترالیا"
+   },
+   "country": "AU",
+   "levels": [
+    "B",
+    "M",
+    "P"
+   ],
+   "fund": "full",
+   "src": "official",
+   "nat": {
+    "only": [
+     "DZ",
+     "AO",
+     "BD",
+     "BT",
+     "BW",
+     "BN",
+     "KH",
+     "CI",
+     "CD",
+     "EG",
+     "ET",
+     "FM",
+     "FJ",
+     "GH",
+     "GN",
+     "GM",
+     "ID",
+     "KI",
+     "KE",
+     "LA",
+     "MG",
+     "MW",
+     "MV",
+     "MH",
+     "MU",
+     "MN",
+     "MA",
+     "MZ",
+     "MM",
+     "NA",
+     "NP",
+     "NG",
+     "NU",
+     "PK",
+     "PG",
+     "PH",
+     "RW",
+     "WS",
+     "SL",
+     "SB",
+     "ZA",
+     "LK",
+     "TZ",
+     "TH",
+     "TL",
+     "TO",
+     "TV",
+     "UG",
+     "ZM",
+     "ZW"
+    ],
+    "othersAsk": true,
+    "not": [
+     "AF"
+    ]
+   },
+   "cycles": [
+    {
+     "intake": "2027",
+     "opens": "2026-02-01",
+     "closes": "2026-04-30"
+    }
+   ],
+   "apply": "online",
+   "url": "https://www.dfat.gov.au/people-to-people/australia-awards/australia-awards-scholarships-opening-and-closing-dates",
+   "note": {
+    "en": "Levels depend on your country. Applications usually open on 1 February.",
+    "fa": "سطح تحصیل به کشور شما بستگی دارد. درخواست معمولاً از اول فبروری باز می‌شود."
+   },
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "melbourne-research",
+   "name": {
+    "en": "University of Melbourne Research Scholarships (Health)",
+    "fa": "بورسیه تحقیق پوهنتون ملبورن (صحت)"
+   },
+   "country": "AU",
+   "levels": [
+    "M",
+    "P"
+   ],
+   "fund": "varies",
+   "src": "reported",
+   "nat": "all",
+   "cycles": [
+    {
+     "intake": "2027",
+     "closes": "2027-01-31"
+    },
+    {
+     "intake": "2027",
+     "closes": "2027-05-15"
+    }
+   ],
+   "covers": [
+    "tuition",
+    "living"
+   ],
+   "apply": "admission",
+   "url": "https://study.unimelb.edu.au/",
+   "note": {
+    "en": "Find a supervisor first. Other faculties have different dates.",
+    "fa": "اول یک استاد رهنما پیدا کنید. پوهنځی‌های دیگر تاریخ جدا دارند."
+   },
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "new-zealand",
+   "name": {
+    "en": "Manaaki New Zealand Scholarships",
+    "fa": "بورسیه نیوزیلند"
+   },
+   "country": "NZ",
+   "levels": [
+    "B",
+    "M",
+    "P"
+   ],
+   "fund": "full",
+   "src": "official",
+   "nat": {
+    "only": [
+     "FJ",
+     "NC",
+     "PF",
+     "WF",
+     "KI",
+     "NR",
+     "NU",
+     "FM",
+     "PW",
+     "MH",
+     "PG",
+     "WS",
+     "SB",
+     "TO",
+     "TV",
+     "VU",
+     "KH",
+     "ID",
+     "LA",
+     "MY",
+     "NP",
+     "PH",
+     "TH",
+     "TL",
+     "VN"
+    ],
+    "othersAsk": true,
+    "not": [
+     "AF"
+    ]
+   },
+   "state": "unknown",
+   "apply": "online",
+   "url": "https://www.nzscholarships.govt.nz/check-eligible-countries/",
+   "note": {
+    "en": "For Pacific and South-East Asian countries.",
+    "fa": "برای کشورهای بحرالکاهل و جنوب‌شرق آسیا."
+   },
+   "checked": "2026-12-25"
+  }
+ ]
+}
