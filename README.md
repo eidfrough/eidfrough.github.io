@@ -33,4 +33,8 @@ Node.js 20 or newer: `npm install`, `npm run dev`, then `npm run build`. Replace
 All text is in `src/i18n.js`. The "See how it works" animation is `src/Guide.jsx`, and its captions are `g1` to `g6`. The eligibility logic is in `src/logic.js`.
 
 ## Privacy
-A student's answers stay in their own browser. There is no account, server, tracking or advertising.
+A student's answers stay in their own browser. There is no account or advertising.
+
+## Usage numbers
+
+`src/count.js` sends one anonymous request a day from each device to GoatCounter (site `scholarai-af`): `new`, `back` or `details`. Answers, searches and scholarship names are never sent. The owner's dashboard is `public/stats/index.html`, a separate page that students never download. It reads the numbers with a GoatCounter API key that stays in the owner's browser.

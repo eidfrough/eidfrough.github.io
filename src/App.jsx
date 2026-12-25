@@ -4,6 +4,7 @@ import { DICT, makeT, num } from "./i18n.js";
 import { cname, countries, isSpecial } from "./countries.js";
 import { Guide } from "./Guide.jsx";
 import { findPlace, plain } from "./find.js";
+import { count } from "./count.js";
 import { ageText, check, dateBlock, dateLong, eduKey, gradeText, loadList, loadMe, saveList, saveMe, toNum, toYear, usable, when } from "./logic.js";
 
 const Ctx = createContext(); const use = () => useContext(Ctx);
@@ -18,6 +19,7 @@ export default function App() {
   const t = useMemo(() => makeT(lang), [lang]);
   const load = () => { setErr(false); fetch("./data/scholarships.json", { cache: "no-cache" }).then((x) => { if (!x.ok) throw 0; return x.json(); }).then((d) => setData({ ...d, scholarships: d.scholarships.filter(usable) })).catch(() => setErr(true)); };
   useEffect(load, []);
+  useEffect(() => { if (data) count(!!me); }, [!!data, !!me]);
   useEffect(() => { const h = () => setR(route()); window.addEventListener("hashchange", h); return () => window.removeEventListener("hashchange", h); }, []);
   useEffect(() => { document.documentElement.lang = lang === "fa" ? "fa-AF" : "en"; document.documentElement.dir = lang === "fa" ? "rtl" : "ltr"; try { localStorage.setItem("scholarai:lang", lang); } catch {} }, [lang]);
   useEffect(() => { const h = document.querySelector("main h1"); document.title = (h ? h.textContent + " | " : "") + "ScholarAI"; if (first.current) { if (h) first.current = false; return; } window.scrollTo(0, r[0] === "" && prev.current === "s" ? spot.current : 0); prev.current = r[0]; h?.focus({ preventScroll: true }); }, [r.join("/"), !!data]);
@@ -34,7 +36,7 @@ export default function App() {
       {err ? <div className="empty" role="alert"><p>{t("loadErr")}</p><button className="btn" onClick={load}>{t("retry")}</button></div> : !data ? <p className="empty" role="status">{t("loading")}</p>
         : r[0] === "s" ? <Detail key={r[1]} id={r[1]} />   : tab === 1 ? <Me key={r[1] || "me"} from={r[1]} /> : <List />}
     </main>
-    <footer className="wrap foot"><p>{t("foot")}</p>{data && <p>{t("updated")}: {dateLong(data.updated, lang)}</p>}</footer>
+    <footer className="wrap foot"><p>{t("foot")}</p><p>{t("counted")}</p>{data && <p>{t("updated")}: {dateLong(data.updated, lang)}</p>}</footer>
     <Nav cls="bottom" />
   </Ctx.Provider>;
 }
