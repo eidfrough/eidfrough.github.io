@@ -1,0 +1,17 @@
+name: ScholarAI rebuild test
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/scholarai-test.yml]
+permissions: { contents: read, pages: write }
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    env: { GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - run: |
+          sleep 50
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          for i in 1 2 3 4 5 6; do sleep 12; gh api "repos/$GITHUB_REPOSITORY/pages/builds/latest" --jq '[.status,.created_at,.pusher.login,.commit]|@tsv'; done
+      - run: |
+          curl -sL -m 30 -A "Mozilla/5.0" https://biasiswa.mohe.gov.my/INTER/index.php | sed 's/<[^>]*>/ /g' | tr -s ' \n\t' ' ' | grep -oiE '.{200}(31 dec|december 2026|2026-12-31).{200}' | head -5 || true
