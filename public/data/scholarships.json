@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25",
+ "updated": "2026-12-26",
  "visa": {
   "GB": {
    "nat": [
@@ -3989,6 +3989,1181 @@
      "closes": "2026-04-10"
     }
    ]
+  },
+  {
+   "id": "mtcp-malaysia",
+   "name": {
+    "en": "Malaysia MTCP Scholarship",
+    "fa": "بورسیه مالیزیا MTCP"
+   },
+   "country": "MY",
+   "levels": [
+    "M"
+   ],
+   "fund": "full",
+   "src": "official",
+   "nat": {
+    "only": [
+     "AF",
+     "AL",
+     "DZ",
+     "AO",
+     "AG",
+     "AR",
+     "AZ",
+     "BS",
+     "BH",
+     "BD",
+     "BB",
+     "BZ",
+     "BJ",
+     "BT",
+     "BO",
+     "BA",
+     "BW",
+     "BR",
+     "BN",
+     "BF",
+     "CV",
+     "KH",
+     "CM",
+     "CF",
+     "CL",
+     "CN",
+     "CO",
+     "KM",
+     "CR",
+     "CI",
+     "HR",
+     "CU",
+     "CD",
+     "CG",
+     "DJ",
+     "DM",
+     "DO"
+    ],
+    "othersAsk": true
+   },
+   "age": {
+    "M": [
+     0,
+     45
+    ]
+   },
+   "grade": {
+    "M": {
+     "gpa": 3
+    }
+   },
+   "ielts": 6,
+   "covers": [
+    "tuition",
+    "living",
+    "travel"
+   ],
+   "apply": "online",
+   "docs": [
+    "passport",
+    "admission",
+    "transcripts",
+    "certificates",
+    "english",
+    "references",
+    "medical"
+   ],
+   "url": "https://mtcp.kln.gov.my/scholarship",
+   "note": {
+    "en": "Paid by Malaysia's Ministry of Foreign Affairs. An earlier degree taught in English can replace the English test.",
+    "fa": "وزارت خارجه مالیزیا می‌پردازد. اگر تحصیل قبلی شما به انگلیسی بوده، امتحان انگلیسی لازم نیست."
+   },
+   "cycles": [
+    {
+     "intake": "2026/27",
+     "opens": "2026-05-04",
+     "closes": "2026-06-12"
+    }
+   ],
+   "checked": "2026-12-26"
+  },
+  {
+   "id": "albukhary-malaysia",
+   "name": {
+    "en": "Albukhary International University Scholarship",
+    "fa": "بورسیه پوهنتون البخاری مالیزیا"
+   },
+   "country": "MY",
+   "levels": [
+    "B"
+   ],
+   "fund": "full",
+   "src": "official",
+   "nat": "all",
+   "age": {
+    "B": [
+     17,
+     20
+    ]
+   },
+   "covers": [
+    "tuition",
+    "housing"
+   ],
+   "apply": "online",
+   "docs": [
+    "passport",
+    "photo",
+    "transcripts",
+    "certificates"
+   ],
+   "url": "https://aiu.edu.my/scholarship/",
+   "note": {
+    "en": "For low-income families: household income under 300 US dollars a month. You must be unmarried. Without an English certificate you take English classes there first. The university may give full or part funding.",
+    "fa": "برای فامیل‌های کم‌درآمد: عاید فامیل کمتر از ۳۰۰ دالر در ماه. باید مجرد باشید. اگر سند انگلیسی ندارید، اول آن‌جا کورس انگلیسی می‌خوانید. پوهنتون ممکن است کمک کامل یا قسمی بدهد."
+   },
+   "cycles": [
+    {
+     "intake": "2026/27",
+     "closes": "2026-07-31"
+    }
+   ],
+   "checked": "2026-12-26"
+  },
+  {
+   "id": "adb-japan",
+   "name": {
+    "en": "ADB–Japan Scholarship Program",
+    "fa": "بورسیه بانک انکشاف آسیایی و جاپان"
+   },
+   "country": "ANY",
+   "levels": [
+    "M"
+   ],
+   "fund": "full",
+   "src": "official",
+   "nat": {
+    "only": [
+     "AF",
+     "AM",
+     "AZ",
+     "BD",
+     "BT"
+    ],
+    "othersAsk": true
+   },
+   "age": {
+    "M": [
+     0,
+     35
+    ]
+   },
+   "work": 2,
+   "liveHome": true,
+   "covers": [
+    "tuition",
+    "living",
+    "housing",
+    "books",
+    "health",
+    "travel"
+   ],
+   "state": "varies",
+   "apply": "admission",
+   "docs": [
+    "form",
+    "certificates",
+    "transcripts",
+    "work",
+    "references"
+   ],
+   "url": "https://www.adb.org/work-with-us/careers/japan-scholarship-program",
+   "note": {
+    "en": "You study at one of 27 universities in Asia, 17 of them in Japan. Each university sets its own date. You must live in your own country when you apply and return there for two years afterwards.",
+    "fa": "در یکی از ۲۷ پوهنتون آسیا درس می‌خوانید؛ ۱۷ تای آن در جاپان است. هر پوهنتون تاریخ خود را دارد. هنگام درخواست باید در کشور خود زندگی کنید و بعد از تحصیل دو سال به کشور خود برگردید."
+   },
+   "checked": "2026-12-26"
+  },
+  {
+   "id": "kaust",
+   "name": {
+    "en": "KAUST Fellowship",
+    "fa": "بورسیه پوهنتون KAUST عربستان"
+   },
+   "country": "SA",
+   "levels": [
+    "M",
+    "P"
+   ],
+   "fund": "full",
+   "src": "reported",
+   "nat": "all",
+   "covers": [
+    "tuition",
+    "living",
+    "housing",
+    "health",
+    "travel"
+   ],
+   "apply": "online",
+   "docs": [
+    "passport",
+    "transcripts",
+    "cv",
+    "statement",
+    "references",
+    "english"
+   ],
+   "url": "https://kaust.edu.sa/study/admissions-faqs",
+   "note": {
+    "en": "Science, engineering and computing. Everyone who is admitted is considered. There is no fixed minimum grade, but most students have very high grades.",
+    "fa": "ساینس، انجنیری و کمپیوتر. هر کسی که پذیرش بگیرد در نظر گرفته می‌شود. حداقل نمره تعیین نشده، اما نمره‌های بیشتر محصلان بسیار بلند است."
+   },
+   "cycles": [
+    {
+     "intake": "2027/28",
+     "opens": "2026-09-28",
+     "closes": "2027-01-03"
+    }
+   ],
+   "checked": "2026-12-26"
+  },
+  {
+   "id": "doha-institute",
+   "name": {
+    "en": "Doha Institute for Graduate Studies Scholarships",
+    "fa": "بورسیه انستیتوت دوحه"
+   },
+   "country": "QA",
+   "levels": [
+    "M",
+    "P"
+   ],
+   "fund": "full",
+   "src": "reported",
+   "nat": {
+    "not": [
+     "QA"
+    ]
+   },
+   "covers": [
+    "tuition",
+    "living",
+    "housing"
+   ],
+   "apply": "admission",
+   "url": "https://www.dohainstitute.edu.qa/",
+   "note": {
+    "en": "Social sciences, public policy, economics and similar subjects. Good Arabic is important here. You apply for admission first, then the university sends the scholarship form.",
+    "fa": "علوم اجتماعی، پالیسی عامه، اقتصاد و رشته‌های مشابه. زبان عربی خوب مهم است. اول برای پذیرش درخواست بدهید، بعد پوهنتون فورمه بورسیه را می‌فرستد."
+   },
+   "cycles": [
+    {
+     "intake": "2027/28",
+     "opens": "2026-09-01",
+     "closes": "2027-01-15"
+    }
+   ],
+   "checked": "2026-12-26"
+  },
+  {
+   "id": "singa-singapore",
+   "name": {
+    "en": "Singapore International Graduate Award (SINGA)",
+    "fa": "بورسیه دوکتورای سنگاپور SINGA"
+   },
+   "country": "SG",
+   "levels": [
+    "P"
+   ],
+   "fund": "full",
+   "src": "official",
+   "nat": {
+    "not": [
+     "SG"
+    ]
+   },
+   "covers": [
+    "tuition",
+    "living",
+    "travel"
+   ],
+   "apply": "online",
+   "docs": [
+    "passport",
+    "transcripts",
+    "references"
+   ],
+   "url": "https://www.a-star.edu.sg/Scholarships/for-graduate-studies/singapore-international-graduate-award-singa",
+   "note": {
+    "en": "PhD in science and engineering. There are two rounds each year: one closes on 1 June, the other on 1 December.",
+    "fa": "دوکتورا در ساینس و انجنیری. هر سال دو دوره دارد: یکی اول جون و دیگری اول دسمبر بسته می‌شود."
+   },
+   "cycles": [
+    {
+     "intake": "2027/28",
+     "opens": "2026-06-02",
+     "closes": "2026-12-01"
+    },
+    {
+     "intake": "2027/28",
+     "opens": "2026-12-02",
+     "closes": "2027-06-01"
+    }
+   ],
+   "checked": "2026-12-26"
+  },
+  {
+   "id": "cas-anso",
+   "name": {
+    "en": "China CAS-ANSO Scholarship",
+    "fa": "بورسیه چین CAS-ANSO"
+   },
+   "country": "CN",
+   "levels": [
+    "M",
+    "P"
+   ],
+   "fund": "full",
+   "src": "official",
+   "nat": {
+    "not": [
+     "CN"
+    ]
+   },
+   "age": {
+    "M": [
+     0,
+     30
+    ],
+    "P": [
+     0,
+     35
+    ]
+   },
+   "covers": [
+    "tuition",
+    "living"
+   ],
+   "apply": "online",
+   "docs": [
+    "passport",
+    "photo",
+    "certificates",
+    "transcripts",
+    "cv",
+    "references",
+    "studyplan",
+    "english"
+   ],
+   "url": "https://ic.ustc.edu.cn/en/v7list.php?id=619",
+   "note": {
+    "en": "Science subjects at two universities, USTC and UCAS. Apply to only one of them. Your referees must also send their letters before the closing date.",
+    "fa": "رشته‌های ساینس در دو پوهنتون USTC و UCAS. فقط به یکی درخواست بدهید. استادان شما هم باید سفارش‌نامه را پیش از تاریخ ختم بفرستند."
+   },
+   "cycles": [
+    {
+     "intake": "2027/28",
+     "opens": "2026-11-17",
+     "closes": "2027-02-28"
+    }
+   ],
+   "checked": "2026-12-26"
+  },
+  {
+   "id": "schwarzman",
+   "name": {
+    "en": "Schwarzman Scholars",
+    "fa": "بورسیه شوارزمن چین"
+   },
+   "country": "CN",
+   "levels": [
+    "M"
+   ],
+   "fund": "full",
+   "src": "official",
+   "nat": {
+    "not": [
+     "CN",
+     "HK",
+     "MO",
+     "TW"
+    ]
+   },
+   "age": {
+    "M": [
+     18,
+     28
+    ]
+   },
+   "covers": [
+    "tuition",
+    "living",
+    "housing",
+    "travel"
+   ],
+   "apply": "online",
+   "docs": [
+    "statement",
+    "transcripts",
+    "cv",
+    "references",
+    "english"
+   ],
+   "url": "https://www.schwarzmanscholars.org/admissions/",
+   "note": {
+    "en": "One-year master's in global affairs at Tsinghua University, Beijing, taught in English. It looks for leaders and is very competitive.",
+    "fa": "ماستری یک‌ساله امور جهانی در پوهنتون چینگ‌هوا، بیجینگ، به زبان انگلیسی. رهبری مهم است و رقابت بسیار سخت است."
+   },
+   "cycles": [
+    {
+     "intake": "2027/28",
+     "opens": "2026-04-08",
+     "closes": "2026-09-09"
+    }
+   ],
+   "checked": "2026-12-26"
+  },
+  {
+   "id": "kaist-graduate",
+   "name": {
+    "en": "KAIST Scholarship: Graduate",
+    "fa": "بورسیه KAIST کوریا: ماستری و دوکتورا"
+   },
+   "country": "KR",
+   "levels": [
+    "M",
+    "P"
+   ],
+   "fund": "full",
+   "src": "reported",
+   "nat": {
+    "not": [
+     "KR"
+    ]
+   },
+   "covers": [
+    "tuition",
+    "living",
+    "health"
+   ],
+   "apply": "admission",
+   "docs": [
+    "passport",
+    "transcripts",
+    "certificates",
+    "references",
+    "english",
+    "statement"
+   ],
+   "url": "https://admission.kaist.ac.kr/intl-graduate/FinancialSupport/Scholarship",
+   "note": {
+    "en": "Science and technology. Choose the KAIST Scholarship inside the admission form; there is no separate form. There is also a round in August for spring.",
+    "fa": "ساینس و تکنالوژی. در فورمه پذیرش، بورسیه KAIST را انتخاب کنید؛ فورمه جدا ندارد. در ماه اگست هم یک دوره برای بهار دارد."
+   },
+   "cycles": [
+    {
+     "intake": "2027/28",
+     "opens": "2027-01-07",
+     "closes": "2027-02-05"
+    }
+   ],
+   "checked": "2026-12-26"
+  },
+  {
+   "id": "kaist-undergraduate",
+   "name": {
+    "en": "KAIST Scholarship: Bachelor's",
+    "fa": "بورسیه KAIST کوریا: لیسانس"
+   },
+   "country": "KR",
+   "levels": [
+    "B"
+   ],
+   "fund": "full",
+   "src": "official",
+   "nat": {
+    "not": [
+     "KR"
+    ]
+   },
+   "covers": [
+    "tuition",
+    "living",
+    "health"
+   ],
+   "apply": "admission",
+   "docs": [
+    "passport",
+    "transcripts",
+    "certificates",
+    "references",
+    "english",
+    "statement"
+   ],
+   "url": "https://admission.kaist.ac.kr/intl-undergraduate",
+   "note": {
+    "en": "Science and technology. Choose the KAIST Scholarship inside the admission form. You can ask for a waiver of the application fee.",
+    "fa": "ساینس و تکنالوژی. در فورمه پذیرش، بورسیه KAIST را انتخاب کنید. می‌توانید معافیت از فیس درخواست را بخواهید."
+   },
+   "cycles": [
+    {
+     "intake": "2027/28",
+     "opens": "2026-11-10",
+     "closes": "2027-01-14"
+    }
+   ],
+   "checked": "2026-12-26"
+  },
+  {
+   "id": "nyu-abu-dhabi",
+   "name": {
+    "en": "NYU Abu Dhabi Financial Aid",
+    "fa": "کمک مالی پوهنتون نیویارک در ابوظبی"
+   },
+   "country": "AE",
+   "levels": [
+    "B"
+   ],
+   "fund": "varies",
+   "src": "official",
+   "nat": "all",
+   "covers": [
+    "tuition",
+    "housing",
+    "travel"
+   ],
+   "apply": "admission",
+   "docs": [
+    "transcripts",
+    "certificates",
+    "references",
+    "statement"
+   ],
+   "url": "https://nyuad.nyu.edu/en/admissions/undergraduate/scholarships-and-financial-aid.html",
+   "note": {
+    "en": "The help depends on what your family can pay. Admission is very competitive. After you apply, send the financial aid form (CSS Profile) by 1 February.",
+    "fa": "کمک به توان مالی فامیل شما بستگی دارد. رقابت بسیار سخت است. بعد از درخواست، فورمه کمک مالی (CSS Profile) را تا اول فبروری بفرستید."
+   },
+   "cycles": [
+    {
+     "intake": "2027/28",
+     "closes": "2027-01-05"
+    }
+   ],
+   "checked": "2026-12-26"
+  },
+  {
+   "id": "eth-excellence",
+   "name": {
+    "en": "ETH Zurich Excellence Scholarship (ESOP)",
+    "fa": "بورسیه ETH زوریخ"
+   },
+   "country": "CH",
+   "levels": [
+    "M"
+   ],
+   "fund": "full",
+   "src": "official",
+   "nat": "all",
+   "covers": [
+    "tuition",
+    "living"
+   ],
+   "apply": "admission",
+   "docs": [
+    "transcripts",
+    "certificates",
+    "references",
+    "cv",
+    "statement"
+   ],
+   "url": "https://ethz.ch/students/en/studies/financial/scholarships/excellencescholarship.html",
+   "note": {
+    "en": "For excellent bachelor's students. Apply for the master's and the scholarship together, with a short plan for your thesis.",
+    "fa": "برای محصلان ممتاز لیسانس. برای ماستری و بورسیه یک‌جا درخواست بدهید، همراه با طرح کوتاه پایان‌نامه."
+   },
+   "cycles": [
+    {
+     "intake": "2027/28",
+     "opens": "2026-11-01",
+     "closes": "2026-11-30"
+    }
+   ],
+   "checked": "2026-12-26"
+  },
+  {
+   "id": "epfl-excellence",
+   "name": {
+    "en": "EPFL Excellence Fellowships",
+    "fa": "بورسیه EPFL سویس"
+   },
+   "country": "CH",
+   "levels": [
+    "M"
+   ],
+   "fund": "partial",
+   "src": "official",
+   "nat": "all",
+   "covers": [
+    "living"
+   ],
+   "apply": "admission",
+   "docs": [
+    "transcripts",
+    "certificates",
+    "references",
+    "cv",
+    "statement"
+   ],
+   "url": "https://www.epfl.ch/education/master/master-excellence-fellowships/how-to-apply/",
+   "note": {
+    "en": "Pays 10,000 Swiss francs each semester. Tick the box for the fellowship in the master's application form.",
+    "fa": "هر سمستر ده هزار فرانک سویسی می‌پردازد. در فورمه ماستری خانه بورسیه را نشانی کنید."
+   },
+   "cycles": [
+    {
+     "intake": "2027/28",
+     "closes": "2026-12-15"
+    },
+    {
+     "intake": "2027/28",
+     "closes": "2027-03-31"
+    }
+   ],
+   "checked": "2026-12-26"
+  },
+  {
+   "id": "maeci-italy",
+   "name": {
+    "en": "Italian Government Scholarships (MAECI)",
+    "fa": "بورسیه دولت ایتالیا"
+   },
+   "country": "IT",
+   "levels": [
+    "M",
+    "P"
+   ],
+   "fund": "varies",
+   "src": "official",
+   "nat": {
+    "ask": true
+   },
+   "covers": [
+    "living"
+   ],
+   "apply": "online",
+   "docs": [
+    "passport",
+    "certificates",
+    "transcripts",
+    "english"
+   ],
+   "url": "https://studyinitaly.esteri.it/",
+   "note": {
+    "en": "Each year Italy publishes a list of countries that can apply. Check that your country is on it. You study in Italy for nine months at a time.",
+    "fa": "ایتالیا هر سال لست کشورهایی را که می‌توانند درخواست بدهند نشر می‌کند. ببینید کشور شما در لست است. هر بار برای نه ماه داده می‌شود."
+   },
+   "cycles": [
+    {
+     "intake": "2026/27",
+     "closes": "2026-03-26"
+    }
+   ],
+   "checked": "2026-12-26"
+  },
+  {
+   "id": "boell-germany",
+   "name": {
+    "en": "Heinrich Böll Foundation Scholarship",
+    "fa": "بورسیه بنیاد هاینریش بول آلمان"
+   },
+   "country": "DE",
+   "levels": [
+    "M",
+    "P"
+   ],
+   "fund": "full",
+   "src": "official",
+   "nat": {
+    "ask": true
+   },
+   "natOk": [
+    "AF"
+   ],
+   "covers": [
+    "living",
+    "health"
+   ],
+   "apply": "online",
+   "docs": [
+    "cv",
+    "certificates",
+    "transcripts",
+    "references",
+    "admission"
+   ],
+   "url": "https://www.boell.de/en/scholarships",
+   "note": {
+    "en": "You need German at about B2 level. Applicants from developing countries who do not yet live in Germany come first. Most public universities in Germany have no tuition fee.",
+    "fa": "زبان آلمانی در سطح B2 لازم است. متقاضیان کشورهای رو به انکشاف که هنوز در آلمان زندگی نمی‌کنند اولویت دارند. بیشتر پوهنتون‌های دولتی آلمان فیس ندارند."
+   },
+   "cycles": [
+    {
+     "intake": "2027/28",
+     "opens": "2026-07-15",
+     "closes": "2026-09-01"
+    },
+    {
+     "intake": "2027/28",
+     "opens": "2027-01-15",
+     "closes": "2027-03-01"
+    }
+   ],
+   "checked": "2026-12-26"
+  },
+  {
+   "id": "rotary-peace",
+   "name": {
+    "en": "Rotary Peace Fellowship",
+    "fa": "بورسیه صلح روتاری"
+   },
+   "country": "MULTI",
+   "levels": [
+    "M"
+   ],
+   "fund": "full",
+   "src": "official",
+   "nat": "all",
+   "work": 3,
+   "covers": [
+    "tuition",
+    "living",
+    "housing",
+    "travel"
+   ],
+   "apply": "online",
+   "docs": [
+    "cv",
+    "references",
+    "statement",
+    "transcripts",
+    "english"
+   ],
+   "url": "https://www.rotary.org/en/our-programs/peace-fellowships",
+   "note": {
+    "en": "For people who have worked in peace or development. At least three years must pass between your last degree and the start.",
+    "fa": "برای کسانی که در بخش صلح یا انکشاف کار کرده‌اند. باید حداقل سه سال از آخرین سند تحصیلی شما گذشته باشد."
+   },
+   "cycles": [
+    {
+     "intake": "2027/28",
+     "opens": "2026-02-01",
+     "closes": "2026-05-15"
+    }
+   ],
+   "checked": "2026-12-26"
+  },
+  {
+   "id": "uca-central-asia",
+   "name": {
+    "en": "University of Central Asia Financial Aid",
+    "fa": "کمک مالی پوهنتون آسیای میانه"
+   },
+   "country": "KG",
+   "levels": [
+    "B"
+   ],
+   "fund": "partial",
+   "src": "official",
+   "nat": "all",
+   "covers": [
+    "tuition",
+    "housing"
+   ],
+   "apply": "admission",
+   "docs": [
+    "passport",
+    "transcripts"
+   ],
+   "url": "https://ucentralasia.org/admissions/undergraduate/undergraduate-programmes",
+   "note": {
+    "en": "Campuses in Naryn (Kyrgyzstan) and Khorog (Tajikistan, near Badakhshan). A year costs 8,000 US dollars; aid can cover up to 6,500, partly as money you pay back later. There is an admission test in March.",
+    "fa": "کمپ‌ها در نارین (قرغیزستان) و خاروغ (تاجیکستان، نزدیک بدخشان). مصرف سالانه ۸۰۰۰ دالر است؛ کمک تا ۶۵۰۰ دالر می‌رسد و یک بخش آن را بعداً پس می‌دهید. امتحان شمول در ماه مارچ است."
+   },
+   "cycles": [
+    {
+     "intake": "2027/28",
+     "opens": "2026-10-15",
+     "closes": "2027-02-15"
+    }
+   ],
+   "checked": "2026-12-26"
+  },
+  {
+   "id": "auca",
+   "name": {
+    "en": "American University of Central Asia Aid",
+    "fa": "کمک مالی پوهنتون امریکایی آسیای میانه"
+   },
+   "country": "KG",
+   "levels": [
+    "B"
+   ],
+   "fund": "varies",
+   "src": "official",
+   "nat": "all",
+   "covers": [
+    "tuition"
+   ],
+   "apply": "admission",
+   "docs": [
+    "form",
+    "transcripts",
+    "certificates",
+    "passport"
+   ],
+   "url": "https://auca.kg/en/afghanstud/",
+   "note": {
+    "en": "In Bishkek. The university takes up to 40 new Afghan students a year. Scholarships for Afghans depend on donors, so ask what is open this year.",
+    "fa": "در شهر بیشکک. پوهنتون هر سال تا ۴۰ محصل نو از افغانستان می‌گیرد. بورسیه افغان‌ها به کمک‌کنندگان بستگی دارد؛ بپرسید امسال چه باز است."
+   },
+   "cycles": [
+    {
+     "intake": "2026/27",
+     "opens": "2026-03-01",
+     "closes": "2026-06-12"
+    }
+   ],
+   "checked": "2026-12-26"
+  },
+  {
+   "id": "south-asian-university",
+   "name": {
+    "en": "South Asian University Scholarships",
+    "fa": "بورسیه پوهنتون جنوب آسیا (سارک)"
+   },
+   "country": "IN",
+   "levels": [
+    "B",
+    "M",
+    "P"
+   ],
+   "fund": "varies",
+   "src": "reported",
+   "nat": {
+    "only": [
+     "AF",
+     "BD",
+     "BT",
+     "IN",
+     "MV",
+     "NP",
+     "PK",
+     "LK"
+    ],
+    "othersAsk": true
+   },
+   "covers": [
+    "tuition"
+   ],
+   "apply": "admission",
+   "docs": [
+    "passport",
+    "transcripts",
+    "certificates"
+   ],
+   "url": "https://admissions.sau.int/",
+   "note": {
+    "en": "In New Delhi, owned by the eight SAARC countries. There is an entrance test in April. Check that you can get an Indian visa.",
+    "fa": "در دهلی نو، مربوط هشت کشور سارک. امتحان شمول در ماه اپریل است. ببینید ویزای هند برای شما ممکن است یا نه."
+   },
+   "cycles": [
+    {
+     "intake": "2026/27",
+     "opens": "2026-02-24",
+     "closes": "2026-04-17"
+    }
+   ],
+   "checked": "2026-12-26"
+  },
+  {
+   "id": "mext-undergraduate",
+   "name": {
+    "en": "Japan MEXT Scholarship: Bachelor's",
+    "fa": "بورسیه جاپان MEXT: لیسانس"
+   },
+   "country": "JP",
+   "levels": [
+    "B"
+   ],
+   "fund": "full",
+   "src": "official",
+   "nat": {
+    "not": [
+     "JP"
+    ]
+   },
+   "born": {
+    "from": 2002
+   },
+   "covers": [
+    "tuition",
+    "living",
+    "travel"
+   ],
+   "apply": "embassy",
+   "docs": [
+    "form",
+    "transcripts",
+    "certificates",
+    "references",
+    "medical",
+    "photo"
+   ],
+   "url": "https://www.studyinjapan.go.jp/en/smap-stopj-applications-undergraduate.html",
+   "note": {
+    "en": "The Japanese embassy takes applications in April and May; each embassy sets its own date. You learn Japanese for one year first.",
+    "fa": "سفارت جاپان در اپریل و می درخواست می‌گیرد؛ هر سفارت تاریخ خود را دارد. اول یک سال زبان جاپانی می‌خوانید."
+   },
+   "cycles": [
+    {
+     "intake": "2027/28",
+     "opens": "2026-04-01",
+     "closes": "2026-05-31"
+    }
+   ],
+   "checked": "2026-12-26"
+  },
+  {
+   "id": "mccall-macbain",
+   "name": {
+    "en": "McCall MacBain Scholarships, McGill",
+    "fa": "بورسیه مک‌کال مک‌بین، پوهنتون مک‌گیل"
+   },
+   "country": "CA",
+   "levels": [
+    "M"
+   ],
+   "fund": "full",
+   "src": "official",
+   "nat": "all",
+   "covers": [
+    "tuition",
+    "living"
+   ],
+   "apply": "online",
+   "docs": [
+    "transcripts",
+    "cv",
+    "references",
+    "statement"
+   ],
+   "url": "https://mccallmacbainscholars.org/apply/",
+   "note": {
+    "en": "Any master's at McGill University. Your first bachelor's degree must be from the last five years, or you must be 30 or younger.",
+    "fa": "هر رشته ماستری در پوهنتون مک‌گیل. لیسانس شما باید از پنج سال گذشته باشد، یا سن شما ۳۰ یا کمتر باشد."
+   },
+   "cycles": [
+    {
+     "intake": "2027/28",
+     "closes": "2026-08-19"
+    }
+   ],
+   "checked": "2026-12-26"
+  },
+  {
+   "id": "ceu-vienna",
+   "name": {
+    "en": "Central European University Financial Aid",
+    "fa": "کمک مالی پوهنتون اروپای مرکزی، ویانا"
+   },
+   "country": "AT",
+   "levels": [
+    "B",
+    "M",
+    "P"
+   ],
+   "fund": "varies",
+   "src": "official",
+   "nat": "all",
+   "covers": [
+    "tuition"
+   ],
+   "state": "unknown",
+   "apply": "admission",
+   "docs": [
+    "transcripts",
+    "certificates",
+    "references",
+    "cv",
+    "statement",
+    "english"
+   ],
+   "url": "https://www.ceu.edu/admissions/financial-aid",
+   "note": {
+    "en": "In Vienna, taught in English. Bachelor's awards cover up to half of the fee. Ask for aid in the 'Funding' part of the application form.",
+    "fa": "در شهر ویانا، به زبان انگلیسی. در لیسانس تا نصف فیس را می‌پردازد. در فورمه درخواست، در بخش «Funding» کمک بخواهید."
+   },
+   "checked": "2026-12-26"
+  },
+  {
+   "id": "paris-saclay",
+   "name": {
+    "en": "Paris-Saclay International Master's Scholarship",
+    "fa": "بورسیه ماستری پوهنتون پاریس-ساکله"
+   },
+   "country": "FR",
+   "levels": [
+    "M"
+   ],
+   "fund": "partial",
+   "src": "official",
+   "nat": {
+    "not": [
+     "FR"
+    ]
+   },
+   "age": {
+    "M": [
+     0,
+     29
+    ]
+   },
+   "covers": [
+    "living",
+    "travel"
+   ],
+   "apply": "nomination",
+   "docs": [
+    "transcripts",
+    "certificates",
+    "references",
+    "statement"
+   ],
+   "url": "https://www.universite-paris-saclay.fr/en/admission/bourses-et-aides-financieres/international-masters-scholarships-program",
+   "note": {
+    "en": "Pays 10,000 euros a year. Get your master's admission early; the university then chooses who may apply. Refugees get extra points, so say this in your statement. For people who have not studied in France before.",
+    "fa": "سالانه ده هزار یورو می‌پردازد. پذیرش ماستری را زود بگیرید؛ بعد پوهنتون نامزدها را انتخاب می‌کند. پناهندگان امتیاز بیشتر می‌گیرند، پس این را در انگیزه‌نامه بنویسید. برای کسانی که پیش از این در فرانسه درس نخوانده‌اند."
+   },
+   "cycles": [
+    {
+     "intake": "2026/27",
+     "closes": "2026-03-25"
+    }
+   ],
+   "checked": "2026-12-26"
+  },
+  {
+   "id": "science-leuven",
+   "name": {
+    "en": "Science@Leuven Scholarship, KU Leuven",
+    "fa": "بورسیه ساینس پوهنتون لوون بلجیم"
+   },
+   "country": "BE",
+   "levels": [
+    "M"
+   ],
+   "fund": "varies",
+   "src": "official",
+   "nat": {
+    "ask": true
+   },
+   "apply": "admission",
+   "docs": [
+    "transcripts",
+    "certificates",
+    "english",
+    "references",
+    "statement"
+   ],
+   "url": "https://wet.kuleuven.be/english/scienceatleuvenscholarship",
+   "note": {
+    "en": "For master's programmes of the Faculty of Science. Apply for admission and register on the scholarship page before 15 February.",
+    "fa": "برای ماستری‌های پوهنحی ساینس. پیش از ۱۵ فبروری هم برای پذیرش درخواست بدهید و هم در صفحه بورسیه ثبت‌نام کنید."
+   },
+   "cycles": [
+    {
+     "intake": "2026/27",
+     "closes": "2026-02-14"
+    }
+   ],
+   "checked": "2026-12-26"
+  },
+  {
+   "id": "uiii-indonesia",
+   "name": {
+    "en": "UIII Scholarships, Indonesia",
+    "fa": "بورسیه پوهنتون بین‌المللی اسلامی اندونیزیا (UIII)"
+   },
+   "country": "ID",
+   "levels": [
+    "M",
+    "P"
+   ],
+   "fund": "varies",
+   "src": "official",
+   "nat": "all",
+   "grade": {
+    "M": {
+     "gpa": 3
+    }
+   },
+   "covers": [
+    "tuition"
+   ],
+   "apply": "online",
+   "docs": [
+    "passport",
+    "photo",
+    "transcripts",
+    "certificates",
+    "cv",
+    "references",
+    "statement",
+    "english"
+   ],
+   "url": "https://admissions.uiii.ac.id/home/en",
+   "note": {
+    "en": "The university lists one scholarship (PEMRI-UIII) for excellent Afghan students. Taught in English; one master's is in Arabic. Islamic Studies asks for IELTS 6.5. The application costs 50 US dollars.",
+    "fa": "پوهنتون یک بورسیه (PEMRI-UIII) مخصوص محصلان لایق افغان دارد. درس‌ها به انگلیسی است و یک ماستری به عربی. رشته مطالعات اسلامی IELTS 6.5 می‌خواهد. فیس درخواست ۵۰ دالر است."
+   },
+   "cycles": [
+    {
+     "intake": "2027/28",
+     "closes": "2027-03-31"
+    }
+   ],
+   "checked": "2026-12-26"
+  },
+  {
+   "id": "diyanet-turkiye",
+   "name": {
+    "en": "Türkiye Diyanet Foundation Scholarships",
+    "fa": "بورسیه بنیاد دیانت ترکیه"
+   },
+   "country": "TR",
+   "levels": [
+    "H",
+    "B"
+   ],
+   "fund": "full",
+   "src": "official",
+   "nat": {
+    "ask": true
+   },
+   "state": "varies",
+   "apply": "online",
+   "docs": [
+    "passport",
+    "photo",
+    "transcripts",
+    "certificates"
+   ],
+   "url": "https://diyanetburslari.tdv.org/en/",
+   "note": {
+    "en": "Mostly religious schools and Islamic studies. Dates change for each programme: see 'Application Calendar' on the site. It is free; never pay anyone for it.",
+    "fa": "بیشتر برای مکتب‌های دینی و مطالعات اسلامی. تاریخ هر برنامه فرق دارد: «Application Calendar» را در سایت ببینید. رایگان است؛ به هیچ کس پول ندهید."
+   },
+   "checked": "2026-12-26"
   }
  ]
 }
