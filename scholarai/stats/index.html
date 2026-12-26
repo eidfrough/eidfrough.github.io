@@ -81,16 +81,22 @@ async function ask(what, q) {
   if (!r.ok) throw new Error(`GoatCounter is not answering now (error ${r.status}). Try again later.`);
   return r.json();
 }
+// The key is removed only by Disconnect, or when a newly pasted key never worked. Any other problem keeps it and tries again.
+let fresh = false, tries = 0, timer = 0;
+const later = () => { clearTimeout(timer); if (tries < 4) timer = setTimeout(load, [3, 10, 30, 60][tries++] * 1000); };
 async function load() {
-  show("msg", 0); if (!get()) { show("setup", 1); show("dash", 0); show("tools", 0); return; }
+  clearTimeout(timer); show("msg", 0); if (!get()) { show("setup", 1); show("dash", 0); show("tools", 0); return; }
   show("setup", 0); show("wait", !data); $("again").disabled = true;
   try {
     const hits = (await ask("hits", { daily: "true" })).hits || [], by = {}; let id = null;
     for (const h of hits) { const k = h.path.replace(/^\//, ""); if (!["new", "back", "details"].includes(k)) continue; if (k === "new") id = h.path_id; by[k] = Object.fromEntries((h.stats || []).map((s) => [s.day, s.daily])); }
     const places = id === null ? [] : (await ask("locations", { include_paths: id })).stats || [];
     const days = [], today = iso(new Date()); for (let d = START; d <= today; d = add(d, 1)) days.push({ day: d, n: by.new?.[d] || 0, b: by.back?.[d] || 0, det: by.details?.[d] || 0 });
-    data = { days, places }; show("dash", 1); show("tools", 1); draw();
-  } catch (e) { $("msg").textContent = e.message; show("msg", 1); if (e.key) { put(""); data = null; } if (!data) { show("dash", 0); show("setup", 1); show("tools", !!get()); } }
+    data = { days, places }; fresh = false; tries = 0; show("dash", 1); show("tools", 1); draw();
+  } catch (e) { const bad = e.key && (fresh || tries > 0); // One refusal of a key that has worked before is not trusted.
+    if (e.key && fresh) { put(""); data = null; }
+    $("msg").textContent = !get() ? e.message : bad ? "GoatCounter is refusing your saved token. It is still saved, so press Refresh to try again. If this continues, create a new token and paste it below." : e.key ? "Checking the connection again…" : e.message + " You are still connected.";
+    show("msg", 1); show("dash", !!data); show("tools", !!get()); show("setup", !get() || bad); if (get()) later(); }
   show("wait", 0); $("again").disabled = false;
 }
 const sum = (a, k) => a.reduce((s, x) => s + x[k], 0);
@@ -134,8 +140,8 @@ function chart() {
   $("rows").replaceChildren(...[...d].reverse().map((x) => { const r = el("tr"); r.append(el("td", name(x)), el("td", nf(x.n)), el("td", nf(x.b)), el("td", nf(x.n + x.b))); return r; }));
 }
 document.querySelectorAll("[data-r]").forEach((b) => b.addEventListener("click", () => { range = +b.dataset.r; document.querySelectorAll("[data-r]").forEach((x) => x.setAttribute("aria-pressed", x === b)); chart(); }));
-$("form").addEventListener("submit", (e) => { e.preventDefault(); const v = $("key").value.trim(); if (!v) return; $("key").value = ""; put(v); load(); });
-$("again").addEventListener("click", load); $("out").addEventListener("click", () => { put(""); data = null; load(); });
+$("form").addEventListener("submit", (e) => { e.preventDefault(); const v = $("key").value.trim(); if (!v) return; $("key").value = ""; put(v); fresh = true; tries = 0; navigator.storage?.persist?.().catch(() => {}); load(); });
+const retry = () => { tries = 0; load(); }; $("again").addEventListener("click", retry); addEventListener("online", () => { if (get()) retry(); }); $("out").addEventListener("click", () => { put(""); data = null; load(); });
 let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { if (data) chart(); }, 150); });
 load();
 </script>
