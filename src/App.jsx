@@ -62,7 +62,8 @@ export default function App() {
       {err ? <div className="empty" role="alert"><p>{t("loadErr")}</p><button className="btn" onClick={load}>{t("retry")}</button></div> : !data ? <p className="empty" role="status">{t("loading")}</p>
         : r[0] === "s" ? <Detail key={r[1]} id={r[1]} />   : tab === 1 ? <div className="narrow"><Me key={r[1] || "me"} from={r[1]} /></div> : tab === 2 ? <Letter path={r} lang={lang} t={t} me={me} data={data} list={list} /> : <List />}
     </main>
-    <footer className="wrap foot"><p>{t("foot")}</p><p>{t("counted")}</p>{data && <p>{t("updated")}: {dateLong(data.updated, lang)}</p>}</footer>
+    <footer><div className="wrap foot"><p>{t("foot")}</p><p>{t("counted")}</p>{data && <p>{t("updated")}: {dateLong(data.updated, lang)}</p>}</div>
+      <div className="mark"><div className="wrap"><p className="mname"><span className="logo"><GraduationCap size={26} aria-hidden="true" /></span><bdi>ScholarAI</bdi></p><p className="csign"><bdi lang="en" dir="ltr">© 2026 Dr. Frough</bdi><span><span className="sr">. </span>{t("rights")}</span></p></div></div></footer>
     <Nav cls="bottom" />
   </Ctx.Provider>;
 }
