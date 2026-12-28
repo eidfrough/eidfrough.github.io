@@ -47,18 +47,27 @@ Node.js 20 or newer: `npm install`, `npm run dev`, then `npm run build`. Replace
 All text is in `src/i18n.js`. The "How to use this interface" animation is `src/Guide.jsx`, and its captions are `g1` to `g7`. The eligibility logic is in `src/logic.js`.
 
 ## My letter
-`src/letter/` is the page that helps a student write a motivation letter. It is a separate file that is downloaded only when somebody opens it, and it works without any AI service, server or cost.
+`src/letter/` is the page that helps a student write a motivation letter. It is a separate file that is downloaded only when somebody opens it, and everything except the "Write my letter" and "Improve it" buttons works without any service.
 - `rules.js`: what each funder asks for, its rule about AI, and the official page it was read on. Add a scholarship only after reading its official page, and update `SEEN`. If a scholarship asks for a letter only in its form, add its id to `LETTER_IN_FORM` in `src/App.jsx` too. The list of countries where each AI service is offered is at the end.
 - `review.js`: the letter check. It looks only at words, on the student's device, and gives a reason for every point. There is no score.
-- `LetterGuide.jsx`: the animation "How to use this feature". Captions are `f1` to `f9` in `texts.js`; `src/Guide.jsx` plays it.
+- `LetterGuide.jsx`: the animation "How to use this feature". Captions are `f1` to `f10` in `texts.js`; `src/Guide.jsx` plays it.
 - `voice.jsx`: speaking instead of typing, with the browser's own speech tool (Chrome, Edge, Safari). Free, no key. Browsers have Persian, not Dari on its own.
 - `translate.js`: numbers the Dari answers for Google Translate and puts the English back in place. The student copies and pastes; the site calls no translation service.
 - The instruction that turns a spoken story into a letter is `instruction()` in `Letter.jsx`.
 - `texts.js`: all its words in English and Dari. `Letter.jsx`: the page.
-- Answers and letters are saved only in the student's browser (`scholarai:letter`). The site never sends them. The student can copy them into an AI service by hand, unless the funder forbids it.
+- `api.js`: calls the letter service described below, only after the student agrees and presses a button.
+- Answers and letters are saved only in the student's browser (`scholarai:letter`). Nothing is sent until the student agrees. Scholarships that forbid AI have no AI button.
+
+## The letter service
+`worker/` is a small free Cloudflare Worker (`https://letter.scholarai-af.workers.dev`) that turns answers into a letter with Cloudflare Workers AI. `core.js` has the instructions to the AI; `worker.js` has the limits.
+- Limits: one letter and three improvements for each device a day, more for a shared connection, and a daily limit for the whole site. They are the constants `YOU`, `NET` and `BUDGET`.
+- Cost: none. It runs on the Workers Free plan with no payment method. When the free daily amount is used up it stops until the next day; it cannot create a bill unless somebody upgrades the plan.
+- Privacy: it stores no answers and no letters, and its logs are off. It keeps only anonymous counters, with codes that change every day, and deletes them after the day. Long numbers and e-mail addresses are removed before the AI sees the text.
+- It answers only requests from this site, and refuses the scholarships that forbid AI.
+- To switch it off: in the Cloudflare dashboard, open Workers, choose `letter`, and delete it. The rest of the site keeps working.
 
 ## Privacy
-A student's answers stay in their own browser. There is no account or advertising.
+A student's answers stay in their own browser. The only exception is the letter service: after the student agrees, the answers for one letter pass through it to the AI and are not stored. There is no account or advertising.
 
 ## Usage numbers
 

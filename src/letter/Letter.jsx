@@ -1,10 +1,11 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { Ban, Check, ChevronDown, CircleHelp, Copy, ExternalLink, Languages, PenLine, Pencil, Printer, ShieldCheck, Sparkles, X } from "lucide-react";
+import { Ban, Check, ChevronDown, CircleHelp, Copy, ExternalLink, Languages, LoaderCircle, PenLine, Pencil, Printer, RotateCcw, ShieldCheck, Sparkles, X } from "lucide-react";
 import { Guide } from "../Guide.jsx";
 import { cname, countries } from "../countries.js";
 import { num } from "../i18n.js";
 import { dateLong } from "../logic.js";
 import { AI, RULES, SEEN, aiIn, isEssays, parts as partsOf, rule } from "./rules.js";
+import { hide, letterService } from "./api.js";
 import { idLike, review, words } from "./review.js";
 import { letterFilm } from "./LetterGuide.jsx";
 import { EN, makeL } from "./texts.js";
@@ -148,10 +149,46 @@ function Plan({ c }) {
   const { l, r, at, id, me, qs, get } = c, no = r?.ai === "no" || r?.ai === "avoid", [open, setOpen] = useState(""), flip = (k) => () => setOpen(open === k ? "" : k);
   const dari = [...qs, "uni"].some((k) => isDari(get(k))), tr = dari && r?.tr !== false && translateIn(me?.live);
   return <><h1 tabIndex="-1">{l("planH")}</h1><p className="lsub">{l("planSub")}{isEssays(id) && ` ${l("planEs")}`}</p><Sheet c={c} full />
-    <section className="lways"><h2>{l("how")}</h2>{r?.ai && <AiRule c={c} />}<div className={no ? "one" : ""}>
-      {!no && <div className="way"><Sparkles size={24} aria-hidden="true" /><h3>{l("ai")}</h3><p>{l("aiT")}</p>{r?.ai ? null : <p className="fine">{l("aiUn")}</p>}<button className="btn" aria-expanded={open === "ai"} aria-controls="laip" onClick={flip("ai")}>{l("aiB")}</button></div>}
+    <section className="lways"><h2>{l("how")}</h2>{r?.ai && <AiRule c={c} />}{!no && <Maker c={c} />}<div className={no ? "one" : ""}>
+
       <div className="way"><PenLine size={24} aria-hidden="true" /><h3>{l("self")}</h3><p>{l("selfT")}</p>{tr && <><p className="fine">{l("trT")}</p><button className="btn quiet" aria-expanded={open === "tr"} aria-controls="ltrp" onClick={flip("tr")}><Languages size={18} aria-hidden="true" />{l("tr")}</button></>}<a className={tr ? "llink" : `btn${no ? "" : " quiet"}`} href={`${at}/write`}>{l("selfB")}</a></div>
+      {!no && <div className="way"><ExternalLink size={24} aria-hidden="true" /><h3>{l("ai")}</h3><p>{l("aiT")}</p><button className="btn quiet" aria-expanded={open === "ai"} aria-controls="laip" onClick={flip("ai")}>{l("aiB")}</button></div>}
     </div>{open === "ai" && !no && <Helper c={c} toTr={tr ? () => setOpen("tr") : null} />}{open === "tr" && tr && <Translate c={c} notes={no} />}</section></>;
+}
+
+// What the student agrees to before the first word is sent.
+function Agree({ l, go, onGo, onNo }) { const b = useRef(); useEffect(() => { b.current?.focus(); }, []); return <div className="lagree" role="group" aria-labelledby="lagh"><h4 id="lagh"><ShieldCheck size={18} aria-hidden="true" />{l("okH")}</h4><ul><li>{l("ok1")}</li><li>{l("ok2")}</li><li>{l("ok3")}</li></ul><p className="lrow"><button className="btn" ref={b} onClick={onGo}>{l(go)}</button><button className="link" onClick={onNo}>{l("okNo")}</button></p></div>; }
+const LEVEL = { B: "Bachelor's", M: "Master's", P: "PhD", H: "High school", L: "Language course" };
+const device = (c) => { const v = c.voice.dev || crypto.randomUUID?.() || `d-${Math.random().toString(36).slice(2)}${Math.random().toString(36).slice(2)}0000000000`.slice(0, 36); if (!c.voice.dev) c.setVoice({ dev: v }); return v; };
+const about = (c) => ({ device: device(c), id: c.id, name: c.s?.name.en || "", question: c.own.q || "" });
+
+// The built-in AI: the student's answers become a letter.
+function Maker({ c }) {
+  const { l, r, s, me, P, qs, get, state, own, mine, setMine, setEn, at } = c, [ask, setAsk] = useState(false), [st, setSt] = useState(""), [err, setErr] = useState(""), few = P.filter((p) => p.q.some((k) => k !== "course" && has(get(k)))).length < 2, thin = P.some((p) => state(p) !== "full"), old = mine.text?.letter, live = useRef(true);
+  useEffect(() => { live.current = true; return () => { live.current = false; }; }, []);
+  const run = async () => {
+    setAsk(false); setErr(""); setSt("translate"); const max = own.max || r?.max, words = max ? Math.round(max * 0.85) : r?.pages ? 600 : r?.min ? r.min + 100 : 450;
+    const x = await letterService({ ...about(c), task: "letter", level: me?.want && (!s || s.levels.includes(me.want)) ? LEVEL[me.want] : "", ask: r?.ask[0] || "", words, declare: r?.ai === "say", answers: Object.fromEntries([...qs, "uni"].map((k) => [k, hide(get(k))])) }, (z) => live.current && setSt(z));
+    if (live.current) setSt(""); if (x.err) return live.current && setErr(x.err);
+    if (x.en) setEn(x.en); setMine({ text: { ...mine.text, letter: x.letter }, prev: old || "", ai: 1 }); if (live.current) go(`${at}/write`.slice(1));
+  };
+  const G = [["translate", "g1"], ["write", "g2"], ["check", "g3"]], now = G.findIndex(([k]) => k === st);
+  return <div className="lmake"><h3><Sparkles size={22} aria-hidden="true" />{l("mk")}</h3><p>{l("mkT")}</p>{!r?.ai && <p className="fine">{l("aiUn")}</p>}
+    {st ? <div role="status"><ol className="lstage">{G.map(([k, t], n) => <li key={k} className={n < now ? "past" : n === now ? "now" : ""}>{n < now ? <Check size={18} strokeWidth={3} aria-hidden="true" /> : <LoaderCircle size={18} aria-hidden="true" />}{l(t)}</li>)}</ol><p className="fine">{l("gWait")}</p></div>
+      : few ? <p className="lwarn">{l("mkFew")}</p> : <>{thin && <p className="lwarn">{l("mkThin")}</p>}{has(old) && <p className="fine">{l("mkOver")}</p>}{ask ? <Agree l={l} go="okGo" onGo={run} onNo={() => setAsk(false)} /> : <button className="btn big" onClick={() => setAsk(true)}>{l("mk")}</button>}</>}
+    {err && <p className="err" role="alert">{l(err)}</p>}<p className="fine">{l("mkFree")}</p></div>;
+}
+
+// Small changes to a letter that is already there. Each can be undone.
+function Improve({ c, v, put }) {
+  const { l, mine, setMine, voice, setVoice } = c, [busy, setBusy] = useState(""), [ask, setAsk] = useState(""), [err, setErr] = useState(""), [left, setLeft] = useState(null), [says, setSays] = useState("");
+  const run = async (task) => {
+    setAsk(""); setErr(""); setBusy(task); const x = await letterService({ ...about(c), task, letter: hide(v) }); setBusy("");
+    if (x.err) return setErr(x.err); setLeft(x.left); if (task === "explain") return setSays(x.text); setSays(""); setMine({ text: { ...mine.text, letter: x.text }, prev: v, ai: 1 });
+  };
+  return <div className="lup"><h3>{l("up")}{left !== null && <small>{l("left", { n: left })}</small>}</h3><div className="lrow">{["polish", "shorter", "simpler", "explain"].map((k) => <button key={k} className="btn quiet" disabled={!!busy} aria-busy={busy === k} onClick={() => (voice.ai ? run(k) : setAsk(k))}>{busy === k ? <LoaderCircle className="spin" size={16} aria-hidden="true" /> : null}{l(k)}</button>)}{has(mine.prev) && mine.prev !== v && <button className="link lundo" disabled={!!busy} onClick={() => { put("letter", mine.prev, { prev: v }); setSays(""); }}><RotateCcw size={16} aria-hidden="true" />{l("undo")}</button>}</div>
+    <p className="fine" role="status">{busy ? l("working") : ""}</p>{ask && <Agree l={l} go="okGo2" onGo={() => { setVoice({ ai: 1 }); run(ask); }} onNo={() => setAsk("")} />}{err && <p className="err" role="alert">{l(err)}</p>}
+    {says && <div className="lsays" role="region" aria-labelledby="lsy"><h4 id="lsy">{l("saysH")}</h4><p dir="rtl" lang="fa">{says}</p><p className="fine">{l("saysN")}</p><button className="link" onClick={() => setSays("")}>{l("hideIt")}</button></div>}</div>;
 }
 
 // Dari answers to English by the student's own copy and paste. The numbers bring each answer back to its place.
@@ -176,8 +213,8 @@ function Helper({ c, toTr }) {
 
 const ALSO = { GB: "uk britain british", US: "usa america american", DE: "german", KR: "korea korean", CH: "swiss", HU: "hungarian", FR: "french", CN: "chinese", JP: "japanese", MY: "malaysian", TR: "turkey turkish", SA: "saudi kaust" };
 function Write({ c }) {
-  const { l, id, P, r, own, mine, setMine } = c, essays = isEssays(id), text = mine.text || {}, put = (k, v) => setMine({ text: { ...text, [k]: v } });
-  return <><h1 tabIndex="-1">{l("writeH")}</h1><p className="lsub">{l("writeSub")}</p>{r?.ai && <AiRule c={c} />}{has(own.q) && <blockquote className="lownq" dir="auto">{own.q}</blockquote>}
+  const { l, id, P, r, own, mine, setMine } = c, essays = isEssays(id), text = mine.text || {}, put = (k, v, more) => setMine({ text: { ...text, [k]: v }, ...more });
+  return <><h1 tabIndex="-1">{l("writeH")}</h1><p className="lsub">{l("writeSub")}</p>{r?.ai && <AiRule c={c} />}{mine.ai && has(text.letter) && <p className="lai tell"><Sparkles size={20} aria-hidden="true" /><span>{l("draft")}</span></p>}{has(own.q) && <blockquote className="lownq" dir="auto">{own.q}</blockquote>}
     <div className="lwrite"><div>{essays ? P.map((p, n) => <Box key={p.k} c={c} k={p.k} title={`${num(n + 1, c.lang)}. ${l("p." + p.k)}`} job={l("d." + p.k)} v={text[p.k] || ""} put={put} lim={{ max: p.max, chars: p.chars }} look={[p]} small />)
       : <Box c={c} k="letter" title={l("letter")} v={text.letter || ""} put={put} lim={{ min: own.max ? undefined : r?.min, max: own.max || r?.max || (r?.pages ? r.pages * 500 : undefined), chars: r?.chars }} look={P} />}
       <div className="act">{!essays && <CopyBtn l={l} text={text.letter} label={l("copy")} />}<button className="btn quiet big" disabled={!Object.values(text).some(has)} onClick={() => window.print()}><Printer size={20} aria-hidden="true" />{l("print")}</button><a className="llink" href={`${c.at}/plan`}>{l("backPlan")}</a></div></div>
@@ -198,7 +235,8 @@ function Box({ c, k, title, job, v, put, lim, look, small }) {
   const show = (st, h) => { const x = res.filter((y) => y.state === st); return x.length > 0 && <><h3>{l(h)}</h3><ul className="marks">{x.map((y) => { const I = MARK[y.state]; return <li key={y.k + (y.part || "") + (y.v?.x || "")} className={CLS[y.state]}><I size={20} strokeWidth={2.8} aria-hidden="true" /><span>{y.part && !small && <b>{l("p." + y.part)}: </b>}{l(y.k, y.v)}{y.quote && st !== "no" && <q dir="ltr" lang="en">{y.quote.length > 95 ? y.quote.slice(0, 92).replace(/\s\S*$/, "") + "…" : y.quote}</q>}</span></li>; })}</ul></>; };
   return <section className="lbx"><label><span className="lt">{title}</span>{job && <span className="job">{job}</span>}<textarea className={`lbox${small ? "" : " tall"}`} rows={small ? 9 : 18} dir={v ? "auto" : "ltr"} lang="en" maxLength="24000" spellCheck="true" value={v} onChange={(e) => put(k, e.target.value)} /></label>
     <p className={`lwc${over ? " over" : ""}`}><span>{lim.chars ? l("cc", { n: len, m: lim.chars }) : lim.max ? l("wcOf", { n, m: lim.max }) : l("wc", { n })}</span>{(lim.max || lim.chars) && <progress max={lim.chars || lim.max} value={Math.min(lim.chars ? len : n, lim.chars || lim.max)} aria-hidden="true" />}</p>
-    {!small && !v.trim() && !no && <p className="lstart">{ready && <><button className="btn" onClick={fill}><PenLine size={18} aria-hidden="true" />{l("fill")}</button><span className="fine">{l("fillNote")}</span></>}<button className="btn quiet" onClick={starters}>{l("starters")}</button><span className="fine">{l("startNote")}</span></p>}
+    {!small && !no && n >= 20 && !isDari(v) && <Improve c={c} v={v} put={put} />}
+    {!small && !v.trim() && !no && <Maker c={c} />}{!small && !v.trim() && !no && <p className="lstart">{ready && <><button className="btn quiet" onClick={fill}><PenLine size={18} aria-hidden="true" />{l("fill")}</button><span className="fine">{l("fillNote")}</span></>}<button className="btn quiet" onClick={starters}>{l("starters")}</button><span className="fine">{l("startNote")}</span></p>}
     <div className="lres">{res ? <><h2>{l("check")}</h2>{show("no", "fix")}{show("weak", "better")}{show("ok", "good")}<p className="fine">{l("checkNote")}</p></> : n > 0 || !small ? <p className="hint">{l("early")}</p> : null}</div>
     {small && has(v) && <CopyBtn l={l} text={v} label={l("copyA")} quiet />}
   </section>;
