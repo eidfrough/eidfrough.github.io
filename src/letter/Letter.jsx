@@ -1,10 +1,12 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Ban, Check, ChevronDown, CircleHelp, Copy, ExternalLink, Languages, PenLine, Pencil, Printer, ShieldCheck, Sparkles, X } from "lucide-react";
+import { Guide } from "../Guide.jsx";
 import { cname, countries } from "../countries.js";
 import { num } from "../i18n.js";
 import { dateLong } from "../logic.js";
 import { AI, RULES, SEEN, aiIn, isEssays, parts as partsOf, rule } from "./rules.js";
 import { idLike, review, words } from "./review.js";
+import { letterFilm } from "./LetterGuide.jsx";
 import { EN, makeL } from "./texts.js";
 import { TRANSLATE, isDari, pack, translateIn, unpack } from "./translate.js";
 import { MicBar, useVoice } from "./voice.jsx";
@@ -58,7 +60,7 @@ ${qs.map((k) => (k === "course" ? `What I want to study: ${one("course")}${has(g
 `;
 }
 
-export default function Letter({ path, lang, me, data, list }) {
+export default function Letter({ path, lang, t, me, data, list }) {
   const l = useMemo(() => makeL(lang), [lang]), [d, setD] = useState(load), [bad, setBad] = useState(false), first = useRef(true);
   useEffect(() => { if (first.current) { first.current = false; return; } setBad(!store(d)); }, [d]);
   const id = path[1] === ANY || data.scholarships.some((x) => x.id === path[1]) ? path[1] : "", s = data.scholarships.find((x) => x.id === id), stage = id ? path[2] || "" : "", at = `#/letter/${id}`;
@@ -70,7 +72,7 @@ export default function Letter({ path, lang, me, data, list }) {
     set = (k, v) => setD((x) => ({ ...(PER.includes(k) ? { ...x, by: { ...x.by, [id]: { ...x.by[id], [k]: v } } } : { ...x, a: { ...x.a, [k]: v } }), en: { ...x.en, [ek(k)]: undefined } })), setEn = (o) => setD((x) => ({ ...x, en: { ...x.en, ...Object.fromEntries(Object.entries(o).map(([k, v]) => [ek(k), v])) } })), eng = (k) => (isDari(get(k)) ? d.en[ek(k)] || "" : get(k)), setMine = (p) => setD((x) => ({ ...x, by: { ...x.by, [id]: { ...x.by[id], ...p } } }));
   const state = (p) => { const v = p.q.map((k) => get(k).trim()), full = v.filter(Boolean).length; return !full ? "bare" : full < v.length || p.q.some((k) => k !== "course" && get(k).trim().length < 40) ? "thin" : "full"; };
   const wipe = () => { if (!confirm(l("delAsk"))) return; try { localStorage.removeItem(KEY); } catch {} first.current = true; setD({ a: {}, by: {}, en: {}, v: {} }); go("/letter"); };
-  const c = { l, lang, id, s, at, P, qs, get, set, eng, setEn, voice: d.v, setVoice: (p) => setD((x) => ({ ...x, v: { ...x.v, ...p } })), own, mine, setMine, state, r: rule(id), me, data, list, d, name: s ? s.name[lang] : l("any") };
+  const c = { l, t, lang, id, s, at, P, qs, get, set, eng, setEn, voice: d.v, setVoice: (p) => setD((x) => ({ ...x, v: { ...x.v, ...p } })), own, mine, setMine, state, r: rule(id), me, data, list, d, name: s ? s.name[lang] : l("any") };
   const i = Number(stage), page = i >= 1 && i <= qs.length ? "q" : stage === "plan" || stage === "write" ? stage : "";
   return <div className="lpage">
     {page && <Steps c={c} page={page} />}
@@ -96,10 +98,11 @@ function Rule({ c }) {
 const AiRule = ({ c }) => { const { l, r, lang } = c, no = r.ai !== "say", I = no ? Ban : CircleHelp; return <p className={`lai ${no ? "no" : "tell"}`}><I size={20} aria-hidden="true" /><span><b>{l({ no: "aiNo", avoid: "aiAvoid", say: "aiSay" }[r.ai])}.</b> {r.aiText[lang === "fa" ? 1 : 0]}</span></p>; };
 
 function Choose({ c }) {
-  const { l, lang, id, s, data, list, d, qs, get, own, setMine, r, at } = c, byName = (a, b) => a.name[lang].localeCompare(b.name[lang], lang), all = [...data.scholarships].sort(byName), saved = all.filter((x) => list.includes(x.id)), known = all.filter((x) => RULES[x.id] && !list.includes(x.id)), rest = all.filter((x) => !list.includes(x.id) && !RULES[x.id]);
+  const { l, t, lang, id, s, data, list, d, qs, get, own, setMine, r, at } = c, byName = (a, b) => a.name[lang].localeCompare(b.name[lang], lang), all = [...data.scholarships].sort(byName), saved = all.filter((x) => list.includes(x.id)), known = all.filter((x) => RULES[x.id] && !list.includes(x.id)), rest = all.filter((x) => !list.includes(x.id) && !RULES[x.id]);
   const opt = (x) => <option key={x.id} value={x.id}>{x.name[lang]}</option>, done = id ? qs.filter((k) => has(get(k))).length : 0, next = qs.findIndex((k) => !has(get(k)));
   const old = Object.keys(d.by).filter((k) => k !== id && (k === ANY || data.scholarships.some((x) => x.id === k)) && (Object.values(d.by[k].text || {}).some(has) || has(d.by[k].why) || d.by[k].seen));
-  return <><h1 tabIndex="-1">{l("h")}</h1><p className="lsub">{l("sub")}</p><Priv l={l} />
+  const film = useMemo(() => letterFilm(l, () => document.querySelector(".lchoose select")?.focus()), [l]);
+  return <><div className="phead"><h1 tabIndex="-1">{l("h")}</h1><Guide t={t} lang={lang} film={film} /></div><p className="lsub">{l("sub")}</p><p className="lonly"><Languages size={17} aria-hidden="true" /><span>{l("only")}</span></p><Priv l={l} />
     <section className="wizard lchoose"><label className="field"><span>{l("which")}</span><select value={id} onChange={(e) => go(`/letter/${e.target.value}`)}><option value="" disabled>{l("pick")}</option>
       {saved.length > 0 && <optgroup label={l("gMine")}>{saved.map(opt)}</optgroup>}<optgroup label={l("gAsk")}>{known.map(opt)}</optgroup><optgroup label={l("gAll")}>{rest.map(opt)}</optgroup><option value={ANY}>{l("any")}</option></select></label>
       {id && <><Rule c={c} />

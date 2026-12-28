@@ -50,6 +50,7 @@ All text is in `src/i18n.js`. The "How to use this interface" animation is `src/
 `src/letter/` is the page that helps a student write a motivation letter. It is a separate file that is downloaded only when somebody opens it, and it works without any AI service, server or cost.
 - `rules.js`: what each funder asks for, its rule about AI, and the official page it was read on. Add a scholarship only after reading its official page, and update `SEEN`. If a scholarship asks for a letter only in its form, add its id to `LETTER_IN_FORM` in `src/App.jsx` too. The list of countries where each AI service is offered is at the end.
 - `review.js`: the letter check. It looks only at words, on the student's device, and gives a reason for every point. There is no score.
+- `LetterGuide.jsx`: the animation "How to use this feature". Captions are `f1` to `f9` in `texts.js`; `src/Guide.jsx` plays it.
 - `voice.jsx`: speaking instead of typing, with the browser's own speech tool (Chrome, Edge, Safari). Free, no key. Browsers have Persian, not Dari on its own.
 - `translate.js`: numbers the Dari answers for Google Translate and puts the English back in place. The student copies and pastes; the site calls no translation service.
 - The instruction that turns a spoken story into a letter is `instruction()` in `Letter.jsx`.

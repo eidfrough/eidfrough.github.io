@@ -18,29 +18,32 @@ const PLAN = [
 const PRESS = [[2], [2, 4], [], [2], [2], [2], [1, 4]];
 const calm = () => window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
-export function Guide({ t, lang }) {
+// The letter page passes its own `film`: { plan, press, Scene, label, cap(i), done, onDone }.
+const MAIN = { plan: PLAN, press: PRESS };
+export function Guide({ t, lang, film = MAIN }) {
   const box = useRef(), [open, setOpen] = useState(false);
   useEffect(() => { if (open) box.current?.showModal(); }, [open]);
   const shut = () => { box.current?.close(); };
-  return <><button className="btn quiet gopen" onClick={() => setOpen(true)}><Play size={16} fill="currentColor" aria-hidden="true" />{t("guide")}</button>
-    {open && <dialog ref={box} className="guide" aria-labelledby="gt" onClose={() => setOpen(false)} onClick={(e) => { if (e.target === box.current) shut(); }}><Player t={t} lang={lang} shut={shut} /></dialog>}</>;
+  return <><button className="btn quiet gopen" onClick={() => setOpen(true)}><Play size={16} fill="currentColor" aria-hidden="true" />{film.label || t("guide")}</button>
+    {open && <dialog ref={box} className="guide" aria-labelledby="gt" onClose={() => setOpen(false)} onClick={(e) => { if (e.target === box.current) shut(); }}><Player t={t} lang={lang} shut={shut} film={film} /></dialog>}</>;
 }
 
-function Player({ t, lang, shut }) {
+function Player({ t, lang, shut, film }) {
+  const { plan, press: taps } = film, View = film.Scene || Scene;
   const [still] = useState(calm), [i, setI] = useState(0), [ms, setMs] = useState(still ? STEP : 0), [on, setOn] = useState(!still), [xy, setXy] = useState(null), stage = useRef();
-  const last = i === PLAN.length - 1, end = last && ms >= STEP;
+  const last = i === plan.length - 1, end = last && ms >= STEP;
   useEffect(() => { if (!on) return; const h = setInterval(() => setMs((m) => m + TICK), TICK); return () => clearInterval(h); }, [on]);
   useEffect(() => { if (!on || ms < STEP) return; if (last) setOn(false); else { setI(i + 1); setMs(0); } }, [ms, on, i]);
-  const p = PLAN[i].at.filter((a) => ms >= a).length - 1, tap = PLAN[i].tap[p] || "", press = PRESS[i].includes(p);
+  const p = plan[i].at.filter((a) => ms >= a).length - 1, tap = plan[i].tap[p] || "", press = taps[i].includes(p);
   useLayoutEffect(() => { const s = stage.current, e = tap && s.querySelector(`[data-tap="${tap}"]`); if (!e) { setXy(null); return; } const a = s.getBoundingClientRect(), b = e.getBoundingClientRect(); setXy([b.left - a.left + b.width / 2, b.top - a.top + b.height * 0.6]); }, [i, tap, lang]);
   const jump = (n) => { setI(n); setMs(still ? STEP : 0); if (!still) setOn(true); };
   const [Prev, Next] = lang === "fa" ? [ChevronRight, ChevronLeft] : [ChevronLeft, ChevronRight];
   return <div className="gin">
-    <div className="ghead"><h2 id="gt">{t("guide")}</h2><button className="gx" onClick={shut} aria-label={t("gClose")}><X size={24} aria-hidden="true" /></button></div>
-    <div className="gwrap"><div className="gstage" ref={stage} aria-hidden="true"><div className="gscreen" key={i}><Scene i={i} p={p} press={press} t={t} lang={lang} /></div>{xy && <span className={`gfinger${press ? " press" : ""}`} style={{ left: xy[0], top: xy[1] }}><Pointer size={38} strokeWidth={1.8} /></span>}</div>
-      {end && <div className="gend"><a className="btn big" href="#/me" onClick={shut}>{t("start")}</a></div>}</div>
-    <div className="gbars" aria-hidden="true">{PLAN.map((_, n) => <i key={n}><b style={{ width: `${n < i ? 100 : n > i ? 0 : Math.min(100, (ms / STEP) * 100)}%` }} /></i>)}</div>
-    <p className="gcap" aria-live="polite"><strong>{num(i + 1, lang)}.</strong> {t("g" + (i + 1))}</p>
+    <div className="ghead"><h2 id="gt">{film.label || t("guide")}</h2><button className="gx" onClick={shut} aria-label={t("gClose")}><X size={24} aria-hidden="true" /></button></div>
+    <div className="gwrap"><div className="gstage" ref={stage} aria-hidden="true"><div className="gscreen" key={i}><View i={i} p={p} press={press} t={t} lang={lang} /></div>{xy && <span className={`gfinger${press ? " press" : ""}`} style={{ left: xy[0], top: xy[1] }}><Pointer size={38} strokeWidth={1.8} /></span>}</div>
+      {end && <div className="gend">{film.done ? <button className="btn big" onClick={() => { shut(); film.onDone(); }}>{film.done}</button> : <a className="btn big" href="#/me" onClick={shut}>{t("start")}</a>}</div>}</div>
+    <div className="gbars" aria-hidden="true">{plan.map((_, n) => <i key={n}><b style={{ width: `${n < i ? 100 : n > i ? 0 : Math.min(100, (ms / STEP) * 100)}%` }} /></i>)}</div>
+    <p className="gcap" aria-live="polite"><strong>{num(i + 1, lang)}.</strong> {film.cap ? film.cap(i) : t("g" + (i + 1))}</p>
     <div className="gctl">
       <button className="gbtn" onClick={() => jump(i - 1)} disabled={!i} aria-label={t("backBtn")}><Prev size={26} aria-hidden="true" /></button>
       {end ? <button className="btn quiet" onClick={() => jump(0)}><RotateCcw size={20} aria-hidden="true" />{t("gAgain")}</button> : !still && <button className="btn quiet" onClick={() => setOn(!on)}>{on ? <Pause size={20} aria-hidden="true" /> : <Play size={20} aria-hidden="true" />}{t(on ? "gPause" : "gPlay")}</button>}
