@@ -1,5 +1,6 @@
 // What each funder says about the letter, read on the pages in `src` on the date in SEEN.
 // ai: "no" (forbidden), "avoid" (strongly discouraged), "say" (allowed, but must be declared), "" (no rule found).
+// tr: false when even language help is forbidden, so no translation is offered. Where ai is "no" or "avoid", a translation is only for private notes.
 // Add a scholarship here only after reading its official page. Everything else gets the general plan.
 export const SEEN = "2026-12-28";
 const LETTER = [
@@ -19,7 +20,7 @@ export const RULES = {
     parts: [{ k: "lead", q: ["lead", "hard", "did"], max: 750 }, { k: "purpose", q: ["study", "why", "goal"], max: 500 }],
   },
   "gates-cambridge": {
-    ai: "no", src: ["https://www.gatescambridge.org/apply/how-to-apply/", "https://www.postgraduate.study.cam.ac.uk/apply/how/ai-postgraduate-applications"],
+    ai: "no", tr: false, src: ["https://www.gatescambridge.org/apply/how-to-apply/", "https://www.postgraduate.study.cam.ac.uk/apply/how/ai-postgraduate-applications"],
     ask: ["Four short answers: academic excellence, why this course, helping others, and leadership. Each has a limit in characters (letters and spaces).", "چهار جواب کوتاه: موفقیت درسی، چرا این رشته، کمک به دیگران و رهبری. هر کدام حد حروف (با فاصله‌ها) دارد."],
     aiText: ["Cambridge does not allow AI in personal statements, not even to correct your English.", "کمبریج استفاده از هوش مصنوعی را در انگیزه‌نامه اجازه نمی‌دهد، حتی برای اصلاح انگلیسی."],
     parts: [{ k: "excel", q: ["study"], chars: 1400 }, { k: "courses", q: ["course", "gain"], chars: 1400 }, { k: "others", q: ["help"], chars: 2100 }, { k: "lead", q: ["lead", "goal"], chars: 2100 }],
@@ -35,12 +36,12 @@ export const RULES = {
     aiText: ["DAAD allows AI help if you say so in the letter: “Produced with the aid of (tool used)”.", "DAAD کمک هوش مصنوعی را اجازه می‌دهد، به شرطی که در نامه بنویسید: “Produced with the aid of (tool used)”."],
   },
   "stipendium-hungaricum": {
-    ai: "", src: ["https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/BA_MA_OTM_Call_for_Applications_2027_28.pdf"], min: 400,
-    ask: ["At least 1 full page in Times New Roman 12, in the language of your course. Some universities give their own limit in the form.", "کم از کم ۱ صفحه کامل با Times New Roman 12، به زبان رشته شما. بعضی پوهنتون‌ها در فورم حد خود را می‌نویسند."],
+    ai: "", src: ["https://apply.stipendiumhungaricum.hu/contents/content/18-call-applications---babsc-mamsc"], min: 400,
+    ask: ["At least 1 full page in Times New Roman 12, in English for a course taught in English. Some universities give their own limit in the form.", "کم از کم ۱ صفحه کامل با Times New Roman 12؛ برای رشته‌های انگلیسی به زبان انگلیسی. بعضی پوهنتون‌ها در فورم حد خود را می‌نویسند."],
   },
   "gks-graduate": {
     ai: "", src: ["https://isa.ewha.ac.kr/sites/oisa/contents/images/2026/02/20260206_093911434_42654.pdf"], chars: 17000,
-    ask: ["A personal statement in English or Korean, up to 17,000 characters: why you apply, your education, important experiences, people or events that shaped you, and awards. The study plan is a separate form.", "یک معرفی‌نامه به انگلیسی یا کوریایی، تا ۱۷۰۰۰ حرف: چرا درخواست می‌دهید، تحصیل، تجربه‌های مهم، اشخاص یا رویدادهای مؤثر و جوایز. پلان تحصیل فورم جدا دارد."],
+    ask: ["A personal statement in English, up to 17,000 characters: why you apply, your education, important experiences, people or events that shaped you, and awards. The study plan is a separate form.", "یک معرفی‌نامه به انگلیسی، تا ۱۷۰۰۰ حرف: چرا درخواست می‌دهید، تحصیل، تجربه‌های مهم، اشخاص یا رویدادهای مؤثر و جوایز. پلان تحصیل فورم جدا دارد."],
   },
   kaust: {
     ai: "", src: ["https://www.kaust.edu.sa/en/study/admissions-faqs"], min: 600, max: 800,

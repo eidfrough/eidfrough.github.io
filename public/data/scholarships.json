@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26",
+ "updated": "2026-12-28",
  "visa": {
   "GB": {
    "nat": [
@@ -2158,7 +2158,7 @@
    "cycles": [
     {
      "intake": "2027/28",
-     "closes": "2027-01-15"
+     "closes": "2027-02-01"
     }
    ],
    "apply": "nomination",
@@ -2170,12 +2170,12 @@
     "english",
     "statement"
    ],
-   "url": "https://stipendiumhungaricum.hu/apply/",
+   "url": "https://apply.stipendiumhungaricum.hu/",
    "note": {
     "en": "Your country's authority must nominate you. PhD applicants have a separate country list.",
     "fa": "مرجع رسمی کشور شما باید معرفی کند. برای دوکتورا لیست کشورها جدا است."
    },
-   "checked": "2026-12-25"
+   "checked": "2026-12-28"
   },
   {
    "id": "erasmus-mundus",

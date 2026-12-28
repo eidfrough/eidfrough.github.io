@@ -1,15 +1,17 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { Ban, Check, ChevronDown, CircleHelp, Copy, ExternalLink, PenLine, Pencil, Printer, ShieldCheck, Sparkles, X } from "lucide-react";
+import { Ban, Check, ChevronDown, CircleHelp, Copy, ExternalLink, Languages, PenLine, Pencil, Printer, ShieldCheck, Sparkles, X } from "lucide-react";
 import { cname, countries } from "../countries.js";
 import { num } from "../i18n.js";
 import { dateLong } from "../logic.js";
 import { AI, RULES, SEEN, aiIn, isEssays, parts as partsOf, rule } from "./rules.js";
 import { idLike, review, words } from "./review.js";
 import { EN, makeL } from "./texts.js";
+import { TRANSLATE, isDari, pack, translateIn, unpack } from "./translate.js";
+import { MicBar, useVoice } from "./voice.jsx";
 import "./letter.css";
 
-const KEY = "scholarai:letter", ANY = "any", PER = ["uni", "why", "gain"]; // answers that belong to one scholarship; the rest are shared by all letters
-const load = () => { try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && typeof d === "object") return { a: d.a || {}, by: d.by || {} }; } catch {} return { a: {}, by: {} }; };
+const KEY = "scholarai:letter", ANY = "any", PER = ["uni", "why", "gain"], MAX = 3000; // answers that belong to one scholarship; the rest are shared by all letters
+const load = () => { try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && typeof d === "object") return { a: d.a || {}, by: d.by || {}, en: d.en || {}, v: d.v || {} }; } catch {} return { a: {}, by: {}, en: {}, v: {} }; };
 const store = (d) => { try { localStorage.setItem(KEY, JSON.stringify(d)); return true; } catch { return false; } };
 const go = (p) => { window.location.hash = p; };
 const has = (v) => !!(v && v.trim());
@@ -19,24 +21,40 @@ async function toClip(text) {
   const e = document.createElement("textarea"); e.value = text; e.style.cssText = "position:fixed;opacity:0"; document.body.append(e); e.select(); let ok = false; try { ok = document.execCommand("copy"); } catch {} e.remove(); return ok;
 }
 
-// The instruction for an AI service. Always in English, built only from the student's own answers.
-function instruction({ s, own, get, qs, level, r }) {
+const JOB = { open: "Opening: what I want to study, and the real moment that led me to it.", studies: "My studies: what I learned that prepares me for this course.", exp: "What I have done: something I did myself, and what changed.", fit: "Why this scholarship: why it fits me better than another.", future: "My future: what I will do after my studies, and who it will help." };
+// The instruction for an AI service: how to turn a spoken story into a letter. Always in English, built only from the student's own answers.
+function instruction({ s, own, get, qs, level, r, lang }) {
   const max = own.max || r?.max, size = max ? `no more than ${max} words${r?.min ? ` and at least ${r.min}` : ""}` : r?.pages ? `no more than ${r.pages} pages (about 800 words)` : r?.min ? `about ${r.min + 50} to ${r.min + 200} words` : "about 500 words", P = partsOf(s?.id || ANY);
-  return `Help me with a first draft of a motivation letter for a scholarship.
+  const dari = lang === "fa" || qs.some((k) => isDari(get(k))), talk = dari ? "simple Dari (the Persian of Afghanistan)" : "simple English", one = (k) => (get(k) || "(no answer)").trim().replace(/\s*\n\s*/g, " ");
+  return `Turn my story into a motivation letter in English for a scholarship. You are my editor, not the author: the story and every fact must stay mine.
 
-Rules:
-1. Use only the facts in my answers. Do not invent or improve names, numbers, dates, places, marks, jobs, awards or feelings.
-2. If something important is missing, write a blank such as [YEAR] and ask me about it after the letter.
-3. My answers may be in Dari. Translate the meaning exactly. Do not make it sound bigger than it is.
-4. Use simple, clear English with short sentences. It must sound like a student, not an advertisement.
-5. Do not use worn phrases such as "since my childhood", "prestigious", "golden opportunity" or "passionate about".
-6. Length: ${size}. Use ${P.length} paragraphs: ${P.map((p) => EN("p." + p.k).toLowerCase()).join("; ")}.
-7. End with [MY NAME]. After the letter, list the sentences that I should check or make more personal.
+HOW TO READ MY STORY
+- I told most of it aloud${dari ? " in Dari" : ""} and a speech tool wrote it down. Expect misheard words, missing punctuation and repeated sentences. Use the context to understand what I meant.
+- If a name, number, date or place looks misheard, do not guess. Ask me.
 
-Scholarship: ${s ? `${s.name.en} (${cname(s.country, "en")})` : "[NAME OF THE SCHOLARSHIP]"}${level ? `\nLevel: ${level}` : ""}${r ? `\nWhat it asks for: ${r.ask[0]}` : ""}${has(own.q) ? `\nThe question in the form: ${own.q.trim()}` : ""}
+STEP 1. ASK FIRST
+Before you write, ask me up to four short questions in ${talk}. Ask only about what is unclear, or missing and important for the letter: a real moment, what I did myself, a result, or why I need this scholarship. Put them in one message and wait for my answers. If nothing is missing, go to step 2.
 
-My answers:
-${qs.map((k) => (k === "course" ? `- Subject or course: ${get("course") || "(not answered)"}${has(get("uni")) ? `\n- University: ${get("uni").trim()}` : ""}` : `- ${EN("q." + k)}\n  ${(get(k) || "(not answered)").trim().replace(/\s*\n\s*/g, " ")}`)).join("\n")}
+STEP 2. WRITE THE LETTER IN ENGLISH
+1. Find the two or three strongest real moments in my story. Leave out repetition and side stories.
+2. Use ${P.length} paragraphs in this order:
+${P.map((p, n) => `   ${n + 1}) ${JOB[p.k]}`).join("\n")}
+3. Connect the paragraphs, so that each one leads to the next and the last one answers the first.
+4. Show what I did, how I did it and what changed. Do not praise me with words such as hard-working, passionate or motivated.
+5. Use only facts from my story and my answers to you. Do not invent or enlarge names, numbers, dates, places, marks, jobs, awards or feelings. Do not state anything about the scholarship or university that is not written below. If a fact is missing, write a blank such as [YEAR].
+6. Use simple, clear English and short sentences, in my own voice. Keep one of my own images or expressions if it works in English.
+7. Do not use worn phrases such as "since my childhood", "prestigious", "golden opportunity" or "I am writing to express my keen interest".
+8. Do not include details that could put me or my family at risk, such as addresses or ID numbers.
+9. Length: ${size}. End with [MY NAME].${r?.ai === "say" ? "\n10. Under the letter add this line, because this scholarship asks for it: Produced with the aid of [NAME OF THE AI TOOL]." : ""}
+
+STEP 3. HELP ME CHECK IT
+After the letter, explain in ${talk} what each paragraph says, so I can see that every sentence is true. Then list each name, number, date and place that you used.
+
+THE SCHOLARSHIP
+Name: ${s ? `${s.name.en} (${cname(s.country, "en")})` : "[NAME OF THE SCHOLARSHIP]"}${level ? `\nLevel: ${level}` : ""}${r ? `\nWhat it asks for: ${r.ask[0]}` : ""}${has(own.q) ? `\nThe question in the form: ${own.q.trim()}` : ""}
+
+MY STORY
+${qs.map((k) => (k === "course" ? `What I want to study: ${one("course")}${has(get("uni")) ? `, ${get("uni").trim()}` : ""}` : `${EN("q." + k)}\n${one(k)}`)).join("\n\n")}
 `;
 }
 
@@ -47,10 +65,12 @@ export default function Letter({ path, lang, me, data, list }) {
   // The title and focus are set by the app after each step; the first time, this page arrives a moment later than the address.
   useEffect(() => { const h = document.querySelector("main h1"); if (h) { document.title = h.textContent + " | ScholarAI"; if (document.activeElement === document.body) h.focus({ preventScroll: true }); } }, []);
   const mine = d.by[id] || {}, own = mine.own || {}, P = partsOf(id), qs = [...new Set(["course", ...P.flatMap((p) => p.q)])].filter((k) => k !== "course" || P.some((p) => p.q.includes("course")));
-  const get = (k) => (PER.includes(k) ? mine[k] : d.a[k]) || "", set = (k, v) => setD((x) => (PER.includes(k) ? { ...x, by: { ...x.by, [id]: { ...x.by[id], [k]: v } } } : { ...x, a: { ...x.a, [k]: v } })), setMine = (p) => setD((x) => ({ ...x, by: { ...x.by, [id]: { ...x.by[id], ...p } } }));
+  const get = (k) => (PER.includes(k) ? mine[k] : d.a[k]) || "", ek = (k) => (PER.includes(k) ? `${id}:${k}` : k),
+    // An answer that changes loses its old translation.
+    set = (k, v) => setD((x) => ({ ...(PER.includes(k) ? { ...x, by: { ...x.by, [id]: { ...x.by[id], [k]: v } } } : { ...x, a: { ...x.a, [k]: v } }), en: { ...x.en, [ek(k)]: undefined } })), setEn = (o) => setD((x) => ({ ...x, en: { ...x.en, ...Object.fromEntries(Object.entries(o).map(([k, v]) => [ek(k), v])) } })), eng = (k) => (isDari(get(k)) ? d.en[ek(k)] || "" : get(k)), setMine = (p) => setD((x) => ({ ...x, by: { ...x.by, [id]: { ...x.by[id], ...p } } }));
   const state = (p) => { const v = p.q.map((k) => get(k).trim()), full = v.filter(Boolean).length; return !full ? "bare" : full < v.length || p.q.some((k) => k !== "course" && get(k).trim().length < 40) ? "thin" : "full"; };
-  const wipe = () => { if (!confirm(l("delAsk"))) return; try { localStorage.removeItem(KEY); } catch {} first.current = true; setD({ a: {}, by: {} }); go("/letter"); };
-  const c = { l, lang, id, s, at, P, qs, get, set, own, mine, setMine, state, r: rule(id), me, data, list, d, name: s ? s.name[lang] : l("any") };
+  const wipe = () => { if (!confirm(l("delAsk"))) return; try { localStorage.removeItem(KEY); } catch {} first.current = true; setD({ a: {}, by: {}, en: {}, v: {} }); go("/letter"); };
+  const c = { l, lang, id, s, at, P, qs, get, set, eng, setEn, voice: d.v, setVoice: (p) => setD((x) => ({ ...x, v: { ...x.v, ...p } })), own, mine, setMine, state, r: rule(id), me, data, list, d, name: s ? s.name[lang] : l("any") };
   const i = Number(stage), page = i >= 1 && i <= qs.length ? "q" : stage === "plan" || stage === "write" ? stage : "";
   return <div className="lpage">
     {page && <Steps c={c} page={page} />}
@@ -92,48 +112,62 @@ function Choose({ c }) {
 
 // The letter as a sheet of paper. Grey lines wait for words; the student's own answers replace them.
 function Sheet({ c, now, full }) {
-  const { l, P, get, state, id, name } = c, essays = isEssays(id), all = P.every((p) => state(p) === "full");
+  const { l, P, get, eng, state, id, name } = c, essays = isEssays(id), all = P.every((p) => state(p) === "full");
   return <div className={`sheet${full ? " big" : ""}`} >{full && all && <span className="stamp" role="img" aria-label={l("stamp")}><Check size={22} strokeWidth={3} aria-hidden="true" /><b aria-hidden="true">{l("stamp")}</b></span>}
     <p className="sto">{name}</p>
     {P.map((p, n) => { const v = p.q.filter((k) => has(get(k))), st = state(p); return <section key={p.k} className={`${st}${p.q.includes(now) ? " now" : ""}`}><header><h2>{full && <small>{l(essays ? "ans" : "para", { n: n + 1 })}</small>}{l("p." + p.k)}</h2>{full && !all && <span className={`lst ${st}`}>{l(st)}</span>}</header>
       {full && <p className="job">{l("d." + p.k)}</p>}
-      {v.length ? v.map((k) => <p key={k} className="ink" dir="auto">{k === "course" ? [get("course"), get("uni")].filter(has).join(", ") : get(k)}</p>) : <span className="wait" aria-hidden="true"><i /><i /><i /></span>}
+      {v.length ? v.map((k) => { const f = (g) => (k === "course" ? [g("course"), g("uni")].filter(has).join(", ") : g(k)), done = isDari(f(get)) && has(eng(k)); return <React.Fragment key={k}><p className="ink" dir="auto">{done ? f((x) => eng(x) || get(x)) : f(get)}</p>{full && done && <p className="ink old" dir="auto">{f(get)}</p>}</React.Fragment>; }) : <span className="wait" aria-hidden="true"><i /><i /><i /></span>}
       {full && <p className="ledit">{p.q.map((k) => <a key={k} href={`${c.at}/${c.qs.indexOf(k) + 1}`}><Pencil size={14} aria-hidden="true" />{l(has(get(k)) ? "edit" : "add")}: {l("q." + k)}</a>)}</p>}</section>; })}
   </div>;
 }
 
 function Ask({ c, i }) {
-  const { l, lang, qs, get, set, at, P, state, s } = c, k = qs[i], v = get(k), to = `${at}/${i + 2 > qs.length ? "plan" : i + 2}`.slice(1), ids = idLike(v) || (k === "course" && idLike(get("uni"))), n = v.trim().length;
+  const { l, lang, qs, get, set, at, P, state, s, voice: v0, setVoice } = c, k = qs[i], v = get(k), to = `${at}/${i + 2 > qs.length ? "plan" : i + 2}`.slice(1), ids = idLike(v) || (k === "course" && idLike(get("uni"))), n = v.trim().length, tongue = v0.lang || (lang === "fa" ? "fa" : "en");
+  const voice = useVoice({ lang: tongue, value: v, max: MAX, onText: (t) => set(k, t) }), nums = [...new Set(v.match(/[\d۰-۹٠-٩]+/g) || [])].slice(0, 6), tip = ids ? l("idWarn") : k === "course" || voice.on ? "" : voice.undo ? `${l("vRead")}${nums.length ? ` ${l("vNums", { x: nums.join(lang === "fa" ? "، " : ", ") })}` : ""}` : n >= 40 && n < 160 && !nums.length ? l("moreWarn") : "";
+  const box = useRef(); useEffect(() => { if (voice.on && box.current) box.current.scrollTop = box.current.scrollHeight; }, [v, voice.on]);
   return <div className="lask"><section className="wizard">
     <div className="lq"><span className="mini" aria-hidden="true">{P.map((p) => <i key={p.k} className={`${state(p)}${p.q.includes(k) ? " now" : ""}`} />)}</span><div><p className="stepno">{l("q", { a: i + 1, b: qs.length })}</p><h1 tabIndex="-1">{l("q." + k)}</h1></div></div>
-    <form onSubmit={(e) => { e.preventDefault(); go(to); }}>
+    <form onSubmit={(e) => { e.preventDefault(); voice.stop(); go(to); }}>
       {k === "course" ? <><label className="field"><span>{l("course")}</span><input dir="auto" maxLength="120" autoComplete="off" value={v} placeholder={l("courseP")} onChange={(e) => set(k, e.target.value)} /></label><label className="field"><span>{l("uni")}</span><input dir="auto" maxLength="160" autoComplete="off" value={get("uni")} placeholder={l("uniP")} onChange={(e) => set("uni", e.target.value)} /></label></>
         : <><div className="lsay" id="lsay"><p>{l("say")}:</p><ul>{l("h." + k).map((x) => <li key={x}>{x}</li>)}</ul></div>{(k === "why" || k === "gain") && s && <p><Out l={l} href={s.url} cls="src">{l("offPage")}</Out></p>}
-          <textarea className="lbox" rows="6" dir={v ? "auto" : undefined} maxLength="1500" aria-label={l("answer")} aria-describedby="lsay lhint" value={v} onChange={(e) => set(k, e.target.value)} placeholder={l("lang")} /></>}
-      <p id="lhint" className={ids ? "err" : "hint"} role="status">{ids ? l("idWarn") : k !== "course" && n >= 40 && n < 160 && !/[\d۰-۹]/.test(v) ? l("moreWarn") : ""}</p>
+          <MicBar l={l} ui={lang} voice={voice} lang={tongue} setLang={(x) => setVoice({ lang: x })} agreed={!!v0.ok} agree={() => setVoice({ ok: 1 })} />
+          <textarea ref={box} className={`lbox${voice.on ? " live" : ""}`} rows="6" dir={v ? "auto" : undefined} maxLength={MAX} readOnly={voice.on} aria-label={l("answer")} aria-describedby="lsay lhint" value={v} onChange={(e) => set(k, e.target.value)} placeholder={l("lang")} /></>}
+      <p id="lhint" className={ids ? "err" : "hint"} role="status">{tip}</p>
       <div className="wnav"><button className="btn">{l(has(v) ? "next" : "skip")}</button><a className="btn quiet" href={i ? `${at}/${i}` : at}>{l("back")}</a></div>
     </form>
     {k !== "course" && <details className="lex"><summary><ChevronDown size={18} aria-hidden="true" />{l("ex")}</summary><blockquote>{l("e." + k)}</blockquote><p className="fine">{l("exNote")}</p></details>}
-    <p className="fine lsafe"><ShieldCheck size={17} aria-hidden="true" /><span>{l("safe")}</span></p>
+    <p className="fine lsafe"><ShieldCheck size={16} aria-hidden="true" /><span>{l("safe")}</span></p>
   </section><aside aria-hidden="true"><p>{l("sheet")}</p><Sheet c={c} now={k} /></aside></div>;
 }
 
 function Plan({ c }) {
-  const { l, r, at, id } = c, no = r?.ai === "no" || r?.ai === "avoid", [open, setOpen] = useState(false);
+  const { l, r, at, id, me, qs, get } = c, no = r?.ai === "no" || r?.ai === "avoid", [open, setOpen] = useState(""), flip = (k) => () => setOpen(open === k ? "" : k);
+  const dari = [...qs, "uni"].some((k) => isDari(get(k))), tr = dari && r?.tr !== false && translateIn(me?.live);
   return <><h1 tabIndex="-1">{l("planH")}</h1><p className="lsub">{l("planSub")}{isEssays(id) && ` ${l("planEs")}`}</p><Sheet c={c} full />
-    <section className="lways"><h2>{l("how")}</h2><div className={no ? "one" : ""}>
-      <div className="way"><PenLine size={24} aria-hidden="true" /><h3>{l("self")}</h3><p>{l("selfT")}</p><a className="btn" href={`${at}/write`}>{l("selfB")}</a></div>
-      {!no && <div className="way"><Sparkles size={24} aria-hidden="true" /><h3>{l("ai")}</h3><p>{l("aiT")}</p>{r?.ai ? null : <p className="fine">{l("aiUn")}</p>}<button className="btn quiet" aria-expanded={open} aria-controls="laip" onClick={() => setOpen(!open)}>{l("aiB")}</button></div>}
-    </div>{r?.ai && <AiRule c={c} />}{open && !no && <Helper c={c} />}</section></>;
+    <section className="lways"><h2>{l("how")}</h2>{r?.ai && <AiRule c={c} />}<div className={no ? "one" : ""}>
+      {!no && <div className="way"><Sparkles size={24} aria-hidden="true" /><h3>{l("ai")}</h3><p>{l("aiT")}</p>{r?.ai ? null : <p className="fine">{l("aiUn")}</p>}<button className="btn" aria-expanded={open === "ai"} aria-controls="laip" onClick={flip("ai")}>{l("aiB")}</button></div>}
+      <div className="way"><PenLine size={24} aria-hidden="true" /><h3>{l("self")}</h3><p>{l("selfT")}</p>{tr && <><p className="fine">{l("trT")}</p><button className="btn quiet" aria-expanded={open === "tr"} aria-controls="ltrp" onClick={flip("tr")}><Languages size={18} aria-hidden="true" />{l("tr")}</button></>}<a className={tr ? "llink" : `btn${no ? "" : " quiet"}`} href={`${at}/write`}>{l("selfB")}</a></div>
+    </div>{open === "ai" && !no && <Helper c={c} toTr={tr ? () => setOpen("tr") : null} />}{open === "tr" && tr && <Translate c={c} notes={no} />}</section></>;
 }
 
-function Helper({ c }) {
+// Dari answers to English by the student's own copy and paste. The numbers bring each answer back to its place.
+function Translate({ c, notes }) {
+  const { l, at, qs, get, setEn } = c, items = [...qs, "uni"].filter((k) => isDari(get(k))).map((k) => [k, get(k)]), packs = pack(items), [msg, setMsg] = useState(""), [v, setV] = useState(""), got = Object.keys(unpack(v, items)).length;
+  return <div className="lhelp" id="ltrp">{notes && <p className="lpriv">{l("trNotes")}</p>}<ol className="how">
+    <li><div><p>{l("tr1")}</p><p className="lrow">{packs.map((x, n) => <button key={n} className="btn" onClick={async () => setMsg(l((await toClip(x)) ? "copied" : "noCopy"))}><Copy size={18} aria-hidden="true" />{packs.length > 1 ? l("trCopyN", { n: n + 1 }) : l("trCopy")}</button>)}<span role="status">{msg}</span></p><p className="lpriv">{l("aiPriv")}</p></div></li>
+    <li><div><p>{l("tr2")}</p><p className="lrow"><Out l={l} href={TRANSLATE} cls="btn quiet">{l("trOpen")}</Out></p><p className="fine">{l("trNet")}</p></div></li>
+    <li><div><p>{l("tr3")}</p><textarea rows="6" dir="ltr" lang="en" maxLength="24000" aria-label={l("trBox")} value={v} onChange={(e) => { setV(e.target.value); setEn(unpack(e.target.value, items)); }} />
+      <div role="status">{has(v) && (got ? <><p className="lreuse">{l("trGot", { n: got, m: items.length })}</p><p className="fine">{l("trShe")}</p></> : <p className="err">{l("trBad")}</p>)}</div>{got > 0 && <p className="lrow"><a className="btn" href={`${at}/write`}>{l("selfB")}</a></p>}</div></li></ol></div>;
+}
+
+function Helper({ c, toTr }) {
   const { l, lang, me, s, own, get, qs, r, at, data } = c, [live, setLive] = useState(me?.live || ""), [msg, setMsg] = useState(""), level = me?.want && (!s || s.levels.includes(me.want)) ? { B: "Bachelor's", M: "Master's", P: "PhD", H: "High school", L: "Language course" }[me.want] : "";
-  const text = instruction({ s, own, get, qs, level, r }), can = live ? aiIn(live) : [], where = cname(live, lang);
+  const text = instruction({ s, own, get, qs, level, r, lang }), can = live ? aiIn(live) : [], where = cname(live, lang);
   return <div className="lhelp" id="laip"><label className="field"><span>{l("live")}</span><select value={live} onChange={(e) => setLive(e.target.value)}><option value="">{l("choose")}</option>{["AF", "PK", "IR", "TR", "TJ", "UZ"].map((x) => <option key={x} value={x}>{cname(x, lang)}</option>)}<option disabled>──</option>{countries(lang).filter(([x]) => !["AF", "PK", "IR", "TR", "TJ", "UZ"].includes(x)).map(([x, n]) => <option key={x} value={x}>{n}</option>)}</select></label>
     {live && (can.length ? <><ol className="how"><li><div><p>{l("ai1")}</p><p className="lrow"><button className="btn" onClick={async () => setMsg(l((await toClip(text)) ? "copied" : "noCopy"))}><Copy size={18} aria-hidden="true" />{l("copyP")}</button><span role="status">{msg}</span></p><p className="lpriv">{l("aiPriv")}</p><details><summary><ChevronDown size={18} aria-hidden="true" />{l("seeP")}</summary><pre dir="ltr" lang="en">{text}</pre></details></div></li>
       <li><div><p>{l("ai2", { c: where })}</p><p className="lrow">{can.map((x) => <Out key={x.name} l={l} href={x.url} cls="btn quiet"><bdi>{x.name}</bdi>{x.adult && <small>{l("adult")}</small>}</Out>)}</p><p className="fine">{l("aiList", { d: dateLong(SEEN, lang) })}</p></div></li>
-      <li><div><p>{l("ai3")}</p><p className="lrow"><a className="btn quiet" href={`${at}/write`}>{l("toCheck")}</a></p></div></li></ol></> : <p className="lnone">{l("aiNone", { c: where })} <a href={`${at}/write`}>{l("selfB")}</a></p>)}
+      <li><div><p>{l("ai3")}</p><p className="lrow"><a className="btn quiet" href={`${at}/write`}>{l("toCheck")}</a></p></div></li></ol></> : <p className="lnone">{l("aiNone", { c: where })} {toTr ? <button className="link" onClick={toTr}>{l("tr")}</button> : <a href={`${at}/write`}>{l("selfB")}</a>}</p>)}
   </div>;
 }
 
@@ -152,13 +186,16 @@ function Side({ c }) { const [wide] = useState(() => matchMedia("(min-width:901p
 
 const MARK = { ok: Check, weak: CircleHelp, no: X }, CLS = { ok: "ok", weak: "wk", no: "no" };
 function Box({ c, k, title, job, v, put, lim, look, small }) {
-  const { l, id, s, own, get, r, d, mine, lang } = c, n = words(v), len = [...v.trim()].length, over = (lim.max && n > lim.max) || (lim.chars && len > lim.chars), no = r?.ai === "no" || r?.ai === "avoid";
-  const res = useMemo(() => (n < 20 ? null : review(v, { id, parts: look, small, ...lim, nameEn: s?.name.en || "", countryEn: s ? `${cname(s.country, "en")} ${ALSO[s.country] || ""}` : "", uni: get("uni"), course: get("course"), answers: { ...d.a, why: mine.why, gain: mine.gain, uni: mine.uni }, ask: own.q })), [v, d, id]);
+  const { l, id, s, own, get, eng, r, d, mine, lang } = c, n = words(v), len = [...v.trim()].length, over = (lim.max && n > lim.max) || (lim.chars && len > lim.chars), no = r?.ai === "no" || r?.ai === "avoid";
+  const res = useMemo(() => (n < 20 ? null : review(v, { id, parts: look, small, ...lim, nameEn: s?.name.en || "", countryEn: s ? `${cname(s.country, "en")} ${ALSO[s.country] || ""}` : "", uni: get("uni"), course: get("course"), answers: { ...d.a, why: mine.why, gain: mine.gain, uni: mine.uni, ...d.en }, ask: own.q })), [v, d, id]);
   const starters = () => put(k, look.map((p) => ({ open: `I am applying for ${s ? s.name.en : "___"} to study ${get("course") || "___"}. I chose this subject because ___.`, studies: "I studied ___ at ___. My strongest subject was ___, where I learned ___.", exp: "In ___, I ___. As a result, ___.", fit: `${s ? s.name.en : "This scholarship"} is the right choice for me because ___. I need to learn ___.`, future: "After my studies, I will ___. This will help ___ because ___." })[p.k]).join("\n\n"));
+  // The student's own English answers in the order of a letter: a rough first page without any AI.
+  const dot = (x) => (/[.!?]$/.test(x.trim()) ? x.trim() : `${x.trim()}.`), ready = !small && look.flatMap((p) => p.q).filter((q) => q !== "course" && has(eng(q))).length >= 3;
+  const fill = () => put(k, [...look.map((p) => [p.k === "open" ? `I am applying for ${s ? s.name.en : "[NAME OF THE SCHOLARSHIP]"} to study ${eng("course") || "[COURSE]"}${has(eng("uni")) ? ` at ${eng("uni").trim()}` : ""}.` : "", ...p.q.filter((q) => q !== "course" && has(eng(q))).map((q) => dot(eng(q)))].filter(Boolean).join(" ")).filter(Boolean), "[MY NAME]"].join("\n\n"));
   const show = (st, h) => { const x = res.filter((y) => y.state === st); return x.length > 0 && <><h3>{l(h)}</h3><ul className="marks">{x.map((y) => { const I = MARK[y.state]; return <li key={y.k + (y.part || "") + (y.v?.x || "")} className={CLS[y.state]}><I size={20} strokeWidth={2.8} aria-hidden="true" /><span>{y.part && !small && <b>{l("p." + y.part)}: </b>}{l(y.k, y.v)}{y.quote && st !== "no" && <q dir="ltr" lang="en">{y.quote.length > 95 ? y.quote.slice(0, 92).replace(/\s\S*$/, "") + "…" : y.quote}</q>}</span></li>; })}</ul></>; };
   return <section className="lbx"><label><span className="lt">{title}</span>{job && <span className="job">{job}</span>}<textarea className={`lbox${small ? "" : " tall"}`} rows={small ? 9 : 18} dir={v ? "auto" : "ltr"} lang="en" maxLength="24000" spellCheck="true" value={v} onChange={(e) => put(k, e.target.value)} /></label>
     <p className={`lwc${over ? " over" : ""}`}><span>{lim.chars ? l("cc", { n: len, m: lim.chars }) : lim.max ? l("wcOf", { n, m: lim.max }) : l("wc", { n })}</span>{(lim.max || lim.chars) && <progress max={lim.chars || lim.max} value={Math.min(lim.chars ? len : n, lim.chars || lim.max)} aria-hidden="true" />}</p>
-    {!small && !v.trim() && !no && <p className="lstart"><button className="btn quiet" onClick={starters}><PenLine size={18} aria-hidden="true" />{l("starters")}</button><span className="fine">{l("startNote")}</span></p>}
+    {!small && !v.trim() && !no && <p className="lstart">{ready && <><button className="btn" onClick={fill}><PenLine size={18} aria-hidden="true" />{l("fill")}</button><span className="fine">{l("fillNote")}</span></>}<button className="btn quiet" onClick={starters}>{l("starters")}</button><span className="fine">{l("startNote")}</span></p>}
     <div className="lres">{res ? <><h2>{l("check")}</h2>{show("no", "fix")}{show("weak", "better")}{show("ok", "good")}<p className="fine">{l("checkNote")}</p></> : n > 0 || !small ? <p className="hint">{l("early")}</p> : null}</div>
     {small && has(v) && <CopyBtn l={l} text={v} label={l("copyA")} quiet />}
   </section>;

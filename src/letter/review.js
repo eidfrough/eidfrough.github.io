@@ -46,7 +46,7 @@ export function review(text, x) {
   const blanks = [...new Set(text.match(BLANK) || [])]; if (blanks.length) add("no", "blanks", { x: blanks.slice(0, 4).join("  ") });
   if (idLike(text)) add("no", "ids");
   const bot = text.match(ROBOT); if (bot) add("no", "robot", { x: bot[0].trim() });
-  if (!latin) { add("weak", "notEnglish"); return out; }
+  if (!latin) { add("no", "notEnglish"); return out; }
   const name = [...keysOf(x.nameEn), ...keysOf(x.countryEn)]; if (name.includes("turkiye")) name.push("turkey", "turkish"); const own = flat(x.nameEn);
   for (const re of Object.values(FUND)) { const m = f.match(re); if (m && !re.test(own)) add("no", "other", { x: m[0].toUpperCase() }); }
   for (const p of x.parts) { const [s, why, quote] = look(p.k, text, { ...x, name }); add(s, why, undefined, quote); out[out.length - 1].part = p.k; }
