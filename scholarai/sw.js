@@ -1,5 +1,5 @@
 // Keeps the last working copy, so the site still opens on weak or no internet.
-const NAME = "scholarai-4", WAIT = 1200; // On slow internet the saved page opens after this many milliseconds, and the new one is kept for next time.
+const NAME = "scholarai-5", WAIT = 1200; // On slow internet the saved page opens after this many milliseconds, and the new one is kept for next time.
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (e) => e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith("scholarai-") && k !== NAME).map((k) => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener("fetch", (e) => {
