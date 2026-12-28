@@ -1,5 +1,5 @@
-import React, { createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, Ban, Bookmark, BookmarkCheck, ChartColumn, Check, CircleHelp, ExternalLink, GraduationCap, Info, Languages, Search, Share2, ShieldCheck, TriangleAlert, UserRound, X } from "lucide-react";
+import React, { createContext, lazy, Suspense, useContext, useEffect, useMemo, useRef, useState } from "react";
+import { ArrowLeft, ArrowRight, Ban, Bookmark, BookmarkCheck, ChartColumn, Check, CircleHelp, ExternalLink, GraduationCap, Info, Languages, PenLine, Search, Share2, ShieldCheck, TriangleAlert, UserRound, X } from "lucide-react";
 import { DICT, makeT, num } from "./i18n.js";
 import { cname, countries, isSpecial } from "./countries.js";
 import { Guide } from "./Guide.jsx";
@@ -13,6 +13,10 @@ const go = (p) => { window.location.hash = p; };
 const firstLang = () => { try { const l = localStorage.getItem("scholarai:lang"); if (l === "en" || l === "fa") return l; } catch {} return /^(fa|ps|prs)/i.test(navigator.language || "") ? "fa" : "en"; };
 // True only in a browser where the owner has connected the dashboard (stats/index.html).
 const isOwner = () => { try { return !!localStorage.getItem("scholarai:stats"); } catch { return false; } };
+// The letter page has its own words and styles and is downloaded only when somebody opens it.
+const Letter = lazy(() => import("./letter/Letter.jsx").catch(() => ({ default: ({ t }) => <div className="empty" role="alert"><p>{t("pageErr")}</p><button className="btn" onClick={() => window.location.reload()}>{t("retry")}</button></div> })));
+// These ask for a letter or essays in their form although their document list does not name one.
+const LETTER_IN_FORM = ["turkiye-burslari", "chevening", "gates-cambridge", "rotary-peace"];
 const F0 = { q: "", level: "", country: "", fund: "", date: "", tag: "", tab: "" };
 
 export default function App() {
@@ -28,8 +32,8 @@ export default function App() {
   useEffect(() => { if (r[0] !== "") return; const s = () => { spot.current = window.scrollY; }; window.addEventListener("scroll", s, { passive: true }); return () => window.removeEventListener("scroll", s); }, [r[0]]);
   const keep = (id) => { const n = list.includes(id) ? list.filter((x) => x !== id) : [...list, id]; setListState(n); saveList(n); };
   const setMe = (m) => { setMeState(m); setSaveBad(!saveMe(m)); setF({ ...F0, level: m?.want || "" }); };
-  const tab = r[0] === "me" ? 1 : 0;
-  const nav = [["", "tab1", Search], ["me", "tab3", UserRound]];
+  const tab = r[0] === "me" ? 1 : r[0] === "letter" ? 2 : 0;
+  const nav = [["", "tab1", Search], ["me", "tab3", UserRound], ["letter", "tab4", PenLine]];
   const Nav = ({ cls }) => <nav className={cls} aria-label={t("main")}>{nav.map(([p, k, I], i) => <a key={k} href={`#/${p}`} aria-current={tab === i ? "page" : undefined}><I size={22} aria-hidden="true" /><span>{t(k)}</span></a>)}</nav>;
   return <Ctx.Provider value={{ lang, t, me, setMe, data, f, setF, saveBad, list, keep }}>
     <a className="skip" href="#content" onClick={(e) => { e.preventDefault(); document.getElementById("content").focus(); }}>{t("skip")}</a>
@@ -38,7 +42,7 @@ export default function App() {
     {isOwner() && <div className="wrap owner"><a href="./stats/"><ChartColumn size={20} aria-hidden="true" />{t("dash")}</a></div>}
     <main id="content" tabIndex="-1" className="wrap">
       {err ? <div className="empty" role="alert"><p>{t("loadErr")}</p><button className="btn" onClick={load}>{t("retry")}</button></div> : !data ? <p className="empty" role="status">{t("loading")}</p>
-        : r[0] === "s" ? <Detail key={r[1]} id={r[1]} />   : tab === 1 ? <div className="narrow"><Me key={r[1] || "me"} from={r[1]} /></div> : <List />}
+        : r[0] === "s" ? <Detail key={r[1]} id={r[1]} />   : tab === 1 ? <div className="narrow"><Me key={r[1] || "me"} from={r[1]} /></div> : tab === 2 ? <Suspense fallback={<p className="empty" role="status">{t("loadPage")}</p>}><Letter path={r} lang={lang} t={t} me={me} data={data} list={list} /></Suspense> : <List />}
     </main>
     <footer className="wrap foot"><p>{t("foot")}</p><p>{t("counted")}</p>{data && <p>{t("updated")}: {dateLong(data.updated, lang)}</p>}</footer>
     <Nav cls="bottom" />
@@ -149,7 +153,7 @@ function Detail({ id }) {
       {gone.length > 0 && <p className="fine">{t("unknownRules", { x: gone.join(sep) })}</p>}</section>
     <div className="two">
       <section><h2>{t("how")}</h2><ol className="how">{DICT["a_" + s.apply][i].map((x) => <li key={x}>{x}</li>)}</ol></section>
-      <section><h2>{t("docs")}</h2>{!s.docs && <p className="fine">{t("docsGeneral")}</p>}<ul className="ticks">{(s.docs || ["passport", "transcripts", "certificates", "english", "cv", "references", "statement"]).map((d) => <li key={d}><Check size={20} aria-hidden="true" />{t("d_" + d)}</li>)}</ul></section>
+      <section><h2>{t("docs")}</h2>{!s.docs && <p className="fine">{t("docsGeneral")}</p>}<ul className="ticks">{(s.docs || ["passport", "transcripts", "certificates", "english", "cv", "references", "statement"]).map((d) => <li key={d}><Check size={20} aria-hidden="true" />{t("d_" + d)}</li>)}</ul>{(!s.docs || s.docs.includes("statement") || LETTER_IN_FORM.includes(id)) && <a className="btn quiet wl" href={`#/letter/${id}`}><PenLine size={18} aria-hidden="true" />{t("writeL")}</a>}</section>
     </div>
     <div className="act"><a className="btn big" href={s.url} target="_blank" rel="noopener noreferrer">{t("official")}<ExternalLink size={20} aria-hidden="true" /><span className="sr"> ({t("newTab")})</span></a><button className="btn quiet big" aria-pressed={kept} onClick={() => keep(id)}><KI size={20} aria-hidden="true" />{t(kept ? "kept" : "keep")}</button><button className="btn quiet big" onClick={share}><Share2 size={20} aria-hidden="true" />{t("share")}</button><span role="status">{msg}</span></div>
     <p className="safe"><ShieldCheck size={22} aria-hidden="true" />{t("free")}</p><p className="fine">{t(s.src === "official" ? "srcOfficial" : "srcReported")} {t("checked")}: {dateLong(s.checked, lang)}</p>
@@ -161,7 +165,7 @@ const Q = ["nat", "live", "sex", "born", "edu", "want", "grade", "eng", "work"],
 function Me({ from }) {
   const { t, me, setMe, saveBad, lang, list, keep } = use(); const [m, setM] = useState(me || {}), [i, setI] = useState(me ? -1 : 0), [one, setOne] = useState(false), [e, setE] = useState(""), h = useRef(), was = useRef(i);
   useEffect(() => { if (was.current !== i) { was.current = i; h.current?.focus(); } }, [i]);
-  if (i < 0 && me) return <Summary onEdit={(k) => { setM(me); setOne(true); setI(k); }} onClear={() => { list.forEach(keep); saveList([]); setMe(null); setM({}); setOne(false); setI(0); }} />;
+  if (i < 0 && me) return <Summary onEdit={(k) => { setM(me); setOne(true); setI(k); }} onClear={() => { list.forEach(keep); saveList([]); try { localStorage.removeItem("scholarai:letter"); } catch {} setMe(null); setM({}); setOne(false); setI(0); }} />;
   const k = Q[Math.max(i, 0)], last = i === Q.length - 1;
   const finish = (n) => { setMe(n); setOne(false); setI(-1); if (from) go(`/s/${from}`); window.scrollTo(0, 0); };
   const next = (patch) => { const n = { ...m, ...patch }; setM(n); setE(""); if (one) finish(n); else if (last) finish(n); else setI(i + 1); };

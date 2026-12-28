@@ -44,7 +44,14 @@ Add only what the official page says. Leave a rule out if you cannot confirm it.
 
 ## Change the design
 Node.js 20 or newer: `npm install`, `npm run dev`, then `npm run build`. Replace the `scholarai/` folder on `main` with the contents of `dist/`.
-All text is in `src/i18n.js`. The "How to use this interface" animation is `src/Guide.jsx`, and its captions are `g1` to `g6`. The eligibility logic is in `src/logic.js`.
+All text is in `src/i18n.js`. The "How to use this interface" animation is `src/Guide.jsx`, and its captions are `g1` to `g7`. The eligibility logic is in `src/logic.js`.
+
+## My letter
+`src/letter/` is the page that helps a student write a motivation letter. It is a separate file that is downloaded only when somebody opens it, and it works without any AI service, server or cost.
+- `rules.js`: what each funder asks for, its rule about AI, and the official page it was read on. Add a scholarship only after reading its official page, and update `SEEN`. If a scholarship asks for a letter only in its form, add its id to `LETTER_IN_FORM` in `src/App.jsx` too. The list of countries where each AI service is offered is at the end.
+- `review.js`: the letter check. It looks only at words, on the student's device, and gives a reason for every point. There is no score.
+- `texts.js`: all its words in English and Dari. `Letter.jsx`: the page.
+- Answers and letters are saved only in the student's browser (`scholarai:letter`). The site never sends them. The student can copy them into an AI service by hand, unless the funder forbids it.
 
 ## Privacy
 A student's answers stay in their own browser. There is no account or advertising.
