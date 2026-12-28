@@ -1,0 +1,7 @@
+/* Manrope and Vazirmatn (SIL Open Font License 1.1), cut down to the letters this site uses. Letters outside these files fall back to the phone's own font. */
+@font-face{font-family:"Manrope Variable";font-display:swap;font-weight:400 800;src:url(./latin.woff2) format("woff2");unicode-range:U+0020-007E,U+00A0-00FF,U+0131,U+0152-0153,U+2013-2014,U+2018-201E,U+2022,U+2026,U+20AC}
+@font-face{font-family:"Manrope Variable";font-display:swap;font-weight:400 800;src:url(./l.woff2) format("woff2");unicode-range:U+0142}
+@font-face{font-family:"Vazirmatn Variable";font-display:swap;font-weight:400 800;src:url(./dari.woff2) format("woff2");unicode-range:U+0600-06FF,U+200C-200F}
+@font-face{font-family:"Vazirmatn Variable";font-display:swap;font-weight:400 800;src:url(./dari-signs.woff2) format("woff2");unicode-range:U+0020-0040,U+005B-0060,U+007B-007E,U+00A0,U+00AB,U+00B7,U+00BB,U+2013-2014,U+2018-201E,U+2022,U+2026}
+/* Only the word on the language button, so that an English page does not download the whole Dari font. */
+@font-face{font-family:"Dari Word";font-display:swap;font-weight:400 800;src:url(./dari-word.woff2) format("woff2");unicode-range:U+0020,U+062F,U+0631,U+06CC}

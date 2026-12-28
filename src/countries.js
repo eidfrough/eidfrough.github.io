@@ -2,6 +2,8 @@ const CODES = "AF AL DZ AD AO AG AR AM AU AT AZ BS BH BD BB BY BE BZ BJ BT BO BA
 const special = { ONLINE: { en: "Online (no travel)", fa: "آنلاین (بدون سفر)" }, MULTI: { en: "Several countries", fa: "چند کشور" }, ANY: { en: "Country you choose", fa: "کشور به انتخاب شما" }, EU: { en: "Europe (several countries)", fa: "اروپا (چند کشور)" } };
 const mk = (l) => { try { return new Intl.DisplayNames(l, { type: "region" }); } catch { return { of: (c) => c }; } };
 const dn = { en: mk(["en-GB"]), fa: mk(["fa-AF", "fa"]) };
-export const cname = (c, lang) => special[c]?.[lang] || (c ? dn[lang].of(c) : "");
 export const isSpecial = (c) => !!special[c];
-export const countries = (lang) => CODES.map((c) => [c, cname(c, lang)]).sort((a, b) => a[1].localeCompare(b[1], lang));
+// The names never change, so they are worked out and sorted once for each language.
+const names = {}, sorted = {};
+export const cname = (c, lang) => { const m = (names[lang] ||= {}); return (m[c] ??= special[c]?.[lang] || (c ? dn[lang].of(c) : "")); };
+export const countries = (lang) => (sorted[lang] ||= CODES.map((c) => [c, cname(c, lang)]).sort((a, b) => a[1].localeCompare(b[1], lang)));

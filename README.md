@@ -72,3 +72,7 @@ A student's answers stay in their own browser. The only exception is the letter 
 ## Usage numbers
 
 `src/count.js` sends one anonymous request a day from each device to GoatCounter (site `scholarai-af`): `new`, `back` or `details`. Answers, searches and scholarship names are never sent. The owner's dashboard is `public/stats/index.html`, a separate page that students never download. It reads the numbers with a GoatCounter API key that stays in the owner's browser. In that browser only, the app shows an "Open my dashboard" link under the header. Nobody else sees a link to it; without the key that page shows only the setup steps.
+
+## Speed
+- The list shows its first ten rows at once and the rest a moment later (`Rows` in `App.jsx`). Finished dates and country names are kept, not made again.
+- `src/fonts/` holds Manrope and Vazirmatn (SIL Open Font License 1.1) cut down to the letters the site uses. A letter that is not in them shows in the phone's own font.

@@ -26,7 +26,9 @@ export function when(s, now = today()) {
 }
 const parts = (ymd) => new Date(ymd + "T12:00:00Z");
 export const monthOf = (d, lang) => (lang === "fa" ? `${fmt(d, FA, { month: "long" })} (${fmt(d, "fa-AF-u-ca-gregory", { month: "long" })} ${num(d.slice(0, 4), "fa")})` : fmt(d, "en-GB", { month: "long", year: "numeric" }));
-const fmt = (ymd, loc, o) => new Intl.DateTimeFormat(loc, { timeZone: "UTC", ...o }).format(parts(ymd));
+// Making a date tool is slow on a cheap phone, so each kind is made once and kept, and so is each finished date.
+const tools = {}, made = {};
+const fmt = (ymd, loc, o) => { const k = loc + Object.entries(o); return (made[k + ymd] ??= (tools[k] ||= new Intl.DateTimeFormat(loc, { timeZone: "UTC", ...o })).format(parts(ymd))); };
 const FA = "fa-AF-u-ca-persian";
 export const dateLong = (d, lang) => (lang === "fa" ? `${fmt(d, FA, { day: "numeric" })} ${fmt(d, FA, { month: "long" })} (${fmt(d, "fa-AF-u-ca-gregory", { day: "numeric" })} ${fmt(d, "fa-AF-u-ca-gregory", { month: "long" })} ${num(d.slice(0, 4), "fa")})` : fmt(d, "en-GB", { day: "numeric", month: "long", year: "numeric" }));
 export const dateBlock = (d, lang) => (lang === "fa" ? { day: fmt(d, FA, { day: "numeric" }), mon: fmt(d, FA, { month: "long" }), sub: `${fmt(d, "fa-AF-u-ca-gregory", { day: "numeric" })} ${fmt(d, "fa-AF-u-ca-gregory", { month: "long" })} ${num(d.slice(0, 4), "fa")}` } : { day: fmt(d, "en-GB", { day: "numeric" }), mon: fmt(d, "en-GB", { month: "long" }), sub: d.slice(0, 4) });

@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
+import React, { createContext, memo, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Ban, Bookmark, BookmarkCheck, ChartColumn, Check, CircleHelp, ExternalLink, GraduationCap, Info, Languages, PenLine, Search, Share2, ShieldCheck, TriangleAlert, UserRound, X } from "lucide-react";
 import { DICT, makeT, num } from "./i18n.js";
 import { cname, countries, isSpecial } from "./countries.js";
@@ -52,11 +52,11 @@ export default function App() {
   const setMe = (m) => { setMeState(m); setSaveBad(!saveMe(m)); setF({ ...F0, level: m?.want || "" }); };
   const tab = r[0] === "me" ? 1 : r[0] === "letter" ? 2 : 0;
   const nav = [["", "tab1", Search], ["me", "tab3", UserRound], ["letter", "tab4", PenLine]];
-  const Nav = ({ cls }) => <nav className={cls} aria-label={t("main")}>{nav.map(([p, k, I], i) => <a key={k} href={`#/${p}`} aria-current={tab === i ? "page" : undefined}><I size={22} aria-hidden="true" /><span>{t(k)}</span></a>)}</nav>;
-  return <Ctx.Provider value={{ lang, t, me, setMe, data, f, setF, saveBad, list, keep }}>
+  const menu = (cls) => <nav className={cls} aria-label={t("main")}>{nav.map(([p, k, I], i) => <a key={k} href={`#/${p}`} aria-current={tab === i ? "page" : undefined}><I size={22} aria-hidden="true" /><span>{t(k)}</span></a>)}</nav>;
+  return <Ctx.Provider value={{ lang, t, me, setMe, data, f, setF, saveBad, list, keep, whole: prev.current === "s" && spot.current > 0 }}>
     <a className="skip" href="#content" onClick={(e) => { e.preventDefault(); document.getElementById("content").focus(); }}>{t("skip")}</a>
     <div className="flag" aria-hidden="true"><i /><i /><i /></div>
-    <header className="top"><div className="wrap"><a className="brand" href="#/"><span className="logo"><GraduationCap size={24} aria-hidden="true" /></span><bdi>ScholarAI</bdi></a><Nav cls="tabs" /><button className="lang" onClick={() => setLang(lang === "fa" ? "en" : "fa")} lang={lang === "fa" ? "en" : "fa"}><Languages size={20} aria-hidden="true" />{t("other")}</button></div></header>
+    <header className="top"><div className="wrap"><a className="brand" href="#/"><span className="logo"><GraduationCap size={24} aria-hidden="true" /></span><bdi>ScholarAI</bdi></a>{menu("tabs")}<button className="lang" onClick={() => setLang(lang === "fa" ? "en" : "fa")} lang={lang === "fa" ? "en" : "fa"}><Languages size={20} aria-hidden="true" />{t("other")}</button></div></header>
     {isOwner() && <div className="wrap owner"><a href="./stats/"><ChartColumn size={20} aria-hidden="true" />{t("dash")}</a></div>}
     <main id="content" tabIndex="-1" className="wrap">
       {err ? <div className="empty" role="alert"><p>{t("loadErr")}</p><button className="btn" onClick={load}>{t("retry")}</button></div> : !data ? <p className="empty" role="status">{t("loading")}</p>
@@ -64,7 +64,7 @@ export default function App() {
     </main>
     <footer><div className="wrap foot"><p>{t("foot")}</p><p>{t("counted")}</p>{data && <p>{t("updated")}: {dateLong(data.updated, lang)}</p>}</div>
       <div className="mark"><div className="wrap"><p className="mname"><span className="logo"><GraduationCap size={26} aria-hidden="true" /></span><bdi>ScholarAI</bdi></p><p className="csign"><bdi lang="en" dir="ltr">© 2026 Dr. Frough</bdi><span><span className="sr">. </span>{t("rights")}</span></p></div></div></footer>
-    <Nav cls="bottom" />
+    {menu("bottom")}
   </Ctx.Provider>;
 }
 
@@ -72,10 +72,10 @@ const PageHead = ({ title, children }) => { const { t, lang } = use(); return <d
 const ICON = { yes: Check, no: X, check: CircleHelp };
 const Verdict = ({ v }) => { const { t } = use(); const I = ICON[v]; return <span className={`verdict ${v}`}><I size={20} strokeWidth={3} aria-hidden="true" />{t(v)}</span>; };
 const Select = ({ label, value, onChange, children }) => <label className="field"><span>{label}</span><select value={value} onChange={(e) => onChange(e.target.value)}>{children}</select></label>;
-const Name = ({ s }) => { const { lang } = use(); return <>{s.name[lang]}{lang === "fa" && <small dir="ltr" lang="en">{s.name.en}</small>}</>; };
+const Name = ({ s, lang }) => { return <>{s.name[lang]}{lang === "fa" && <small dir="ltr" lang="en">{s.name.en}</small>}</>; };
 
-function DateBox({ s }) {
-  const { t, lang } = use(); const w = when(s); const key = { rolling: "always", varies: "byCourse", unknown: "noDate" }[w.state];
+function DateBox({ s, w, t, lang }) {
+  const key = { rolling: "always", varies: "byCourse", unknown: "noDate" }[w.state];
   if (key) return <div className={`date ${w.state}`}><strong className="words">{t(key)}</strong></div>;
   if (w.state === "likely" || (w.state === "open" && !w.c.closes)) return <div className={`date ${w.state}`}><strong className="words">{t(w.state === "open" ? "openNow" : "likely")}</strong><em className="exp">{t(w.state === "open" ? "noEnd" : "likelyTip")}</em></div>;
   if (w.state === "next") { const [m, g] = monthOf(w.c.opens || w.c.closes, lang).split(" ("); return <div className="date next"><span>{t(w.c.opens ? "around" : "aroundEnd")}</span><strong className="words">{m}</strong>{g && <small>{g.slice(0, -1)}</small>}<em className="exp">{t("notYet")}</em></div>; }
@@ -83,11 +83,27 @@ function DateBox({ s }) {
   return <div className={`date ${w.state}${w.state === "open" && w.left <= 14 ? " near" : ""}`}><span>{t(w.state === "soon" ? "opens" : w.state === "closed" ? "closed" : "closes")}</span><strong>{b.day}</strong><span>{b.mon}</span><small>{b.sub}</small>{w.state === "open" && <em>{w.left ? t("daysLeft", { n: w.left }) : t("today")}</em>}{w.next && <em className="exp">{t("nextAbout", { m: monthOf(w.next.opens || w.next.closes, lang).split(" (")[0] })}</em>}</div>;
 }
 
+const Row = memo(function Row({ s, w, res, t, lang }) {
+  return <li className={res ? res.v : "plain"}><a href={`#/s/${s.id}`}>
+    <DateBox s={s} w={w} t={t} lang={lang} />
+    <div className="body"><h2><Name s={s} lang={lang} /></h2><p className="facts"><span>{cname(s.country, lang)}</span><span>{s.levels.map((l) => t(l)).join(lang === "fa" ? "، " : ", ")}</span><span className={`fund ${s.fund}`}>{t(s.fund)}</span>{w.c && <span>{t("start2")} {num(w.c.intake, lang)}</span>}</p>{res?.why && <p className="why">{res.why}</p>}</div>
+    <div className="end">{res && <Verdict v={res.v} />}<span className="see">{t("see")}</span></div>
+  </a></li>;
+});
+// The first screens are drawn at once, and the rest a moment later, so the page answers a tap immediately.
+// Somebody who comes back from a scholarship gets the whole list at once, to land on the same place.
+const FIRST = 10, MORE = 24;
+function Rows({ rows, whole, t, lang }) {
+  const [n, setN] = useState(whole ? 1e4 : FIRST);
+  useEffect(() => { if (n >= rows.length) return; const h = setTimeout(() => setN(n + MORE), 60); return () => clearTimeout(h); }, [n, rows.length]);
+  return <ul className="rows">{rows.slice(0, n).map((r) => <Row key={r.s.id} s={r.s} w={r.w} res={r.res} t={t} lang={lang} />)}</ul>;
+}
+
 // Phones get a lighter page: the choices first, and a slim name search beside the number of results.
 const PHONE = "(max-width:760px)";
 function usePhone() { const [on, set] = useState(() => matchMedia(PHONE).matches); useEffect(() => { const m = matchMedia(PHONE), f = () => set(m.matches); m.addEventListener("change", f); return () => m.removeEventListener("change", f); }, []); return on; }
 function List() {
-  const phone = usePhone(), { t, lang, data, me, f, setF, list } = use(); const start = { ...F0, level: me?.want || "" };
+  const phone = usePhone(), { t, lang, data, me, f, setF, list, whole } = use(); const start = { ...F0, level: me?.want || "" };
   // Name search and the choices are two separate ways to look. Using one clears the other, so they can never disagree.
   const set = (k) => (v) => setF((x) => ({ ...x, q: "", tab: x.tab === "list" ? "" : x.tab, [k]: v })); const byName = (v) => setF(v.trim() ? { ...F0, q: v } : { ...start, q: v });
   const rows = useMemo(() => data.scholarships.map((s) => ({ s, w: when(s), res: check(s, me, data, t, lang) })), [data, me, lang]);
@@ -126,11 +142,7 @@ function List() {
     {place && <button className="btn quiet place" onClick={() => setF({ ...start, level: "", country: place })}>{t("seePlace", { c: cname(place, lang), n: rows.filter((r) => r.s.country === place).length })}</button>}
     {tabs.length > 1 && <div className="tabsr" role="group" aria-label={t("result")}>{tabs.map(([k, l]) => { const I = ICON[k]; return <button key={k} className={k} aria-pressed={f.tab === k} onClick={() => setF((x) => ({ ...x, tab: k }))}>{I ? <I size={20} strokeWidth={3} aria-hidden="true" /> : k === "list" ? <Bookmark size={20} aria-hidden="true" /> : null}{t(l)} <b>{num(n[k], lang)}</b></button>; })}</div>}
     {(!phone || tabs.length > 1) && <p className={tabs.length > 1 ? "sr" : "count"} role="status">{t("shown", { n: shown.length })}</p>}
-    {shown.length ? <ul className="rows">{shown.map(({ s, w, res }) => <li key={s.id} className={res ? res.v : "plain"}><a href={`#/s/${s.id}`}>
-      <DateBox s={s} />
-      <div className="body"><h2><Name s={s} /></h2><p className="facts"><span>{cname(s.country, lang)}</span><span>{s.levels.map((l) => t(l)).join(lang === "fa" ? "، " : ", ")}</span><span className={`fund ${s.fund}`}>{t(s.fund)}</span>{w.c && <span>{t("start2")} {num(w.c.intake, lang)}</span>}</p>{res?.why && <p className="why">{res.why}</p>}</div>
-      <div className="end">{res && <Verdict v={res.v} />}<span className="see">{t("see")}</span></div>
-    </a></li>)}</ul> : <div className="empty"><h2>{t(f.tab ? "emptyTab" : "none")}</h2><p>{t(f.q ? "noName" : "noneTip")}</p><button className="btn" onClick={() => setF(F0)}>{t("clear")}</button></div>}
+    {shown.length ? <Rows rows={shown} whole={whole} t={t} lang={lang} /> : <div className="empty"><h2>{t(f.tab ? "emptyTab" : "none")}</h2><p>{t(f.q ? "noName" : "noneTip")}</p><button className="btn" onClick={() => setF(F0)}>{t("clear")}</button></div>}
   </>;
 }
 
@@ -158,7 +170,7 @@ function Detail({ id }) {
   const others = data.scholarships.filter((x) => x.id !== id).map((x) => ({ s: x, w: when(x), res: check(x, me, data, t, lang) })).filter((x) => x.w.state !== "closed" && (me ? x.res?.v === "yes" : x.s.levels.some((l) => s.levels.includes(l)) && ["open", "rolling", "soon", "likely", "next"].includes(x.w.state)))
     .sort((a, b) => (b.s.country === s.country) - (a.s.country === s.country) || (b.s.fund === s.fund) - (a.s.fund === s.fund) || a.w.sort.localeCompare(b.w.sort)).slice(0, 3);
   return <article className="detail">{back}
-    <h1 tabIndex="-1"><Name s={s} /></h1><p className="facts"><span>{cname(s.country, lang)}</span><span>{s.levels.map((l) => t(l)).join(sep)}</span><span className={`fund ${s.fund}`}>{t(s.fund)}</span></p>
+    <h1 tabIndex="-1"><Name s={s} lang={lang} /></h1><p className="facts"><span>{cname(s.country, lang)}</span><span>{s.levels.map((l) => t(l)).join(sep)}</span><span className={`fund ${s.fund}`}>{t(s.fund)}</span></p>
     {res ? <section className={`panel result ${res.v}`}><h2 className="sr">{t("result")}</h2><Verdict v={res.v} /><p className="lead">{t(res.v + "Long")}</p>{points.length > 0 && <ul className="marks">{points.map((x) => { const I = MARK[x.state]; return <li key={x.text} className={x.state}><I size={22} strokeWidth={2.6} aria-hidden="true" /><span>{x.text}</span></li>; })}</ul>}<p className="fine">{t("decide")}</p></section>
       : <section className="ask"><div><h2>{t("askMe")}</h2><p>{t("askMe2")}</p></div><a className="btn" href={`#/me/${id}`}>{t("go1")}</a></section>}
     {visa && <p className="alert"><TriangleAlert size={22} aria-hidden="true" /><span>{visa.text[lang]}</span></p>}
