@@ -35,6 +35,11 @@ export const RULES = {
     ask: ["A signed letter of up to 2 pages. Write about your present job, the development problem you want to work on, and why you put your courses in this order. One letter for all your courses.", "یک نامه امضاشده، تا ۲ صفحه. درباره کار فعلی، مشکلی که می‌خواهید برای رشد کشور حل کنید و دلیل ترتیب رشته‌ها بنویسید. یک نامه برای همه رشته‌ها."],
     aiText: ["DAAD allows AI help if you say so in the letter: “Produced with the aid of (tool used)”.", "DAAD کمک هوش مصنوعی را اجازه می‌دهد، به شرطی که در نامه بنویسید: “Produced with the aid of (tool used)”."],
   },
+  ...Object.fromEntries(["daad-helmut-schmidt", "daad-study"].map((id) => [id, {
+    ai: "say", src: ["https://www.daad.de/en/studying-in-germany/scholarships/information-for-scholarship-applicants/"],
+    ask: ["A signed letter in English or German about your studies, your work, why you chose this course, and your plans. The call shows the length.", "یک نامه امضاشده به انگلیسی یا آلمانی درباره تحصیل، کار، دلیل انتخاب این رشته و پلان شما. اندازه آن در اعلان نوشته است."],
+    aiText: ["DAAD allows AI help if you say so in the letter: “Produced with the aid of (tool used)”.", "DAAD کمک هوش مصنوعی را اجازه می‌دهد، به شرطی که در نامه بنویسید: “Produced with the aid of (tool used)”."],
+  }])),
   "stipendium-hungaricum": {
     ai: "", src: ["https://apply.stipendiumhungaricum.hu/contents/content/18-call-applications---babsc-mamsc"], min: 400,
     ask: ["At least 1 full page in Times New Roman 12, in English for a course taught in English. Some universities give their own limit in the form.", "کم از کم ۱ صفحه کامل با Times New Roman 12؛ برای رشته‌های انگلیسی به زبان انگلیسی. بعضی پوهنتون‌ها در فورم حد خود را می‌نویسند."],

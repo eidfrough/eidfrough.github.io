@@ -5164,6 +5164,2202 @@
     "fa": "بیشتر برای مکتب‌های دینی و مطالعات اسلامی. تاریخ هر برنامه فرق دارد: «Application Calendar» را در سایت ببینید. رایگان است؛ به هیچ کس پول ندهید."
    },
    "checked": "2026-12-26"
+  },
+  {
+   "id": "daad-helmut-schmidt",
+   "name": {
+    "en": "DAAD Helmut Schmidt Programme (Public Policy)",
+    "fa": "بورسیه DAAD هلموت شمیت (پالیسی عامه)"
+   },
+   "country": "DE",
+   "levels": [
+    "M"
+   ],
+   "fund": "full",
+   "src": "official",
+   "nat": {
+    "ask": true
+   },
+   "covers": [
+    "tuition",
+    "living",
+    "health",
+    "travel"
+   ],
+   "apply": "admission",
+   "docs": [
+    "form",
+    "cv",
+    "statement",
+    "certificates",
+    "transcripts",
+    "references",
+    "english"
+   ],
+   "url": "https://www.uni-erfurt.de/en/brandtschool/studies/admissions/scholarships/helmut-schmidt-programme",
+   "note": {
+    "en": "For future leaders in politics, law, economics and administration. No tuition fee and about 992 euros a month. You must live in a country on the DAAD list. DAAD allows AI help only if you say so in your documents.",
+    "fa": "برای رهبران آینده در سیاست، حقوق، اقتصاد و اداره. فیس ندارد و ماهانه حدود ۹۹۲ یورو می‌دهد. باید در کشوری زندگی کنید که در لست DAAD است. اگر از هوش مصنوعی کمک می‌گیرید باید در اسناد بنویسید."
+   },
+   "cycles": [
+    {
+     "intake": "2027/28",
+     "opens": "2026-06-01",
+     "closes": "2026-07-31"
+    }
+   ],
+   "checked": "2026-12-28"
+  },
+  {
+   "id": "daad-study",
+   "name": {
+    "en": "DAAD Study Scholarships: Master's, All Subjects",
+    "fa": "بورسیه DAAD برای ماستری، همه رشته‌ها"
+   },
+   "country": "DE",
+   "levels": [
+    "M"
+   ],
+   "fund": "full",
+   "src": "reported",
+   "nat": {
+    "ask": true
+   },
+   "covers": [
+    "living",
+    "health",
+    "travel"
+   ],
+   "state": "varies",
+   "apply": "online",
+   "docs": [
+    "form",
+    "cv",
+    "statement",
+    "certificates",
+    "transcripts",
+    "references",
+    "english"
+   ],
+   "url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=50026200",
+   "note": {
+    "en": "About 992 euros a month. The date is usually in October or November and is different for each country. In the DAAD list, choose your country to see if it is open for you. DAAD allows AI help only if you say so.",
+    "fa": "ماهانه حدود ۹۹۲ یورو. تاریخ معمولاً در اکتوبر یا نومبر است و برای هر کشور فرق دارد. در لست DAAD کشور خود را انتخاب کنید و ببینید باز است یا نه. اگر از هوش مصنوعی کمک می‌گیرید باید بنویسید."
+   },
+   "checked": "2026-12-28"
+  },
+  {
+   "id": "daad-doctoral",
+   "name": {
+    "en": "DAAD Research Grants: PhD in Germany",
+    "fa": "بورسیه تحقیقی DAAD برای دوکتورا"
+   },
+   "country": "DE",
+   "levels": [
+    "P"
+   ],
+   "fund": "full",
+   "src": "reported",
+   "nat": {
+    "ask": true
+   },
+   "covers": [
+    "living",
+    "health",
+    "travel"
+   ],
+   "state": "varies",
+   "apply": "online",
+   "docs": [
+    "form",
+    "cv",
+    "studyplan",
+    "certificates",
+    "transcripts",
+    "references",
+    "admission"
+   ],
+   "url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/",
+   "note": {
+    "en": "First find a professor in Germany who accepts you. The date is usually in October or November and is different for each country. DAAD allows AI help only if you say so.",
+    "fa": "اول یک استاد در آلمان پیدا کنید که شما را قبول کند. تاریخ معمولاً در اکتوبر یا نومبر است و برای هر کشور فرق دارد. اگر از هوش مصنوعی کمک می‌گیرید باید بنویسید."
+   },
+   "checked": "2026-12-28"
+  },
+  {
+   "id": "kas-germany",
+   "name": {
+    "en": "Konrad Adenauer Foundation Scholarship",
+    "fa": "بورسیه بنیاد کنراد آدناور آلمان"
+   },
+   "country": "DE",
+   "levels": [
+    "M",
+    "P"
+   ],
+   "fund": "full",
+   "src": "official",
+   "nat": {
+    "ask": true
+   },
+   "covers": [
+    "living",
+    "health"
+   ],
+   "state": "varies",
+   "apply": "online",
+   "docs": [
+    "cv",
+    "certificates",
+    "transcripts",
+    "references",
+    "statement"
+   ],
+   "url": "https://www.kas.de/en/web/begabtenfoerderung-und-kultur/international-talent-development",
+   "note": {
+    "en": "You need good German. If you already live in Germany, the date is 15 July each year. In other countries, ask the foundation's office there.",
+    "fa": "زبان آلمانی خوب لازم است. اگر در آلمان زندگی می‌کنید، تاریخ هر سال ۱۵ جولای است. در کشورهای دیگر از دفتر بنیاد بپرسید."
+   },
+   "checked": "2026-12-28"
+  },
+  {
+   "id": "naumann-germany",
+   "name": {
+    "en": "Friedrich Naumann Foundation Scholarship",
+    "fa": "بورسیه بنیاد فریدریش ناومن آلمان"
+   },
+   "country": "DE",
+   "levels": [
+    "B",
+    "M",
+    "P"
+   ],
+   "fund": "full",
+   "src": "official",
+   "nat": "all",
+   "covers": [
+    "living",
+    "health"
+   ],
+   "apply": "online",
+   "docs": [
+    "cv",
+    "certificates",
+    "transcripts",
+    "references",
+    "statement"
+   ],
+   "url": "https://www.freiheit.org/scholarships",
+   "note": {
+    "en": "You need German; you speak with the jury in person. Two rounds each year: April and October. It does not pay the fees of private universities.",
+    "fa": "زبان آلمانی لازم است و مصاحبه حضوری دارد. هر سال دو دوره دارد: اپریل و اکتوبر. فیس پوهنتون‌های خصوصی را نمی‌دهد."
+   },
+   "cycles": [
+    {
+     "intake": "2026/27",
+     "opens": "2026-04-01",
+     "closes": "2026-04-30"
+    },
+    {
+     "intake": "2026/27",
+     "opens": "2026-10-01",
+     "closes": "2026-10-31"
+    }
+   ],
+   "checked": "2026-12-28"
+  },
+  {
+   "id": "fes-germany",
+   "name": {
+    "en": "Friedrich Ebert Foundation Scholarship",
+    "fa": "بورسیه بنیاد فریدریش ایبرت آلمان"
+   },
+   "country": "DE",
+   "levels": [
+    "B",
+    "M",
+    "P"
+   ],
+   "fund": "full",
+   "src": "reported",
+   "nat": {
+    "ask": true
+   },
+   "covers": [
+    "living",
+    "health"
+   ],
+   "state": "varies",
+   "apply": "online",
+   "docs": [
+    "cv",
+    "certificates",
+    "transcripts",
+    "references",
+    "statement"
+   ],
+   "url": "https://www.fes.de/studienfoerderung",
+   "note": {
+    "en": "You need very good German (about C1). For students who do voluntary or social work. The dates are different for bachelor's, master's and PhD.",
+    "fa": "زبان آلمانی بسیار خوب (حدود C1) لازم است. برای محصلانی که کار داوطلبانه یا اجتماعی می‌کنند. تاریخ‌های لیسانس، ماستری و دوکتورا فرق دارد."
+   },
+   "checked": "2026-12-28"
+  },
+  {
+   "id": "bard-berlin",
+   "name": {
+    "en": "Bard College Berlin: Scholarships for Students from Crisis Countries",
+    "fa": "بورسیه کالج بارد برلین برای محصلان کشورهای بحران‌زده"
+   },
+   "country": "DE",
+   "levels": [
+    "B"
+   ],
+   "fund": "full",
+   "src": "official",
+   "nat": "all",
+   "age": {
+    "B": [
+     0,
+     25
+    ]
+   },
+   "noHigher": true,
+   "covers": [
+    "tuition",
+    "housing",
+    "books",
+    "health"
+   ],
+   "apply": "admission",
+   "docs": [
+    "transcripts",
+    "certificates",
+    "english",
+    "references",
+    "statement"
+   ],
+   "url": "https://berlin.bard.edu/admissions/finances/scholarships/",
+   "note": {
+    "en": "The college names Afghanistan among its students' countries. In English: politics, economics, humanities and arts. You need C1 English and must show great financial need. Look for 'PIESC' on the page.",
+    "fa": "کالج از افغانستان در میان کشورهای محصلان خود نام می‌برد. به انگلیسی: سیاست، اقتصاد، علوم بشری و هنر. انگلیسی C1 و نیاز مالی زیاد لازم است. در صفحه، «PIESC» را پیدا کنید."
+   },
+   "cycles": [
+    {
+     "intake": "2027/28",
+     "closes": "2027-01-10"
+    }
+   ],
+   "checked": "2026-12-28"
+  },
+  {
+   "id": "groningen-bleumink",
+   "name": {
+    "en": "Eric Bleumink Fellowship, Groningen",
+    "fa": "بورسیه اریک بلومینک، پوهنتون خرونینگن"
+   },
+   "country": "NL",
+   "levels": [
+    "M"
+   ],
+   "fund": "full",
+   "src": "official",
+   "nat": {
+    "ask": true
+   },
+   "natOk": [
+    "AF"
+   ],
+   "covers": [
+    "tuition",
+    "living",
+    "books",
+    "health",
+    "travel"
+   ],
+   "apply": "nomination",
+   "docs": [
+    "transcripts",
+    "certificates",
+    "english",
+    "cv",
+    "statement"
+   ],
+   "url": "https://www.rug.nl/education/scholarships/eric-bleumink-fellowship",
+   "note": {
+    "en": "Afghanistan is on the list. Only four places a year. Apply for a master's before 1 December and pay the application fee; the university then chooses the names itself.",
+    "fa": "افغانستان در لست است. در سال تنها چهار جای دارد. پیش از اول دسمبر برای ماستری درخواست بدهید و فیس درخواست را بپردازید؛ بعد پوهنتون خودش نام‌ها را انتخاب می‌کند."
+   },
+   "cycles": [
+    {
+     "intake": "2027/28",
+     "closes": "2026-11-30"
+    }
+   ],
+   "checked": "2026-12-28"
+  },
+  {
+   "id": "maastricht-high-potential",
+   "name": {
+    "en": "Maastricht University High Potential Scholarship",
+    "fa": "بورسیه پوهنتون ماستریخت هالند"
+   },
+   "country": "NL",
+   "levels": [
+    "M"
+   ],
+   "fund": "full",
+   "src": "official",
+   "nat": {
+    "not": [
+     "AT",
+     "BE",
+     "BG",
+     "HR",
+     "CY",
+     "CZ",
+     "DK",
+     "EE",
+     "FI",
+     "FR",
+     "DE",
+     "GR",
+     "HU",
+     "IE",
+     "IT",
+     "LV",
+     "LT",
+     "LU",
+     "MT",
+     "NL",
+     "PL",
+     "PT",
+     "RO",
+     "SK",
+     "SI",
+     "ES",
+     "SE",
+     "IS",
+     "LI",
+     "NO"
+    ]
+   },
+   "ielts": 6.5,
+   "covers": [
+    "tuition",
+    "living",
+    "health"
+   ],
+   "apply": "admission",
+   "docs": [
+    "transcripts",
+    "certificates",
+    "cv",
+    "english",
+    "statement"
+   ],
+   "url": "https://www.maastrichtuniversity.nl/scholarships/maastricht-university-nl-high-potential-scholarship",
+   "note": {
+    "en": "Apply for the master's first, then for the scholarship. About 2 of every 100 applicants win.",
+    "fa": "اول برای ماستری و بعد برای بورسیه درخواست بدهید. از هر ۱۰۰ نفر حدود ۲ نفر برنده می‌شوند."
+   },
+   "cycles": [
+    {
+     "intake": "2027/28",
+     "opens": "2026-10-01",
+     "closes": "2027-02-01"
+    }
+   ],
+   "checked": "2026-12-28"
+  },
+  {
+   "id": "amsterdam-merit",
+   "name": {
+    "en": "Amsterdam Merit Scholarship",
+    "fa": "بورسیه پوهنتون امستردام"
+   },
+   "country": "NL",
+   "levels": [
+    "M"
+   ],
+   "fund": "varies",
+   "src": "official",
+   "nat": {
+    "not": [
+     "AT",
+     "BE",
+     "BG",
+     "HR",
+     "CY",
+     "CZ",
+     "DK",
+     "EE",
+     "FI",
+     "FR",
+     "DE",
+     "GR",
+     "HU",
+     "IE",
+     "IT",
+     "LV",
+     "LT",
+     "LU",
+     "MT",
+     "NL",
+     "PL",
+     "PT",
+     "RO",
+     "SK",
+     "SI",
+     "ES",
+     "SE",
+     "IS",
+     "LI",
+     "NO"
+    ]
+   },
+   "covers": [
+    "tuition"
+   ],
+   "apply": "admission",
+   "docs": [
+    "transcripts",
+    "certificates",
+    "cv",
+    "english",
+    "statement"
+   ],
+   "url": "https://www.uva.nl/en/education/fees-and-funding/masters-scholarships-and-loans/law.html",
+   "note": {
+    "en": "This date and page are for the Law faculty (about 25,900 euros). Other faculties have their own amount and date, so look at your faculty's page.",
+    "fa": "این تاریخ و صفحه از پوهنحی حقوق است (حدود ۲۵٬۹۰۰ یورو). پوهنحی‌های دیگر مبلغ و تاریخ خود را دارند؛ صفحه پوهنحی خود را ببینید."
+   },
+   "cycles": [
+    {
+     "intake": "2027/28",
+     "closes": "2027-01-15"
+    }
+   ],
+   "checked": "2026-12-28"
+  },
+  {
+   "id": "leiden-excellence",
+   "name": {
+    "en": "Leiden University Excellence Scholarship",
+    "fa": "بورسیه پوهنتون لایدن هالند"
+   },
+   "country": "NL",
+   "levels": [
+    "M"
+   ],
+   "fund": "partial",
+   "src": "official",
+   "nat": {
+    "not": [
+     "AT",
+     "BE",
+     "BG",
+     "HR",
+     "CY",
+     "CZ",
+     "DK",
+     "EE",
+     "FI",
+     "FR",
+     "DE",
+     "GR",
+     "HU",
+     "IE",
+     "IT",
+     "LV",
+     "LT",
+     "LU",
+     "MT",
+     "NL",
+     "PL",
+     "PT",
+     "RO",
+     "SK",
+     "SI",
+     "ES",
+     "SE",
+     "IS",
+     "LI",
+     "NO"
+    ]
+   },
+   "covers": [
+    "tuition"
+   ],
+   "apply": "admission",
+   "docs": [
+    "transcripts",
+    "certificates",
+    "english",
+    "statement"
+   ],
+   "url": "https://www.universiteitleiden.nl/en/scholarships/sea/leiden-university-excellence-scholarship-lexs",
+   "note": {
+    "en": "Takes 10,000 to 19,000 euros off the tuition fee. It does not pay living costs.",
+    "fa": "۱۰ تا ۱۹ هزار یورو از فیس کم می‌کند. مصرف زندگی را نمی‌دهد."
+   },
+   "cycles": [
+    {
+     "intake": "2027/28",
+     "closes": "2026-12-01"
+    }
+   ],
+   "checked": "2026-12-28"
+  },
+  {
+   "id": "radboud",
+   "name": {
+    "en": "Radboud Scholarship Programme",
+    "fa": "بورسیه پوهنتون رادبود هالند"
+   },
+   "country": "NL",
+   "levels": [
+    "M"
+   ],
+   "fund": "partial",
+   "src": "official",
+   "nat": {
+    "not": [
+     "AT",
+     "BE",
+     "BG",
+     "HR",
+     "CY",
+     "CZ",
+     "DK",
+     "EE",
+     "FI",
+     "FR",
+     "DE",
+     "GR",
+     "HU",
+     "IE",
+     "IT",
+     "LV",
+     "LT",
+     "LU",
+     "MT",
+     "NL",
+     "PL",
+     "PT",
+     "RO",
+     "SK",
+     "SI",
+     "ES",
+     "SE",
+     "IS",
+     "LI",
+     "NO"
+    ]
+   },
+   "covers": [
+    "tuition",
+    "health"
+   ],
+   "apply": "admission",
+   "docs": [
+    "transcripts",
+    "certificates",
+    "cv",
+    "references",
+    "english"
+   ],
+   "url": "https://www.ru.nl/en/education/scholarships/radboud-scholarship-programme",
+   "note": {
+    "en": "You pay a fee of 2,771 euros instead of about 19,000. It also pays the visa and insurance, but not living costs. Not for people who already have a Dutch degree.",
+    "fa": "به جای حدود ۱۹٬۰۰۰ یورو، ۲٬۷۷۱ یورو فیس می‌دهید. پول ویزا و بیمه را هم می‌دهد، اما مصرف زندگی را نه. برای کسانی که از هالند سند دارند نیست."
+   },
+   "cycles": [
+    {
+     "intake": "2027/28",
+     "closes": "2027-01-31"
+    }
+   ],
+   "checked": "2026-12-28"
+  },
+  {
+   "id": "twente",
+   "name": {
+    "en": "University of Twente Scholarship",
+    "fa": "بورسیه پوهنتون توینته هالند"
+   },
+   "country": "NL",
+   "levels": [
+    "M"
+   ],
+   "fund": "partial",
+   "src": "official",
+   "nat": {
+    "not": [
+     "AT",
+     "BE",
+     "BG",
+     "HR",
+     "CY",
+     "CZ",
+     "DK",
+     "EE",
+     "FI",
+     "FR",
+     "DE",
+     "GR",
+     "HU",
+     "IE",
+     "IT",
+     "LV",
+     "LT",
+     "LU",
+     "MT",
+     "NL",
+     "PL",
+     "PT",
+     "RO",
+     "SK",
+     "SI",
+     "ES",
+     "SE",
+     "IS",
+     "LI",
+     "NO"
+    ]
+   },
+   "covers": [
+    "tuition"
+   ],
+   "apply": "admission",
+   "docs": [
+    "admission",
+    "transcripts",
+    "certificates",
+    "english",
+    "statement"
+   ],
+   "url": "https://www.utwente.nl/en/education/scholarship-finder/university-of-twente-scholarship/",
+   "note": {
+    "en": "3,000 to 22,000 euros for one year. You need the admission letter first, and that takes about eight weeks.",
+    "fa": "۳ تا ۲۲ هزار یورو برای یک سال. اول نامه پذیرش لازم است و آن حدود هشت هفته وقت می‌گیرد."
+   },
+   "cycles": [
+    {
+     "intake": "2027/28",
+     "opens": "2026-10-15",
+     "closes": "2027-04-01"
+    }
+   ],
+   "checked": "2026-12-28"
+  },
+  {
+   "id": "master-mind",
+   "name": {
+    "en": "Master Mind Scholarships, Flanders",
+    "fa": "بورسیه مستر مایند بلجیم"
+   },
+   "country": "BE",
+   "levels": [
+    "M"
+   ],
+   "fund": "partial",
+   "src": "official",
+   "nat": "all",
+   "covers": [
+    "living"
+   ],
+   "apply": "nomination",
+   "docs": [
+    "transcripts",
+    "certificates",
+    "english",
+    "references",
+    "statement"
+   ],
+   "url": "https://www.uantwerpen.be/en/study/scholarships/master-mind/",
+   "note": {
+    "en": "About 10,000 euros a year and a low tuition fee. The university sends your name. This date is for Antwerp; KU Leuven closes on 15 January.",
+    "fa": "سالانه حدود ۱۰ هزار یورو و فیس کم. پوهنتون شما را معرفی می‌کند. این تاریخ از پوهنتون انتورپ است؛ پوهنتون لوون ۱۵ جنوری بسته می‌شود."
+   },
+   "cycles": [
+    {
+     "intake": "2027/28",
+     "closes": "2027-02-01"
+    }
+   ],
+   "checked": "2026-12-28"
+  },
+  {
+   "id": "sciencespo-boutmy",
+   "name": {
+    "en": "Sciences Po Émile Boutmy Scholarship",
+    "fa": "بورسیه امیل بوتمی، سیانس‌پو پاریس"
+   },
+   "country": "FR",
+   "levels": [
+    "B",
+    "M"
+   ],
+   "fund": "tuition",
+   "src": "official",
+   "nat": {
+    "not": [
+     "AT",
+     "BE",
+     "BG",
+     "HR",
+     "CY",
+     "CZ",
+     "DK",
+     "EE",
+     "FI",
+     "FR",
+     "DE",
+     "GR",
+     "HU",
+     "IE",
+     "IT",
+     "LV",
+     "LT",
+     "LU",
+     "MT",
+     "NL",
+     "PL",
+     "PT",
+     "RO",
+     "SK",
+     "SI",
+     "ES",
+     "SE"
+    ]
+   },
+   "covers": [
+    "tuition"
+   ],
+   "apply": "admission",
+   "docs": [
+    "transcripts",
+    "certificates",
+    "references",
+    "english",
+    "statement"
+   ],
+   "url": "https://www.sciencespo.fr/students/en/fees-funding/bursaries-financial-aid/emile-boutmy-scholarship/",
+   "note": {
+    "en": "13 January is for the bachelor's. The two-year master's closes in October and November. Ask for it inside the admission form. For people who apply for the first time.",
+    "fa": "۱۳ جنوری برای لیسانس است. ماستری دوساله در اکتوبر و نومبر بسته می‌شود. آن را در داخل فورمه پذیرش بخواهید. برای کسانی است که بار اول درخواست می‌دهند."
+   },
+   "cycles": [
+    {
+     "intake": "2027/28",
+     "closes": "2026-11-29"
+    },
+    {
+     "intake": "2027/28",
+     "closes": "2027-01-13"
+    }
+   ],
+   "checked": "2026-12-28"
+  },
+  {
+   "id": "ens-psl",
+   "name": {
+    "en": "ENS Paris International Selection",
+    "fa": "بورسیه انتخاب بین‌المللی ENS پاریس"
+   },
+   "country": "FR",
+   "levels": [
+    "M"
+   ],
+   "fund": "partial",
+   "src": "official",
+   "nat": {
+    "not": [
+     "FR"
+    ]
+   },
+   "covers": [
+    "living"
+   ],
+   "apply": "online",
+   "docs": [
+    "transcripts",
+    "certificates",
+    "references",
+    "cv",
+    "studyplan"
+   ],
+   "url": "https://www.ens.psl.eu/en/node/1291/international-selection",
+   "note": {
+    "en": "About 1,000 euros a month for two or three years at one of the best schools in France. Science and humanities. The tests are online.",
+    "fa": "ماهانه حدود ۱۰۰۰ یورو برای دو یا سه سال در یکی از بهترین موسسات فرانسه. ساینس و علوم بشری. امتحان‌ها آنلاین است."
+   },
+   "cycles": [
+    {
+     "intake": "2027/28",
+     "opens": "2026-10-16",
+     "closes": "2026-12-15"
+    }
+   ],
+   "checked": "2026-12-28"
+  },
+  {
+   "id": "polimi-merit",
+   "name": {
+    "en": "Politecnico di Milano Merit Scholarships",
+    "fa": "بورسیه پولی‌تخنیک میلان ایتالیا"
+   },
+   "country": "IT",
+   "levels": [
+    "M"
+   ],
+   "fund": "partial",
+   "src": "official",
+   "nat": "all",
+   "covers": [
+    "living"
+   ],
+   "apply": "admission",
+   "docs": [
+    "transcripts",
+    "certificates",
+    "cv",
+    "english",
+    "statement"
+   ],
+   "url": "https://www.polimi.it/en/prospective-students/how-much-does-it-cost/scholarships",
+   "note": {
+    "en": "5,000 to 10,000 euros a year; 64 places. Engineering, architecture and design. Apply for admission by 1 December, then fill in the scholarship form.",
+    "fa": "سالانه ۵ تا ۱۰ هزار یورو؛ ۶۴ جای. انجنیری، مهندسی و دیزاین. تا اول دسمبر برای پذیرش درخواست بدهید و بعد فورمه بورسیه را پر کنید."
+   },
+   "cycles": [
+    {
+     "intake": "2027/28",
+     "opens": "2026-10-01",
+     "closes": "2026-12-15"
+    }
+   ],
+   "checked": "2026-12-28"
+  },
+  {
+   "id": "padua-excellence",
+   "name": {
+    "en": "Padua International Excellence Scholarship",
+    "fa": "بورسیه پوهنتون پادووا ایتالیا"
+   },
+   "country": "IT",
+   "levels": [
+    "B",
+    "M"
+   ],
+   "fund": "full",
+   "src": "official",
+   "nat": "all",
+   "covers": [
+    "tuition",
+    "living"
+   ],
+   "state": "varies",
+   "apply": "admission",
+   "docs": [
+    "passport",
+    "transcripts",
+    "certificates",
+    "cv",
+    "english",
+    "statement"
+   ],
+   "url": "https://www.unipd.it/en/padua-international-excellence-scholarship-programme",
+   "note": {
+    "en": "8,000 euros a year and no tuition fee; up to 73 places. There is no separate form: apply for a course taught in English in the first round. You must not already live in Italy.",
+    "fa": "سالانه ۸۰۰۰ یورو و بدون فیس؛ تا ۷۳ جای. فورمه جدا ندارد: در دوره اول برای یک رشته انگلیسی درخواست بدهید. نباید از قبل در ایتالیا زندگی کنید."
+   },
+   "checked": "2026-12-28"
+  },
+  {
+   "id": "ictp-diploma",
+   "name": {
+    "en": "ICTP Postgraduate Diploma, Trieste",
+    "fa": "دیپلوم بعد از لیسانس ICTP ایتالیا"
+   },
+   "country": "IT",
+   "levels": [
+    "M"
+   ],
+   "fund": "full",
+   "src": "official",
+   "nat": "all",
+   "covers": [
+    "tuition",
+    "living",
+    "travel"
+   ],
+   "apply": "online",
+   "docs": [
+    "transcripts",
+    "certificates",
+    "english",
+    "references"
+   ],
+   "url": "https://www.ictp.it/opportunity/ictp-postgraduate-diploma-programme",
+   "note": {
+    "en": "One year of physics, mathematics, climate or life sciences for students from developing countries. It prepares you for a PhD; it is not a master's degree. Usually for people under 28.",
+    "fa": "یک سال فزیک، ریاضی، اقلیم یا علوم حیاتی برای محصلان کشورهای رو به انکشاف. شما را برای دوکتورا آماده می‌کند؛ سند ماستری نیست. معمولاً برای کمتر از ۲۸ سال."
+   },
+   "cycles": [
+    {
+     "intake": "2027/28",
+     "closes": "2027-02-28"
+    }
+   ],
+   "checked": "2026-12-28"
+  },
+  {
+   "id": "kth",
+   "name": {
+    "en": "KTH Scholarship, Stockholm",
+    "fa": "بورسیه پوهنتون KTH ستاکهولم"
+   },
+   "country": "SE",
+   "levels": [
+    "M"
+   ],
+   "fund": "tuition",
+   "src": "official",
+   "nat": {
+    "not": [
+     "AT",
+     "BE",
+     "BG",
+     "HR",
+     "CY",
+     "CZ",
+     "DK",
+     "EE",
+     "FI",
+     "FR",
+     "DE",
+     "GR",
+     "HU",
+     "IE",
+     "IT",
+     "LV",
+     "LT",
+     "LU",
+     "MT",
+     "NL",
+     "PL",
+     "PT",
+     "RO",
+     "SK",
+     "SI",
+     "ES",
+     "SE",
+     "IS",
+     "LI",
+     "NO",
+     "CH"
+    ]
+   },
+   "covers": [
+    "tuition"
+   ],
+   "apply": "admission",
+   "docs": [
+    "transcripts",
+    "certificates",
+    "english",
+    "cv"
+   ],
+   "url": "https://www.kth.se/en/studies/master/admissions/scholarships/kth-scholarship-1.72827",
+   "note": {
+    "en": "Pays the whole fee for two years, not living costs. KTH must be your first choice on universityadmissions.se. The scholarship has its own form.",
+    "fa": "تمام فیس دو سال را می‌دهد، نه مصرف زندگی را. KTH باید انتخاب اول شما در universityadmissions.se باشد. بورسیه فورمه جدا دارد."
+   },
+   "cycles": [
+    {
+     "intake": "2027/28",
+     "opens": "2026-12-01",
+     "closes": "2027-01-15"
+    }
+   ],
+   "checked": "2026-12-28"
+  },
+  {
+   "id": "chalmers",
+   "name": {
+    "en": "Chalmers University Scholarships",
+    "fa": "بورسیه پوهنتون چالمرز سویدن"
+   },
+   "country": "SE",
+   "levels": [
+    "M"
+   ],
+   "fund": "tuition",
+   "src": "official",
+   "nat": {
+    "not": [
+     "AT",
+     "BE",
+     "BG",
+     "HR",
+     "CY",
+     "CZ",
+     "DK",
+     "EE",
+     "FI",
+     "FR",
+     "DE",
+     "GR",
+     "HU",
+     "IE",
+     "IT",
+     "LV",
+     "LT",
+     "LU",
+     "MT",
+     "NL",
+     "PL",
+     "PT",
+     "RO",
+     "SK",
+     "SI",
+     "ES",
+     "SE",
+     "IS",
+     "LI",
+     "NO",
+     "CH"
+    ]
+   },
+   "covers": [
+    "tuition"
+   ],
+   "apply": "admission",
+   "docs": [
+    "transcripts",
+    "certificates",
+    "english"
+   ],
+   "url": "https://www.chalmers.se/en/education/application-and-admission/scholarships-for-fee-paying-students/",
+   "note": {
+    "en": "Takes a large part of the fee away (often 75%). Apply for the master's by 15 January, then fill in the scholarship form by 1 February.",
+    "fa": "قسمت زیاد فیس را کم می‌کند (اکثراً ۷۵٪). تا ۱۵ جنوری برای ماستری درخواست بدهید و بعد تا اول فبروری فورمه بورسیه را پر کنید."
+   },
+   "cycles": [
+    {
+     "intake": "2027/28",
+     "opens": "2026-12-15",
+     "closes": "2027-01-15"
+    }
+   ],
+   "checked": "2026-12-28"
+  },
+  {
+   "id": "ista-phd",
+   "name": {
+    "en": "ISTA PhD Programme, Austria",
+    "fa": "دوکتورای ISTA اتریش"
+   },
+   "country": "AT",
+   "levels": [
+    "P"
+   ],
+   "fund": "full",
+   "src": "official",
+   "nat": "all",
+   "covers": [
+    "tuition",
+    "living",
+    "health"
+   ],
+   "apply": "online",
+   "docs": [
+    "transcripts",
+    "certificates",
+    "cv",
+    "references",
+    "statement"
+   ],
+   "url": "https://phd.pages.ista.ac.at/apply/",
+   "note": {
+    "en": "Science, mathematics and computing near Vienna. You get a paid work contract for five years. A bachelor's degree is enough. In English.",
+    "fa": "ساینس، ریاضی و کمپیوتر در نزدیکی ویانا. قرارداد کاری با معاش برای پنج سال می‌گیرید. سند لیسانس کافی است. به زبان انگلیسی."
+   },
+   "cycles": [
+    {
+     "intake": "2027/28",
+     "opens": "2026-10-01",
+     "closes": "2027-01-08"
+    }
+   ],
+   "checked": "2026-12-28"
+  },
+  {
+   "id": "rhodes",
+   "name": {
+    "en": "Rhodes Scholarship, Oxford",
+    "fa": "بورسیه رودز، آکسفورد"
+   },
+   "country": "GB",
+   "levels": [
+    "M",
+    "P"
+   ],
+   "fund": "full",
+   "src": "official",
+   "nat": "all",
+   "covers": [
+    "tuition",
+    "living",
+    "health",
+    "travel"
+   ],
+   "state": "unknown",
+   "apply": "online",
+   "docs": [
+    "transcripts",
+    "certificates",
+    "cv",
+    "references",
+    "statement",
+    "english"
+   ],
+   "url": "https://www.rhodeshouse.ox.ac.uk/scholarships/applications/",
+   "note": {
+    "en": "One of the most famous scholarships in the world. Closed now; it opens again in 2027 for study from 2028. There is an age limit. If your country has no Rhodes place, use the Global one.",
+    "fa": "یکی از مشهورترین بورسیه‌های دنیا. فعلاً بسته است؛ در ۲۰۲۷ برای تحصیل از ۲۰۲۸ باز می‌شود. حد سن دارد. اگر کشور شما جای جدا ندارد، به بخش «Global» درخواست بدهید."
+   },
+   "checked": "2026-12-28"
+  },
+  {
+   "country": "EU",
+   "levels": [
+    "M"
+   ],
+   "fund": "full",
+   "src": "official",
+   "nat": "all",
+   "age": "none",
+   "covers": [
+    "tuition",
+    "living",
+    "health"
+   ],
+   "apply": "admission",
+   "docs": [
+    "passport",
+    "transcripts",
+    "certificates",
+    "cv",
+    "english",
+    "references",
+    "statement"
+   ],
+   "id": "em-floodrisk",
+   "name": {
+    "en": "Erasmus Mundus: Flood Risk Management",
+    "fa": "ایراسموس موندوس: مدیریت خطر سیلاب"
+   },
+   "grade": {
+    "M": {
+     "gpa": 3
+    }
+   },
+   "url": "https://www.floodriskmaster.org/apply",
+   "note": {
+    "en": "For civil or environmental engineers and earth scientists. You study in the Netherlands, Germany, Spain and Slovenia. You can send the English test until 1 February.",
+    "fa": "برای انجنیران ساختمانی یا محیط زیست و علوم زمین. در هالند، آلمان، اسپانیا و سلووینیا درس می‌خوانید. نتیجه امتحان انگلیسی را تا اول فبروری فرستاده می‌توانید."
+   },
+   "cycles": [
+    {
+     "intake": "2027/28",
+     "closes": "2027-01-03"
+    }
+   ],
+   "checked": "2026-12-28"
+  },
+  {
+   "country": "EU",
+   "levels": [
+    "M"
+   ],
+   "fund": "full",
+   "src": "official",
+   "nat": "all",
+   "age": "none",
+   "covers": [
+    "tuition",
+    "living",
+    "health"
+   ],
+   "apply": "admission",
+   "docs": [
+    "passport",
+    "transcripts",
+    "certificates",
+    "cv",
+    "english",
+    "references",
+    "statement"
+   ],
+   "id": "em-cybersure",
+   "name": {
+    "en": "Erasmus Mundus: CYBERSURE (Cybersecurity)",
+    "fa": "ایراسموس موندوس: امنیت سایبری (CYBERSURE)"
+   },
+   "ielts": 6.5,
+   "url": "https://www.cybersure-master.eu/admission",
+   "note": {
+    "en": "For computer science graduates. You must already have your bachelor's degree. It asks for a one-minute video and a letter of up to 500 words. The English test may arrive until 18 January.",
+    "fa": "برای فارغان کمپیوتر ساینس. باید سند لیسانس را گرفته باشید. یک ویدیوی یک‌دقیقه‌ای و نامه تا ۵۰۰ کلمه می‌خواهد. نتیجه انگلیسی تا ۱۸ جنوری قبول می‌شود."
+   },
+   "cycles": [
+    {
+     "intake": "2027/28",
+     "opens": "2026-11-16",
+     "closes": "2027-01-04"
+    }
+   ],
+   "checked": "2026-12-28"
+  },
+  {
+   "country": "EU",
+   "levels": [
+    "M"
+   ],
+   "fund": "full",
+   "src": "official",
+   "nat": "all",
+   "age": "none",
+   "covers": [
+    "tuition",
+    "living",
+    "health"
+   ],
+   "apply": "admission",
+   "docs": [
+    "passport",
+    "transcripts",
+    "certificates",
+    "cv",
+    "english"
+   ],
+   "id": "em-grenfin",
+   "name": {
+    "en": "Erasmus Mundus: GrEnFIn (Green Energy and Finance)",
+    "fa": "ایراسموس موندوس: انرژی سبز و مالی (GrEnFIn)"
+   },
+   "url": "https://greening-energy-market-finance-emjm.eu/application",
+   "note": {
+    "en": "For graduates in mathematics, physics, economics, statistics, IT or engineering. You study in Bologna, Munich and Paris. 1,400 euros a month.",
+    "fa": "برای فارغان ریاضی، فزیک، اقتصاد، احصائیه، کمپیوتر یا انجنیری. در بولونیا، مونیخ و پاریس درس می‌خوانید. ماهانه ۱۴۰۰ یورو."
+   },
+   "cycles": [
+    {
+     "intake": "2027/28",
+     "opens": "2026-10-14",
+     "closes": "2027-01-07"
+    }
+   ],
+   "checked": "2026-12-28"
+  },
+  {
+   "country": "EU",
+   "levels": [
+    "M"
+   ],
+   "fund": "full",
+   "src": "official",
+   "nat": "all",
+   "age": "none",
+   "covers": [
+    "tuition",
+    "living",
+    "health"
+   ],
+   "apply": "admission",
+   "docs": [
+    "passport",
+    "transcripts",
+    "certificates",
+    "cv",
+    "english",
+    "references",
+    "statement"
+   ],
+   "id": "em-geotech",
+   "name": {
+    "en": "Erasmus Mundus: Geospatial Technologies",
+    "fa": "ایراسموس موندوس: تکنالوژی نقشه و معلومات جغرافیایی"
+   },
+   "url": "https://mastergeotech.info/fees-fundings/erasmus-mundus-scholarships/",
+   "note": {
+    "en": "Maps, satellites and data. You study in Germany, Spain and Portugal. About 17 scholarships, 1,400 euros a month for 18 months. You must already have your bachelor's degree.",
+    "fa": "نقشه، ستلایت و دیتا. در آلمان، اسپانیا و پرتگال درس می‌خوانید. حدود ۱۷ بورسیه، ماهانه ۱۴۰۰ یورو برای ۱۸ ماه. باید سند لیسانس را گرفته باشید."
+   },
+   "cycles": [
+    {
+     "intake": "2027/28",
+     "closes": "2027-01-07"
+    }
+   ],
+   "checked": "2026-12-28"
+  },
+  {
+   "country": "EU",
+   "levels": [
+    "M"
+   ],
+   "fund": "full",
+   "src": "official",
+   "nat": "all",
+   "age": "none",
+   "covers": [
+    "tuition",
+    "living",
+    "health"
+   ],
+   "apply": "admission",
+   "docs": [
+    "passport",
+    "transcripts",
+    "certificates",
+    "cv",
+    "english",
+    "references",
+    "statement"
+   ],
+   "id": "em-europubhealth",
+   "name": {
+    "en": "Erasmus Mundus: Europubhealth+ (Public Health)",
+    "fa": "ایراسموس موندوس: صحت عامه (Europubhealth+)"
+   },
+   "url": "https://www.europubhealth.org/application-procedure/",
+   "note": {
+    "en": "Good for doctors, nurses and people who work in health or social care. You choose two countries for two years. Closes at 13:00 Central European Time.",
+    "fa": "برای داکتران، نرس‌ها و کسانی که در صحت یا کار اجتماعی کار می‌کنند. دو کشور را برای دو سال انتخاب می‌کنید. ساعت ۱۳:۰۰ به وقت اروپای مرکزی بسته می‌شود."
+   },
+   "cycles": [
+    {
+     "intake": "2027/28",
+     "closes": "2027-01-08"
+    }
+   ],
+   "checked": "2026-12-28"
+  },
+  {
+   "country": "EU",
+   "levels": [
+    "M"
+   ],
+   "fund": "full",
+   "src": "official",
+   "nat": "all",
+   "age": "none",
+   "covers": [
+    "tuition",
+    "living",
+    "health"
+   ],
+   "apply": "admission",
+   "docs": [
+    "passport",
+    "transcripts",
+    "certificates",
+    "cv",
+    "english",
+    "references",
+    "statement"
+   ],
+   "id": "em-journalism",
+   "name": {
+    "en": "Erasmus Mundus: Journalism, Media and Globalisation",
+    "fa": "ایراسموس موندوس: ژورنالیزم و رسانه"
+   },
+   "url": "https://mundusjournalism.com/admissions",
+   "note": {
+    "en": "The first year is in Denmark. 10 to 15 scholarships for all nationalities, 1,400 euros a month. Closes at 13:00 Central European Time.",
+    "fa": "سال اول در دنمارک است. ۱۰ تا ۱۵ بورسیه برای همه ملیت‌ها، ماهانه ۱۴۰۰ یورو. ساعت ۱۳:۰۰ به وقت اروپای مرکزی بسته می‌شود."
+   },
+   "cycles": [
+    {
+     "intake": "2027/28",
+     "opens": "2026-11-01",
+     "closes": "2027-01-10"
+    }
+   ],
+   "checked": "2026-12-28"
+  },
+  {
+   "country": "EU",
+   "levels": [
+    "M"
+   ],
+   "fund": "full",
+   "src": "official",
+   "nat": "all",
+   "age": "none",
+   "covers": [
+    "tuition",
+    "living",
+    "health"
+   ],
+   "apply": "admission",
+   "docs": [
+    "passport",
+    "photo",
+    "transcripts",
+    "certificates",
+    "cv",
+    "english",
+    "references"
+   ],
+   "id": "em-euroculture",
+   "name": {
+    "en": "Erasmus Mundus: Euroculture (Politics and Society)",
+    "fa": "ایراسموس موندوس: سیاست و جامعه اروپا (Euroculture)"
+   },
+   "ielts": 6.5,
+   "url": "https://www.euroculturemaster.eu/application-procedure",
+   "note": {
+    "en": "For graduates in politics, history, law, media, literature or sociology. You also send a piece of your own academic writing, at least 2,000 words.",
+    "fa": "برای فارغان سیاست، تاریخ، حقوق، ژورنالیزم، ادبیات یا جامعه‌شناسی. یک نوشته علمی خودتان را هم می‌فرستید، کم از کم ۲۰۰۰ کلمه."
+   },
+   "cycles": [
+    {
+     "intake": "2027/28",
+     "opens": "2026-10-15",
+     "closes": "2027-01-15"
+    }
+   ],
+   "checked": "2026-12-28"
+  },
+  {
+   "country": "EU",
+   "levels": [
+    "M"
+   ],
+   "fund": "full",
+   "src": "official",
+   "nat": "all",
+   "age": "none",
+   "covers": [
+    "tuition",
+    "living",
+    "health"
+   ],
+   "apply": "admission",
+   "docs": [
+    "passport",
+    "transcripts",
+    "certificates",
+    "cv",
+    "english",
+    "statement"
+   ],
+   "id": "em-glodep",
+   "name": {
+    "en": "Erasmus Mundus: GLODEP (Development Policy)",
+    "fa": "ایراسموس موندوس: پالیسی انکشاف جهانی (GLODEP)"
+   },
+   "grade": {
+    "M": {
+     "gpa": 2.7
+    }
+   },
+   "ielts": 7,
+   "url": "https://glodep.eu/admission/criteria-and-requirements/",
+   "note": {
+    "en": "You study in Czechia, France and Germany. You need many economics courses in your bachelor's. If your degree was taught in English, a letter from your university can replace the test. The letter: up to 500 words.",
+    "fa": "در چک، فرانسه و آلمان درس می‌خوانید. در لیسانس باید مضمون‌های زیاد اقتصاد خوانده باشید. اگر درس شما به انگلیسی بوده، نامه پوهنتون جای امتحان را می‌گیرد. انگیزه‌نامه: تا ۵۰۰ کلمه."
+   },
+   "cycles": [
+    {
+     "intake": "2027/28",
+     "opens": "2026-11-05",
+     "closes": "2027-01-31"
+    }
+   ],
+   "checked": "2026-12-28"
+  },
+  {
+   "country": "EU",
+   "levels": [
+    "M"
+   ],
+   "fund": "full",
+   "src": "official",
+   "nat": "all",
+   "age": "none",
+   "covers": [
+    "tuition",
+    "living",
+    "health"
+   ],
+   "apply": "admission",
+   "docs": [
+    "passport",
+    "transcripts",
+    "certificates",
+    "cv",
+    "english",
+    "references",
+    "statement"
+   ],
+   "id": "em-smaccs",
+   "name": {
+    "en": "Erasmus Mundus: SMACCs (Smart Cities)",
+    "fa": "ایراسموس موندوس: شهرهای هوشمند (SMACCs)"
+   },
+   "url": "https://www.smaccs.eu/practical/application/",
+   "note": {
+    "en": "For engineers: energy, transport, buildings and city planning. You study in Spain, Greece, Belgium or Finland. The best applicants have an interview in April.",
+    "fa": "برای انجنیران: انرژی، ترانسپورت، ساختمان و پلان شهر. در اسپانیا، یونان، بلجیم یا فنلند درس می‌خوانید. بهترین متقاضیان در ماه اپریل مصاحبه دارند."
+   },
+   "cycles": [
+    {
+     "intake": "2027/28",
+     "closes": "2027-02-01"
+    }
+   ],
+   "checked": "2026-12-28"
+  },
+  {
+   "id": "koc",
+   "name": {
+    "en": "Koç University Graduate Scholarships",
+    "fa": "بورسیه پوهنتون کوچ استانبول"
+   },
+   "country": "TR",
+   "levels": [
+    "M",
+    "P"
+   ],
+   "fund": "full",
+   "src": "official",
+   "nat": "all",
+   "covers": [
+    "tuition",
+    "living",
+    "housing",
+    "health"
+   ],
+   "state": "varies",
+   "apply": "admission",
+   "docs": [
+    "transcripts",
+    "certificates",
+    "english",
+    "references",
+    "cv",
+    "statement"
+   ],
+   "url": "https://gsse.ku.edu.tr/en/",
+   "note": {
+    "en": "One of the best universities in Türkiye, taught in English. Every PhD student gets a full scholarship; many master's students with a thesis do too. Each graduate school has its own dates.",
+    "fa": "یکی از بهترین پوهنتون‌های ترکیه، به زبان انگلیسی. همه محصلان دوکتورا و تعداد زیاد محصلان ماستری با پایان‌نامه بورسیه کامل می‌گیرند. هر بخش تاریخ خود را دارد."
+   },
+   "checked": "2026-12-28"
+  },
+  {
+   "id": "sabanci",
+   "name": {
+    "en": "Sabancı University Graduate Scholarships",
+    "fa": "بورسیه پوهنتون سابانجی استانبول"
+   },
+   "country": "TR",
+   "levels": [
+    "M",
+    "P"
+   ],
+   "fund": "full",
+   "src": "official",
+   "nat": "all",
+   "covers": [
+    "tuition",
+    "living",
+    "housing"
+   ],
+   "state": "varies",
+   "apply": "admission",
+   "docs": [
+    "transcripts",
+    "certificates",
+    "english",
+    "references",
+    "cv",
+    "statement"
+   ],
+   "url": "https://www.sabanciuniv.edu/en/graduate-scholarships",
+   "note": {
+    "en": "Taught in English. Almost all students in thesis programmes pay no fee, and most also get monthly money and a free dormitory. Dates change each term.",
+    "fa": "به زبان انگلیسی. تقریباً همه محصلان برنامه‌های پایان‌نامه‌دار فیس نمی‌دهند و بیشترشان پول ماهانه و لیلیه رایگان هم می‌گیرند. تاریخ هر سمستر فرق می‌کند."
+   },
+   "checked": "2026-12-28"
+  },
+  {
+   "id": "yenching",
+   "name": {
+    "en": "Yenching Academy, Peking University",
+    "fa": "بورسیه ینچینگ، پوهنتون پیکنگ"
+   },
+   "country": "CN",
+   "levels": [
+    "M"
+   ],
+   "fund": "full",
+   "src": "official",
+   "nat": {
+    "not": [
+     "CN"
+    ]
+   },
+   "covers": [
+    "tuition",
+    "living",
+    "housing",
+    "health",
+    "travel"
+   ],
+   "apply": "online",
+   "docs": [
+    "statement",
+    "transcripts",
+    "certificates",
+    "cv",
+    "references",
+    "english"
+   ],
+   "url": "https://yenchingacademy.pku.edu.cn/",
+   "note": {
+    "en": "A master's in China studies, taught in English. You need two letters from professors. Very competitive.",
+    "fa": "ماستری چین‌شناسی به زبان انگلیسی. دو سفارش‌نامه از استادان لازم است. رقابت بسیار سخت است."
+   },
+   "cycles": [
+    {
+     "intake": "2027/28",
+     "opens": "2026-09-01",
+     "closes": "2026-11-30"
+    }
+   ],
+   "checked": "2026-12-28"
+  },
+  {
+   "id": "oist-phd",
+   "name": {
+    "en": "OIST PhD Programme, Okinawa",
+    "fa": "دوکتورای OIST جاپان"
+   },
+   "country": "JP",
+   "levels": [
+    "P"
+   ],
+   "fund": "full",
+   "src": "official",
+   "nat": "all",
+   "covers": [
+    "tuition",
+    "living",
+    "health"
+   ],
+   "apply": "online",
+   "docs": [
+    "transcripts",
+    "certificates",
+    "references",
+    "statement",
+    "english"
+   ],
+   "url": "https://www.oist.jp/admissions/phd-program/apply-phd",
+   "note": {
+    "en": "Science, taught in English. Every student is paid. There is no application fee and you do not need Japanese.",
+    "fa": "ساینس، به زبان انگلیسی. همه محصلان پول می‌گیرند. درخواست فیس ندارد و زبان جاپانی لازم نیست."
+   },
+   "cycles": [
+    {
+     "intake": "2027/28",
+     "opens": "2026-07-31",
+     "closes": "2026-11-15"
+    }
+   ],
+   "checked": "2026-12-28"
+  },
+  {
+   "id": "grips",
+   "name": {
+    "en": "GRIPS Scholarships (Public Policy), Tokyo",
+    "fa": "بورسیه GRIPS (پالیسی عامه)، توکیو"
+   },
+   "country": "JP",
+   "levels": [
+    "M",
+    "P"
+   ],
+   "fund": "full",
+   "src": "official",
+   "nat": {
+    "ask": true
+   },
+   "covers": [
+    "tuition",
+    "living",
+    "travel"
+   ],
+   "state": "varies",
+   "apply": "admission",
+   "docs": [
+    "transcripts",
+    "certificates",
+    "english",
+    "references",
+    "work",
+    "statement"
+   ],
+   "url": "https://www.grips.ac.jp/en/admissions/expenses/",
+   "note": {
+    "en": "A famous policy school, taught in English, mostly for people who work in government. It has several scholarships and each has its own countries and date. Read the PDF list on the page.",
+    "fa": "یک موسسه مشهور پالیسی، به زبان انگلیسی، بیشتر برای کارمندان دولت. چند بورسیه دارد و هر کدام کشورها و تاریخ خود را دارد. لست PDF را در صفحه بخوانید."
+   },
+   "checked": "2026-12-28"
+  },
+  {
+   "id": "kdi-school",
+   "name": {
+    "en": "KDI School Scholarships (Public Policy)",
+    "fa": "بورسیه KDI کوریا (پالیسی عامه)"
+   },
+   "country": "KR",
+   "levels": [
+    "M",
+    "P"
+   ],
+   "fund": "varies",
+   "src": "official",
+   "nat": {
+    "not": [
+     "KR"
+    ]
+   },
+   "covers": [
+    "tuition",
+    "living"
+   ],
+   "state": "varies",
+   "apply": "admission",
+   "docs": [
+    "form",
+    "transcripts",
+    "certificates",
+    "english",
+    "references",
+    "statement"
+   ],
+   "url": "https://www.kdischool.ac.kr/admissions/",
+   "note": {
+    "en": "The school says that all its students get a scholarship. All classes are in English. How much you get depends on the scholarship. Look at the notices for the next round.",
+    "fa": "این موسسه می‌گوید همه محصلانش بورسیه می‌گیرند. همه درس‌ها به انگلیسی است. مقدار پول به نوع بورسیه بستگی دارد. برای دوره بعدی اعلان‌ها را ببینید."
+   },
+   "checked": "2026-12-28"
+  },
+  {
+   "id": "ust-korea",
+   "name": {
+    "en": "UST Scholarship, South Korea",
+    "fa": "بورسیه پوهنتون UST کوریای جنوبی"
+   },
+   "country": "KR",
+   "levels": [
+    "M",
+    "P"
+   ],
+   "fund": "full",
+   "src": "reported",
+   "nat": {
+    "not": [
+     "KR"
+    ]
+   },
+   "covers": [
+    "tuition",
+    "living"
+   ],
+   "state": "varies",
+   "apply": "admission",
+   "docs": [
+    "transcripts",
+    "certificates",
+    "english",
+    "references",
+    "statement",
+    "cv"
+   ],
+   "url": "https://ust.ac.kr/eng/",
+   "note": {
+    "en": "Science and engineering inside Korea's national research institutes. No tuition fee and at least about 1.2 million won a month. Two rounds each year, for spring and autumn.",
+    "fa": "ساینس و انجنیری در داخل مراکز ملی تحقیق کوریا. فیس ندارد و ماهانه کم از کم حدود ۱٫۲ میلیون وون می‌دهد. هر سال دو دوره دارد: بهار و خزان."
+   },
+   "checked": "2026-12-28"
+  },
+  {
+   "id": "tigp-taiwan",
+   "name": {
+    "en": "Taiwan International Graduate Program (TIGP)",
+    "fa": "برنامه دوکتورای تایوان TIGP"
+   },
+   "country": "TW",
+   "levels": [
+    "P"
+   ],
+   "fund": "full",
+   "src": "official",
+   "nat": {
+    "not": [
+     "TW"
+    ]
+   },
+   "covers": [
+    "living"
+   ],
+   "apply": "online",
+   "docs": [
+    "transcripts",
+    "certificates",
+    "english",
+    "references",
+    "statement",
+    "cv"
+   ],
+   "url": "https://tigp.sinica.edu.tw/pages/2743",
+   "note": {
+    "en": "PhD in science at Academia Sinica, Taiwan's top research centre, taught in English. Students get monthly money. Open every year from 1 November to 1 February.",
+    "fa": "دوکتورا در ساینس در اکادمی سینیکا، بهترین مرکز تحقیق تایوان، به زبان انگلیسی. محصلان پول ماهانه می‌گیرند. هر سال از اول نومبر تا اول فبروری باز است."
+   },
+   "cycles": [
+    {
+     "intake": "2027/28",
+     "opens": "2026-11-01",
+     "closes": "2027-02-01"
+    }
+   ],
+   "checked": "2026-12-28"
+  },
+  {
+   "id": "twas-cui",
+   "name": {
+    "en": "TWAS–COMSATS PhD Fellowship, Pakistan",
+    "fa": "بورسیه دوکتورای TWAS در پوهنتون کامسیتس پاکستان"
+   },
+   "country": "PK",
+   "levels": [
+    "P"
+   ],
+   "fund": "full",
+   "src": "official",
+   "nat": {
+    "not": [
+     "PK"
+    ]
+   },
+   "natOk": [
+    "AF"
+   ],
+   "age": {
+    "P": [
+     0,
+     35
+    ]
+   },
+   "grade": {
+    "P": {
+     "gpa": 3
+    }
+   },
+   "covers": [
+    "tuition",
+    "living",
+    "housing",
+    "health"
+   ],
+   "apply": "online",
+   "docs": [
+    "passport",
+    "cv",
+    "admission",
+    "certificates",
+    "transcripts",
+    "references",
+    "studyplan",
+    "english"
+   ],
+   "url": "https://twas.org/opportunity/twas-cui-postgraduate-fellowship-programme",
+   "note": {
+    "en": "For people from developing countries. Not if you already live in Pakistan or have a visa to live there. Get the acceptance letter from COMSATS first.",
+    "fa": "برای اتباع کشورهای رو به انکشاف. اگر حالا در پاکستان هستید یا ویزای اقامت آن را دارید، نمی‌شود. اول نامه پذیرش کامسیتس را بگیرید."
+   },
+   "cycles": [
+    {
+     "intake": "2026/27",
+     "opens": "2026-05-08",
+     "closes": "2026-06-20"
+    }
+   ],
+   "checked": "2026-12-28"
+  },
+  {
+   "id": "auw-bangladesh",
+   "name": {
+    "en": "Asian University for Women, Bangladesh",
+    "fa": "پوهنتون آسیایی زنان، بنگله‌دیش"
+   },
+   "country": "BD",
+   "levels": [
+    "B"
+   ],
+   "fund": "varies",
+   "src": "official",
+   "nat": "all",
+   "women": true,
+   "covers": [
+    "tuition",
+    "housing"
+   ],
+   "apply": "admission",
+   "docs": [
+    "form",
+    "transcripts",
+    "certificates",
+    "passport"
+   ],
+   "url": "https://asian-university.org/admissions/how-to-apply/",
+   "note": {
+    "en": "In Chittagong, in English. Full or part help, depending on your family's income. Many Afghan women study there on a full scholarship.",
+    "fa": "در شهر چیتاگانگ، به زبان انگلیسی. کمک کامل یا قسمی، نظر به عاید فامیل. زنان زیاد افغان با بورسیه کامل آن‌جا درس می‌خوانند."
+   },
+   "cycles": [
+    {
+     "intake": "2026/27",
+     "closes": "2026-06-10"
+    }
+   ],
+   "checked": "2026-12-28"
+  },
+  {
+   "id": "faculty-future",
+   "name": {
+    "en": "Faculty for the Future Fellowship (Women in Science)",
+    "fa": "بورسیه Faculty for the Future برای زنان در ساینس"
+   },
+   "country": "ANY",
+   "levels": [
+    "P"
+   ],
+   "fund": "full",
+   "src": "reported",
+   "nat": {
+    "ask": true
+   },
+   "natOk": [
+    "AF"
+   ],
+   "women": true,
+   "covers": [
+    "tuition",
+    "living"
+   ],
+   "apply": "online",
+   "docs": [
+    "transcripts",
+    "certificates",
+    "cv",
+    "references",
+    "admission",
+    "statement"
+   ],
+   "url": "https://www.facultyforthefuture.net/applications/",
+   "note": {
+    "en": "Up to 50,000 dollars a year for a PhD in science, technology, engineering or mathematics at a good university abroad. Afghanistan is on the list. You plan to return and teach.",
+    "fa": "سالانه تا ۵۰ هزار دالر برای دوکتورا در ساینس، تکنالوژی، انجنیری یا ریاضی در یک پوهنتون خوب خارجی. افغانستان در لست است. پلان شما باید برگشت و تدریس باشد."
+   },
+   "cycles": [
+    {
+     "intake": "2027/28",
+     "opens": "2026-09-01",
+     "closes": "2026-11-06"
+    }
+   ],
+   "checked": "2026-12-28"
+  },
+  {
+   "country": "US",
+   "levels": [
+    "B"
+   ],
+   "fund": "full",
+   "src": "official",
+   "nat": "all",
+   "covers": [
+    "tuition",
+    "housing",
+    "living"
+   ],
+   "apply": "admission",
+   "docs": [
+    "form",
+    "transcripts",
+    "references",
+    "statement",
+    "english"
+   ],
+   "id": "harvard-aid",
+   "noHigher": true,
+   "name": {
+    "en": "Harvard College Financial Aid",
+    "fa": "کمک مالی پوهنتون هاروارد"
+   },
+   "url": "https://college.harvard.edu/admissions/apply/first-year-applicants",
+   "note": {
+    "en": "Harvard pays what your family cannot pay. Very hard to get in. You need the SAT or ACT; if you cannot take them, some other exams are accepted. You can ask not to pay the 95-dollar fee. Not if you have studied at a university.",
+    "fa": "هاروارد مصرفی را که فامیل شما پرداخته نمی‌تواند، می‌دهد. شمول بسیار سخت است. امتحان SAT یا ACT لازم است؛ اگر ممکن نباشد، بعضی امتحان‌های دیگر قبول می‌شود. می‌توانید معافیت از فیس ۹۵ دالری بخواهید. برای کسانی که در پوهنتون درس خوانده‌اند نیست."
+   },
+   "cycles": [
+    {
+     "intake": "2027/28",
+     "closes": "2026-11-01"
+    },
+    {
+     "intake": "2027/28",
+     "closes": "2027-01-01"
+    }
+   ],
+   "checked": "2026-12-28"
+  },
+  {
+   "country": "US",
+   "levels": [
+    "B"
+   ],
+   "fund": "full",
+   "src": "official",
+   "nat": "all",
+   "covers": [
+    "tuition",
+    "housing",
+    "living"
+   ],
+   "apply": "admission",
+   "docs": [
+    "form",
+    "transcripts",
+    "references",
+    "statement",
+    "english"
+   ],
+   "id": "princeton-aid",
+   "name": {
+    "en": "Princeton University Financial Aid",
+    "fa": "کمک مالی پوهنتون پرینستون"
+   },
+   "url": "https://admission.princeton.edu/apply/first-year-application-dates-deadlines",
+   "note": {
+    "en": "Princeton pays what your family cannot pay; it is not a loan. Very hard to get in. Send the aid form by 1 February.",
+    "fa": "پرینستون مصرفی را که فامیل شما پرداخته نمی‌تواند، می‌دهد و قرض نیست. شمول بسیار سخت است. فورمه کمک مالی را تا اول فبروری بفرستید."
+   },
+   "cycles": [
+    {
+     "intake": "2027/28",
+     "closes": "2026-11-01"
+    },
+    {
+     "intake": "2027/28",
+     "closes": "2027-01-01"
+    }
+   ],
+   "checked": "2026-12-28"
+  },
+  {
+   "country": "US",
+   "levels": [
+    "B"
+   ],
+   "fund": "full",
+   "src": "reported",
+   "nat": "all",
+   "covers": [
+    "tuition",
+    "housing",
+    "living",
+    "travel"
+   ],
+   "apply": "admission",
+   "docs": [
+    "form",
+    "transcripts",
+    "references",
+    "statement",
+    "english"
+   ],
+   "id": "yale-aid",
+   "name": {
+    "en": "Yale University Financial Aid",
+    "fa": "کمک مالی پوهنتون ییل"
+   },
+   "url": "https://admissions.yale.edu/international",
+   "note": {
+    "en": "Yale pays what your family cannot pay, with housing, food and two trips home a year. Asking for aid does not lower your chance. Very hard to get in. You need the SAT or ACT.",
+    "fa": "ییل مصرفی را که فامیل شما پرداخته نمی‌تواند، می‌دهد؛ با جای، غذا و دو سفر در سال. خواستن کمک، چانس شما را کم نمی‌کند. شمول بسیار سخت است. امتحان SAT یا ACT لازم است."
+   },
+   "cycles": [
+    {
+     "intake": "2027/28",
+     "closes": "2027-01-02"
+    }
+   ],
+   "checked": "2026-12-28"
+  },
+  {
+   "country": "US",
+   "levels": [
+    "B"
+   ],
+   "fund": "full",
+   "src": "official",
+   "nat": "all",
+   "covers": [
+    "tuition",
+    "housing",
+    "living"
+   ],
+   "apply": "admission",
+   "docs": [
+    "form",
+    "transcripts",
+    "references",
+    "statement",
+    "english"
+   ],
+   "id": "mit-aid",
+   "name": {
+    "en": "MIT Financial Aid",
+    "fa": "کمک مالی پوهنتون MIT"
+   },
+   "url": "https://mitadmissions.org/apply/firstyear/deadlines-requirements/",
+   "note": {
+    "en": "MIT pays what your family cannot pay. Science and engineering. Very hard to get in. You need the SAT or ACT. Send the aid form by 15 February.",
+    "fa": "MIT مصرفی را که فامیل شما پرداخته نمی‌تواند، می‌دهد. ساینس و انجنیری. شمول بسیار سخت است. امتحان SAT یا ACT لازم است. فورمه کمک مالی را تا ۱۵ فبروری بفرستید."
+   },
+   "cycles": [
+    {
+     "intake": "2027/28",
+     "closes": "2026-11-01"
+    },
+    {
+     "intake": "2027/28",
+     "closes": "2027-01-04"
+    }
+   ],
+   "checked": "2026-12-28"
   }
  ]
 }
