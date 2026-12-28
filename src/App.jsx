@@ -1,4 +1,4 @@
-import React, { createContext, lazy, Suspense, useContext, useEffect, useMemo, useRef, useState } from "react";
+import React, { createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Ban, Bookmark, BookmarkCheck, ChartColumn, Check, CircleHelp, ExternalLink, GraduationCap, Info, Languages, PenLine, Search, Share2, ShieldCheck, TriangleAlert, UserRound, X } from "lucide-react";
 import { DICT, makeT, num } from "./i18n.js";
 import { cname, countries, isSpecial } from "./countries.js";
@@ -13,22 +13,40 @@ const go = (p) => { window.location.hash = p; };
 const firstLang = () => { try { const l = localStorage.getItem("scholarai:lang"); if (l === "en" || l === "fa") return l; } catch {} return /^(fa|ps|prs)/i.test(navigator.language || "") ? "fa" : "en"; };
 // True only in a browser where the owner has connected the dashboard (stats/index.html).
 const isOwner = () => { try { return !!localStorage.getItem("scholarai:stats"); } catch { return false; } };
-// The letter page has its own words and styles and is downloaded only when somebody opens it.
-const Letter = lazy(() => import("./letter/Letter.jsx").catch(() => ({ default: ({ t }) => <div className="empty" role="alert"><p>{t("pageErr")}</p><button className="btn" onClick={() => window.location.reload()}>{t("retry")}</button></div> })));
+// The letter page is a separate file. It is fetched quietly when the first page is ready, or as soon as a finger touches a link to it, so it opens at once.
+let LetterPage = null, letterFile = null;
+const getLetter = () => (letterFile ||= import("./letter/Letter.jsx").then((m) => (LetterPage = m.default)).catch((e) => { letterFile = null; throw e; }));
+function Letter(p) {
+  const [P, setP] = useState(() => LetterPage), [bad, setBad] = useState(false);
+  useEffect(() => { let on = true; if (!P) getLetter().then((x) => on && setP(() => x), () => on && setBad(true)); return () => { on = false; }; }, []);
+  if (P) return <P {...p} />;
+  if (bad) return <div className="empty" role="alert"><p>{p.t("pageErr")}</p><button className="btn" onClick={() => window.location.reload()}>{p.t("retry")}</button></div>;
+  return <div className="bones" role="status"><span className="sr">{p.t("loadPage")}</span><i /><i /><i /><i /></div>;
+}
+// The copy of the list that this device already has (see sw.js). It is shown at once while the newest one is on its way.
+const LIST = "./data/scholarships.json";
+const savedList = async () => { try { const x = await caches.match(LIST); return x ? await x.text() : ""; } catch { return ""; } };
 // These ask for a letter or essays in their form although their document list does not name one.
 const LETTER_IN_FORM = ["turkiye-burslari", "chevening", "gates-cambridge", "rotary-peace"];
 const F0 = { q: "", level: "", country: "", fund: "", date: "", tag: "", tab: "" };
 
 export default function App() {
   const [lang, setLang] = useState(firstLang), [me, setMeState] = useState(loadMe), [r, setR] = useState(route), [data, setData] = useState(null), [err, setErr] = useState(false), [saveBad, setSaveBad] = useState(false);
-  const [f, setF] = useState(() => ({ ...F0, level: loadMe()?.want || "" })), [list, setListState] = useState(loadList); const first = useRef(true), prev = useRef(r[0]), spot = useRef(0);
+  const [f, setF] = useState(() => ({ ...F0, level: loadMe()?.want || "" })), [list, setListState] = useState(loadList); const first = useRef(true), prev = useRef(r[0]), spot = useRef(0), picking = useRef(false); // picking: on the first letter page, where choosing another scholarship must not move the page
   const t = useMemo(() => makeT(lang), [lang]);
-  const load = () => { setErr(false); fetch("./data/scholarships.json", { cache: "no-cache" }).then((x) => { if (!x.ok) throw 0; return x.json(); }).then((d) => setData({ ...d, scholarships: d.scholarships.filter(usable) })).catch(() => setErr(true)); };
+  const load = () => {
+    setErr(false); let shown = "", done = false; const show = (x) => { if (!x || x === shown) return; const d = JSON.parse(x); shown = x; setData({ ...d, scholarships: d.scholarships.filter(usable) }); };
+    savedList().then((x) => { if (!done) show(x); }).catch(() => {});
+    const early = window.__list; window.__list = null; // index.html asks for the list before this file has arrived
+    (early || fetch(LIST, { cache: "no-cache" })).then((x) => { if (!x.ok) throw 0; return x.text(); }).then((x) => { done = true; show(x); }).catch(async () => { done = true; if (!shown) { try { show(await savedList()); } catch {} } if (!shown) setErr(true); });
+  };
   useEffect(load, []);
   useEffect(() => { if (data) count(!!me); }, [!!data, !!me]);
   useEffect(() => { const h = () => setR(route()); window.addEventListener("hashchange", h); return () => window.removeEventListener("hashchange", h); }, []);
   useEffect(() => { document.documentElement.lang = lang === "fa" ? "fa-AF" : "en"; document.documentElement.dir = lang === "fa" ? "rtl" : "ltr"; try { localStorage.setItem("scholarai:lang", lang); } catch {} }, [lang]);
-  useEffect(() => { const h = document.querySelector("main h1"); document.title = (h ? h.textContent + " | " : "") + "ScholarAI"; if (first.current) { if (h) first.current = false; return; } window.scrollTo(0, r[0] === "" && prev.current === "s" ? spot.current : 0); prev.current = r[0]; h?.focus({ preventScroll: true }); }, [r.join("/"), !!data]);
+  useEffect(() => { const h = document.querySelector("main h1"); document.title = (h ? h.textContent + " | " : "") + "ScholarAI"; const pick = r[0] === "letter" && !r[2], stay = pick && picking.current; picking.current = pick; if (first.current) { if (h) first.current = false; return; } if (stay) return; window.scrollTo(0, r[0] === "" && prev.current === "s" ? spot.current : 0); prev.current = r[0]; h?.focus({ preventScroll: true }); }, [r.join("/"), !!data]);
+  // Get the letter page ready in the background, unless the phone is set to save data.
+  useEffect(() => { if (!data) return; const now = () => getLetter().catch(() => {}), touch = (e) => { if (e.target.closest?.('a[href^="#/letter"]')) now(); }; document.addEventListener("pointerdown", touch, { passive: true }); const wait = navigator.connection?.saveData ? 0 : setTimeout(() => (window.requestIdleCallback ? requestIdleCallback(now, { timeout: 3000 }) : now()), 300); return () => { clearTimeout(wait); document.removeEventListener("pointerdown", touch); }; }, [!!data]);
   useEffect(() => { if (r[0] !== "") return; const s = () => { spot.current = window.scrollY; }; window.addEventListener("scroll", s, { passive: true }); return () => window.removeEventListener("scroll", s); }, [r[0]]);
   const keep = (id) => { const n = list.includes(id) ? list.filter((x) => x !== id) : [...list, id]; setListState(n); saveList(n); };
   const setMe = (m) => { setMeState(m); setSaveBad(!saveMe(m)); setF({ ...F0, level: m?.want || "" }); };
@@ -42,7 +60,7 @@ export default function App() {
     {isOwner() && <div className="wrap owner"><a href="./stats/"><ChartColumn size={20} aria-hidden="true" />{t("dash")}</a></div>}
     <main id="content" tabIndex="-1" className="wrap">
       {err ? <div className="empty" role="alert"><p>{t("loadErr")}</p><button className="btn" onClick={load}>{t("retry")}</button></div> : !data ? <p className="empty" role="status">{t("loading")}</p>
-        : r[0] === "s" ? <Detail key={r[1]} id={r[1]} />   : tab === 1 ? <div className="narrow"><Me key={r[1] || "me"} from={r[1]} /></div> : tab === 2 ? <Suspense fallback={<p className="empty" role="status">{t("loadPage")}</p>}><Letter path={r} lang={lang} t={t} me={me} data={data} list={list} /></Suspense> : <List />}
+        : r[0] === "s" ? <Detail key={r[1]} id={r[1]} />   : tab === 1 ? <div className="narrow"><Me key={r[1] || "me"} from={r[1]} /></div> : tab === 2 ? <Letter path={r} lang={lang} t={t} me={me} data={data} list={list} /> : <List />}
     </main>
     <footer className="wrap foot"><p>{t("foot")}</p><p>{t("counted")}</p>{data && <p>{t("updated")}: {dateLong(data.updated, lang)}</p>}</footer>
     <Nav cls="bottom" />
