@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://eidfrough.github.io/scholarai/sitemap.xml
