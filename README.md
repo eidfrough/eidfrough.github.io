@@ -76,3 +76,6 @@ A student's answers stay in their own browser. The only exception is the letter 
 ## Speed
 - The list shows its first ten rows at once and the rest a moment later (`Rows` in `App.jsx`). Finished dates and country names are kept, not made again.
 - `src/fonts/` holds Manrope and Vazirmatn (SIL Open Font License 1.1) cut down to the letters the site uses. A letter that is not in them shows in the phone's own font.
+
+## Pages for Google
+Google cannot see the addresses with `#` as separate pages. So `tools/search-pages.mjs` makes one plain page for every scholarship and some list pages, in English (`en/`) and Dari (`fa/`), and `sitemap.xml`. `npm run build` runs it, and the free daily check runs it again so the dates stay correct. It only writes in those places and never changes the app. `robots.txt` in the main folder of the website tells search engines where the site map is.

@@ -8,7 +8,10 @@ send() { git -C "$1" add "${@:3}"; git -C "$1" diff --cached --quiet && return 0
 K=scholarai/data/alive.json; M=$(date -u +%Y-%m) # One small commit a month keeps GitHub from switching the daily check off.
 grep -qs "$M" "main/$K" || { echo "{ \"month\": \"$M\" }" > "main/$K"; send main "ScholarAI: monthly sign of life" "$K"; }
 gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/scholarai-check.yml/enable" --silent || true
+BEFORE=$(git -C main rev-parse HEAD)
 if ! cmp -s old.json new.json; then
   cp new.json "main/$L"; send main "ScholarAI: update scholarship dates" "$L"; cp new.json src/public/data/scholarships.json; send src "Update scholarship dates" public/data/scholarships.json
-  gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
 fi
+# The pages for Google (en/, fa/, sitemap.xml) follow the list and the date of today. If this step fails, the pages of yesterday stay.
+if node src/tools/search-pages.mjs main/scholarai; then send main "ScholarAI: update the search pages" scholarai/en scholarai/fa scholarai/sitemap.xml; else git -C main checkout -q -- scholarai; git -C main clean -fdq scholarai; fi
+if [ "$BEFORE" != "$(git -C main rev-parse HEAD)" ]; then gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent; fi
