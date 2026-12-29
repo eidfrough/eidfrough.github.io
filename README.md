@@ -47,7 +47,7 @@ Node.js 20 or newer: `npm install`, `npm run dev`, then `npm run build`. Replace
 All text is in `src/i18n.js`. The "How to use this interface" animation is `src/Guide.jsx`, and its captions are `g1` to `g7`. The eligibility logic is in `src/logic.js`.
 
 ## The phone app
-`src/Install.jsx` is the "App" button on phones. `public/app.webmanifest` holds the app's name and colours, and `public/icons/` its icon. The app is this same site, so it updates with it. No store, account or fee.
+`src/Install.jsx` is the "App" button on phones. `public/app.webmanifest` holds the app's name and colours, and `public/icons/` its icon. The app is this same site, so it updates with it. No store, account or fee. A link that ends in `?app` (or `?app=fa`) opens the "Add to my phone" window by itself.
 
 ## My letter
 `src/letter/` is the page that helps a student write a motivation letter. It is a separate file that is downloaded only when somebody opens it, and everything except the "Write my letter" and "Improve it" buttons works without any service.
