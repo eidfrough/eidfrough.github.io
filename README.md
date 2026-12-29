@@ -46,6 +46,9 @@ Add only what the official page says. Leave a rule out if you cannot confirm it.
 Node.js 20 or newer: `npm install`, `npm run dev`, then `npm run build`. Replace the `scholarai/` folder on `main` with the contents of `dist/`.
 All text is in `src/i18n.js`. The "How to use this interface" animation is `src/Guide.jsx`, and its captions are `g1` to `g7`. The eligibility logic is in `src/logic.js`.
 
+## The phone app
+`src/Install.jsx` is the "App" button on phones. `public/app.webmanifest` holds the app's name and colours, and `public/icons/` its icon. The app is this same site, so it updates with it. No store, account or fee.
+
 ## My letter
 `src/letter/` is the page that helps a student write a motivation letter. It is a separate file that is downloaded only when somebody opens it, and everything except the "Write my letter" and "Improve it" buttons works without any service.
 - `rules.js`: what each funder asks for, its rule about AI, and the official page it was read on. Add a scholarship only after reading its official page, and update `SEEN`. If a scholarship asks for a letter only in its form, add its id to `LETTER_IN_FORM` in `src/App.jsx` too. The list of countries where each AI service is offered is at the end.

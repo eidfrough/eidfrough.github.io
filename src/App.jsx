@@ -1,10 +1,11 @@
 import React, { createContext, memo, useContext, useEffect, useMemo, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, Ban, Bookmark, BookmarkCheck, ChartColumn, Check, CircleHelp, ExternalLink, GraduationCap, Info, Languages, PenLine, Search, Share2, ShieldCheck, TriangleAlert, UserRound, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Ban, Bookmark, BookmarkCheck, ChartColumn, Check, CircleHelp, ExternalLink, GraduationCap, Info, Languages, PenLine, Search, Share2, ShieldCheck, Smartphone, TriangleAlert, UserRound, X } from "lucide-react";
 import { DICT, makeT, num } from "./i18n.js";
 import { cname, countries, isSpecial } from "./countries.js";
 import { Guide } from "./Guide.jsx";
 import { findPlace, plain } from "./find.js";
 import { count } from "./count.js";
+import { InstallBox, useInstall } from "./Install.jsx";
 import { ageText, check, dateBlock, dateLong, eduKey, gradeText, loadList, loadMe, monthOf, saveList, saveMe, toNum, today, toYear, usable, when } from "./logic.js";
 
 const Ctx = createContext(); const use = () => useContext(Ctx);
@@ -33,7 +34,7 @@ const F0 = { q: "", level: "", country: "", fund: "", date: "", tag: "", tab: ""
 export default function App() {
   const [lang, setLang] = useState(firstLang), [me, setMeState] = useState(loadMe), [r, setR] = useState(route), [data, setData] = useState(null), [err, setErr] = useState(false), [saveBad, setSaveBad] = useState(false);
   const [f, setF] = useState(() => ({ ...F0, level: loadMe()?.want || "" })), [list, setListState] = useState(loadList); const first = useRef(true), prev = useRef(r[0]), spot = useRef(0), picking = useRef(false); // picking: on the first letter page, where choosing another scholarship must not move the page
-  const t = useMemo(() => makeT(lang), [lang]);
+  const t = useMemo(() => makeT(lang), [lang]), app = useInstall();
   const load = () => {
     setErr(false); let shown = "", done = false; const show = (x) => { if (!x || x === shown) return; const d = JSON.parse(x); shown = x; setData({ ...d, scholarships: d.scholarships.filter(usable) }); };
     savedList().then((x) => { if (!done) show(x); }).catch(() => {});
@@ -41,6 +42,8 @@ export default function App() {
     (early || fetch(LIST, { cache: "no-cache" })).then((x) => { if (!x.ok) throw 0; return x.text(); }).then((x) => { done = true; show(x); }).catch(async () => { done = true; if (!shown) { try { show(await savedList()); } catch {} } if (!shown) setErr(true); });
   };
   useEffect(load, []);
+  // An app that stayed open in the background gets the new list when somebody comes back to it on another day.
+  useEffect(() => { let at = Date.now(); const f = () => { if (!document.hidden && navigator.onLine && Date.now() - at > 432e5) { at = Date.now(); load(); } }; document.addEventListener("visibilitychange", f); return () => document.removeEventListener("visibilitychange", f); }, []);
   useEffect(() => { if (data) count(!!me); }, [!!data, !!me]);
   useEffect(() => { const h = () => setR(route()); window.addEventListener("hashchange", h); return () => window.removeEventListener("hashchange", h); }, []);
   useEffect(() => { document.documentElement.lang = lang === "fa" ? "fa-AF" : "en"; document.documentElement.dir = lang === "fa" ? "rtl" : "ltr"; try { localStorage.setItem("scholarai:lang", lang); } catch {} }, [lang]);
@@ -56,15 +59,16 @@ export default function App() {
   return <Ctx.Provider value={{ lang, t, me, setMe, data, f, setF, saveBad, list, keep, whole: prev.current === "s" && spot.current > 0 }}>
     <a className="skip" href="#content" onClick={(e) => { e.preventDefault(); document.getElementById("content").focus(); }}>{t("skip")}</a>
     <div className="flag" aria-hidden="true"><i /><i /><i /></div>
-    <header className="top"><div className="wrap"><a className="brand" href="#/"><span className="logo"><GraduationCap size={24} aria-hidden="true" /></span><bdi>ScholarAI</bdi></a>{menu("tabs")}<button className="lang" onClick={() => setLang(lang === "fa" ? "en" : "fa")} lang={lang === "fa" ? "en" : "fa"}><Languages size={20} aria-hidden="true" />{t("other")}</button></div></header>
+    <header className="top"><div className="wrap"><a className="brand" href="#/"><span className="logo"><GraduationCap size={24} aria-hidden="true" /></span><bdi>ScholarAI</bdi></a>{menu("tabs")}{app.on && <button className="getapp" onClick={app.show} aria-label={t("appAdd")}><Smartphone size={19} aria-hidden="true" /><span>{t("appBtn")}</span></button>}<button className="lang" onClick={() => setLang(lang === "fa" ? "en" : "fa")} lang={lang === "fa" ? "en" : "fa"}><Languages size={20} aria-hidden="true" />{t("other")}</button></div></header>
     {isOwner() && <div className="wrap owner"><a href="./stats/"><ChartColumn size={20} aria-hidden="true" />{t("dash")}</a></div>}
     <main id="content" tabIndex="-1" className="wrap">
       {err ? <div className="empty" role="alert"><p>{t("loadErr")}</p><button className="btn" onClick={load}>{t("retry")}</button></div> : !data ? <p className="empty" role="status">{t("loading")}</p>
         : r[0] === "s" ? <Detail key={r[1]} id={r[1]} />   : tab === 1 ? <div className="narrow"><Me key={r[1] || "me"} from={r[1]} /></div> : tab === 2 ? <Letter path={r} lang={lang} t={t} me={me} data={data} list={list} /> : <List />}
     </main>
-    <footer><div className="wrap foot"><p>{t("foot")}</p><p>{t("counted")}</p>{data && <p>{t("updated")}: {dateLong(data.updated, lang)}</p>}<p><a href={`./${lang}/`}>{t("allList")}</a></p></div>
+    <footer><div className="wrap foot"><p>{t("foot")}</p><p>{t("counted")}</p>{data && <p>{t("updated")}: {dateLong(data.updated, lang)}</p>}<p><a href={`./${lang}/`}>{t("allList")}</a></p>{app.on && <p><button className="link" onClick={app.show}>{t("appAdd")}</button></p>}</div>
       <div className="mark"><div className="wrap"><p className="mname"><span className="logo"><GraduationCap size={26} aria-hidden="true" /></span><bdi>ScholarAI</bdi></p><p className="csign"><bdi lang="en" dir="ltr">© 2026 Dr. Frough</bdi><span><span className="sr">. </span>{t("rights")}</span></p></div></div></footer>
     {menu("bottom")}
+    {app.open && <InstallBox t={t} lang={lang} hide={app.hide} hasMe={!!me} />}
   </Ctx.Provider>;
 }
 
