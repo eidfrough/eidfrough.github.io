@@ -304,3 +304,48 @@ footer .wrap:not(.wide) p{max-width:none}
 /* The biography block keeps the wider column it was designed in: the
    portrait plus a readable text column needs more than a bare measure. */
 .wrap.bio{max-width:720px}
+
+/* ---------- personal homepage ---------- */
+.mast{padding:64px 0 14px}
+.mastgrid{display:grid;grid-template-columns:minmax(0,1fr) 232px;gap:54px;align-items:start}
+.mast h1{font-size:clamp(38px,6.4vw,68px);line-height:1.02;letter-spacing:-.035em;max-width:none;margin:0}
+.mast h1 .pd{font-weight:400;color:var(--ink-3);letter-spacing:-.02em}
+.mast .sub{max-width:31em}
+.mastfig{margin:6px 0 0}
+.mastfig img{width:232px;height:268px;object-fit:cover;object-position:center 26%;border-radius:3px;display:block}
+.idlinks{margin-top:30px;padding-top:18px;border-top:1px solid var(--rule);display:flex;flex-wrap:wrap;gap:9px}
+.pill{font-size:13px;line-height:1;color:var(--ink-2);text-decoration:none;border:1px solid var(--rule);
+  border-radius:999px;padding:9px 14px;background:var(--raised);transition:.15s}
+.pill:hover{border-color:var(--lapis);color:var(--lapis)}
+.sechead{display:flex;justify-content:space-between;align-items:baseline;gap:18px}
+.sechead h2{margin-bottom:0}
+.more{font-size:13px;font-weight:500;color:var(--lapis);text-decoration:none;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.areas{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:4px;overflow:hidden}
+.ar{background:var(--paper);padding:18px 20px}
+.ar b{display:block;font-family:var(--display);font-size:16.5px;font-weight:600;margin-bottom:6px}
+.ar span{display:block;font-size:13.5px;line-height:1.55;color:var(--ink-2)}
+.svc{display:grid;grid-template-columns:1fr 1fr;gap:26px 34px;margin-bottom:34px}
+.sv .t{font-family:var(--display);font-size:17px;font-weight:600;line-height:1.3}
+.sv .m{font-size:12.5px;color:var(--ink-3);margin:5px 0 8px}
+.sv .d{font-size:14px;line-height:1.6;color:var(--ink-2)}
+.sv .d a{color:var(--lapis)}
+@media(max-width:760px){
+  .mast{padding:38px 0 6px}
+  .mastgrid{grid-template-columns:1fr;gap:26px}
+  .mastfig{order:-1}
+  .mastfig img{width:132px;height:152px}
+  .areas{grid-template-columns:1fr}
+  .svc{grid-template-columns:1fr;gap:22px}
+  .pill{font-size:12.5px;padding:8px 12px}
+}
+.fieldrow{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:26px 0 30px}
+.fieldrow figure{margin:0}
+.fieldrow img{width:100%;height:210px;object-fit:cover;border-radius:3px;display:block;max-height:none}
+.fieldrow figcaption{font-size:12.5px;line-height:1.5;color:var(--ink-3);margin-top:9px}
+@media(max-width:760px){.fieldrow{grid-template-columns:1fr;gap:20px}.fieldrow img{height:230px}}
+/* the fifth research area closes the row instead of leaving a hole */
+.ar:last-child{grid-column:1 / -1}
+.mast + section{padding-top:8px}
+.mast + section .body{max-width:44em;margin-bottom:22px}
+@media(max-width:760px){.ar:last-child{grid-column:auto}}
+@media(max-width:760px){.mastfig img{margin-left:0}}
