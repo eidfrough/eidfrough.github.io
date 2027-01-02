@@ -352,3 +352,6 @@ footer .wrap:not(.wide) p{max-width:none}
 /* a one-line footer of links should not be justified */
 footer p{text-align:left;hyphens:none;max-width:none}
 .sv .d b{font-weight:600;color:var(--ink)}
+.mast .role{font-family:var(--ui);font-size:14.5px;font-weight:500;letter-spacing:.01em;
+  color:var(--lapis);margin:16px 0 0;max-width:34em;line-height:1.5}
+.mast .sub{margin-top:14px}
