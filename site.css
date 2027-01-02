@@ -355,3 +355,9 @@ footer p{text-align:left;hyphens:none;max-width:none}
 .mast .role{font-family:var(--ui);font-size:14.5px;font-weight:500;letter-spacing:.01em;
   color:var(--lapis);margin:16px 0 0;max-width:34em;line-height:1.5}
 .mast .sub{margin-top:14px}
+/* owner-only link: stays hidden unless this browser holds the dashboard token */
+#ownerbar[hidden]{display:none!important}
+.ownerlink{display:inline-flex;align-items:center;gap:7px;margin-top:8px;font-size:12.5px;
+  color:var(--ink-3);text-decoration:none;border:1px solid var(--rule);border-radius:999px;
+  padding:7px 13px;background:var(--raised);transition:.15s}
+.ownerlink:hover{color:var(--lapis);border-color:var(--lapis)}
