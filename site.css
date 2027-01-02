@@ -351,3 +351,4 @@ footer .wrap:not(.wide) p{max-width:none}
 @media(max-width:760px){.mastfig img{margin-left:0}}
 /* a one-line footer of links should not be justified */
 footer p{text-align:left;hyphens:none;max-width:none}
+.sv .d b{font-weight:600;color:var(--ink)}
