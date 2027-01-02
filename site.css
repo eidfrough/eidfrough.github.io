@@ -349,3 +349,5 @@ footer .wrap:not(.wide) p{max-width:none}
 .mast + section .body{max-width:44em;margin-bottom:22px}
 @media(max-width:760px){.ar:last-child{grid-column:auto}}
 @media(max-width:760px){.mastfig img{margin-left:0}}
+/* a one-line footer of links should not be justified */
+footer p{text-align:left;hyphens:none;max-width:none}
