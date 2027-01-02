@@ -235,5 +235,13 @@ document.getElementById("cR").textContent = D.corr.risk.toFixed(2);
 document.getElementById("cM").textContent = "+" + D.corr.marker.toFixed(3);
 </script>
 <script src="site.js?v=29"></script>
+<script>(function(){try{
+if(!/\.github\.io$/.test(location.hostname))return;
+if(navigator.webdriver||navigator.globalPrivacyControl)return;
+if(localStorage.getItem("ef:nocount"))return;
+var p=location.pathname.replace(/index\.html$/,"")||"/";
+fetch("https://eidfrough.goatcounter.com/count?"+new URLSearchParams({p:p,t:document.title,r:document.referrer||""}),
+  {keepalive:true,credentials:"omit",referrerPolicy:"no-referrer",cache:"no-store",mode:"no-cors"}).catch(function(){});
+}catch(e){}})()</script>
 </body>
 </html>
